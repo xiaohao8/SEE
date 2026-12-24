@@ -1,0 +1,1 @@
+按100分标准打磨，只改 public/index.html 与 public/styles.css。清剩余P1：右列399px空白、悬浮坞压正文、390宽地图退化、手机对照表横拖、辅助小字对比度>=4.5:1、空字段行隐藏。首屏精美、图形高级、数据大数字强。跑测试截图留证据 docs/PERFECT_UI.md。诚实口径100站/connected=0/候选边246，indexed不等于授权推荐。

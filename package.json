@@ -16,8 +16,11 @@
     "patrol": "node scripts/patrol.mjs",
     "refresh": "node scripts/refresh.mjs",
     "archive": "node scripts/archive.mjs",
+    "build": "node scripts/build-standalone.mjs",
     "standalone": "node scripts/build-standalone.mjs",
+    "counter": "node scripts/visit-counter-server.mjs",
     "validate": "node scripts/validate.mjs",
+    "submission:pack": "node scripts/submission-pack.mjs",
     "snapshot": "node scripts/collect.mjs && node scripts/collect-profiles.mjs && node scripts/apply-profile-fields.mjs --audit && node scripts/profile-gaps.mjs && node scripts/coverage-report.mjs && node scripts/validate.mjs",
     "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\""
   }

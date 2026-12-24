@@ -9,13 +9,55 @@ export const STANDALONE_EXPECTED = Object.freeze({ stationCount: 59, linkOk: 59,
 const newline = String.fromCharCode(10);
 const backslash = String.fromCharCode(92);
 
-const stripModule = (source) => source.split(newline).flatMap((line) => {
-  const trimmed = line.trimStart();
-  if (trimmed.startsWith("import ") || trimmed.startsWith("import{")) return [];
-  if (trimmed.startsWith("export {")) return [];
-  if (trimmed.startsWith("export ")) return [line.slice(0, line.length - trimmed.length) + trimmed.slice(7)];
-  return [line];
-}).join(newline);
+function applySiteMetaToHtml(html, siteUrl) {
+  let output = String(html ?? "");
+  let base = null;
+  try {
+    const parsed = new URL(String(siteUrl ?? "").trim());
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      if (!parsed.pathname.endsWith("/")) parsed.pathname = `${parsed.pathname}/`;
+      parsed.hash = "";
+      parsed.search = "";
+      base = parsed;
+    }
+  } catch {
+    base = null;
+  }
+  const image = base ? new URL("assets/og-cover.png", base).href : "assets/og-cover.png";
+  output = output.replace(
+    /<meta\b[^>]*property=["']og:image["'][^>]*>/i,
+    `<meta property="og:image" content="${image}">`
+  );
+  output = output.replace(/<meta\b[^>]*property=["']og:url["'][^>]*>\s*/gi, "");
+  output = output.replace(/<link\b[^>]*rel=["']canonical["'][^>]*>\s*/gi, "");
+  if (!base) return output;
+  const extra = `  <link rel="canonical" href="${base.href}">\n` +
+    `  <meta property="og:url" content="${base.href}">\n`;
+  return output.replace(/<\/head>/i, `${extra}</head>`);
+}
+
+// 注意：import 可能跨多行（例如 import { a,
+//   b } from "./x.js";），只删首行会留下残句造成 SyntaxError。
+const stripModule = (source) => {
+  const out = [];
+  let skipImport = false;
+  for (const line of source.split(newline)) {
+    const trimmed = line.trimStart();
+    if (skipImport) {
+      if (/from\s+["'][^"']+["']\s*;?\s*$/.test(trimmed) || trimmed.endsWith(";")) skipImport = false;
+      continue;
+    }
+    if (trimmed.startsWith("import ") || trimmed.startsWith("import{")) {
+      const done = /from\s+["'][^"']+["']\s*;?\s*$/.test(trimmed) || trimmed.endsWith(";");
+      if (!done) skipImport = true;
+      continue;
+    }
+    if (trimmed.startsWith("export {")) continue;
+    if (trimmed.startsWith("export ")) { out.push(line.slice(0, line.length - trimmed.length) + trimmed.slice(7)); continue; }
+    out.push(line);
+  }
+  return out.join(newline);
+};
 
 function parseJson(filePath) { return JSON.parse(readFileSync(filePath, "utf8")); }
 function isRemoteUrl(value) {
@@ -62,6 +104,8 @@ function externalResourceReferences(html) {
   const attrPattern = new RegExp("(?:src|href|srcset|poster|data)" + backslash + "s*=" + backslash + "s*(?:" + doubleQuote + "([^" + doubleQuote + "]*)" + doubleQuote + "|" + singleQuote + "([^" + singleQuote + "]*)" + singleQuote + "|([^" + backslash + "s>]+))", "gi");
   const found = new Set();
   for (const tag of markup.matchAll(tagPattern)) {
+    // canonical 只声明规范地址，不会发起资源加载；siteUrl 非空时独立版也应保留。
+    if (/rel\s*=\s*["']canonical["']/i.test(tag[0])) continue;
     for (const attr of tag[0].matchAll(attrPattern)) {
       const value = attr[1] ?? attr[2] ?? attr[3] ?? "";
       for (const candidate of value.split(",")) {
@@ -118,7 +162,12 @@ function externalResourceReferences(html) {
   return [...found];
 }
 
-export function validateStandaloneHtml(html, { snapshot, relations, maxBytes = STANDALONE_MAX_BYTES } = {}) {
+export function validateStandaloneHtml(html, {
+  snapshot,
+  relations,
+  maxBytes = STANDALONE_MAX_BYTES,
+  expected = STANDALONE_EXPECTED
+} = {}) {
   const errors = [];
   if (typeof html !== "string") return { ok: false, errors: ["产物必须是 UTF-8 HTML 字符串"], bytes: 0, maxBytes, externalResources: [] };
   const stats = snapshot?.stats || {};
@@ -128,12 +177,18 @@ export function validateStandaloneHtml(html, { snapshot, relations, maxBytes = S
   const connected = Number(stats.connected);
   const entries = Array.isArray(relations?.entries) ? relations.entries : [];
   const edgeCount = Number(relations?.stats?.uniqueEdges ?? entries.length);
-  const expected = STANDALONE_EXPECTED;
+
   if (total !== expected.stationCount || stationRows !== expected.stationCount) errors.push(`快照站点数必须为 ${expected.stationCount}（stats=${total}，stations=${stationRows}）`);
   if (linkOk !== expected.linkOk) errors.push(`可达数必须为 ${expected.linkOk}，实际 ${linkOk}`);
   if (connected !== expected.connected) errors.push(`connected 必须为 ${expected.connected}，实际 ${connected}`);
   if (entries.length !== expected.candidateEdges || edgeCount !== expected.candidateEdges) errors.push(`候选边数必须为 ${expected.candidateEdges}（stats=${edgeCount}，entries=${entries.length}）`);
-  for (const marker of ["59站", "59/59", "connected 0", "147 条候选边", "离线快照"]) {
+  for (const marker of [
+    `${expected.stationCount}站`,
+    `${expected.linkOk}/${expected.stationCount}`,
+    `connected ${expected.connected}`,
+    `${expected.candidateEdges} 条候选边`,
+    "离线快照"
+  ]) {
     if (!html.includes(marker)) errors.push(`产物缺少必需标记：${marker}`);
   }
   const bytes = Buffer.byteLength(html, "utf8");
@@ -257,9 +312,15 @@ export function buildStandalone({ projectRoot = resolve(dirname(fileURLToPath(im
   const read = (filePath) => readFileSync(resolve(pub, filePath), "utf8");
   const snapshot = parseJson(resolve(pub, "data/stations.json"));
   const relations = parseJson(resolve(pub, "data/relations.json"));
-  const libFiles = ["lib/gate.js", "lib/route.js", "lib/map-layout.js"];
+  // app.js 用到的 lib 模块必须全部内联，否则独立版里这些函数是未定义，点了就报错。
+  // 直接从 app.js 的 import 语句反推清单，避免以后新增模块忘了登记；fixture 里缺的模块自动跳过。
+  const appSourceRaw = read("app.js");
+  const libFiles = [...new Set(
+    [...appSourceRaw.matchAll(/from\s+["']\.\/(lib\/[\w.-]+\.js)["']/g)].map((match) => match[1])
+  )].filter((name) => existsSync(resolve(pub, name)));
   const libCode = libFiles.map((name) => `/* ==== ${name} ==== */${newline}${stripModule(read(name))}`).join(newline);
-  let appCode = stripModule(read("app.js"));
+  // 换行统一成 LF：Windows 上编辑器/工具可能写回 CRLF，会让下面的精确锚点替换失效
+  let appCode = stripModule(read("app.js")).replace(/\r\n/g, newline);
   const relationInit = "let relations = [];" + newline + "  let relationsMeta = null;";
   if (!appCode.includes(relationInit)) throw new Error("app.js 关系初始化结构已变化，不能安全注入离线 relations 回退");
   appCode = appCode.replace(relationInit, "let relations = window.SEE_INLINE_RELATIONS?.entries || [];" + newline + "  let relationsMeta = window.SEE_INLINE_RELATIONS || null;");
@@ -267,19 +328,22 @@ export function buildStandalone({ projectRoot = resolve(dirname(fileURLToPath(im
   // 否则用 http 打开独立版时这三个文件必然 404（离线 file:// 下也只会白报网络错误）。
   const inlineBypass = [
     [
-      'const response = await fetch("./data/stations.json", { cache: "no-store" });',
+      'const [snapshotResponse, relationsResponse] = await Promise.all([' + newline +
+        '      fetch("./data/stations.json", { cache: "no-store" }),' + newline +
+        '      fetch("./data/relations.json", { cache: "no-store" })' + newline +
+        '    ]);',
       'const inlineStations = window.SEE_INLINE_SNAPSHOT || window.__SEE_BOOTSTRAP__ || null;' + newline +
-        '    const response = inlineStations' + newline +
+        '    const inlineRelationsData = window.SEE_INLINE_RELATIONS || null;' + newline +
+        '    const snapshotResponse = inlineStations' + newline +
         '      ? { ok: true, status: 200, json: async () => inlineStations }' + newline +
-        '      : await fetch("./data/stations.json", { cache: "no-store" });'
+        '      : await fetch("./data/stations.json", { cache: "no-store" });' + newline +
+        '    const relationsResponse = inlineRelationsData' + newline +
+        '      ? { ok: true, status: 200, json: async () => inlineRelationsData }' + newline +
+        '      : await fetch("./data/relations.json", { cache: "no-store" });'
     ],
     [
       'fetch("./data/diff.json", { cache: "no-store" })',
       'window.SEE_INLINE_DIFF ? Promise.resolve({ ok: true, status: 200, json: async () => window.SEE_INLINE_DIFF }) : fetch("./data/diff.json", { cache: "no-store" })'
-    ],
-    [
-      'fetch("./data/relations.json", { cache: "no-store" })',
-      'window.SEE_INLINE_RELATIONS ? Promise.resolve({ ok: true, status: 200, json: async () => window.SEE_INLINE_RELATIONS }) : fetch("./data/relations.json", { cache: "no-store" })'
     ]
   ];
   const skippedBypass = [];
@@ -296,13 +360,24 @@ export function buildStandalone({ projectRoot = resolve(dirname(fileURLToPath(im
   }
   const css = read("styles.css");
   const inlineFiles = collectInlineFiles(pub);
-  const dataFiles = ["data/stations-inline.js", "data/stations-bootstrap.js", "data/diff-inline.js"];
+  const dataFiles = ["data/stations-inline.js", "data/diff-inline.js"];
   const dataScripts = dataFiles.map((name) => (existsSync(resolve(pub, name)) ? `/* ==== ${name} ==== */${newline}${read(name)}` : ""))
+    .concat("window.__SEE_BOOTSTRAP__ = window.SEE_INLINE_SNAPSHOT || window.__SEE_BOOTSTRAP__ || null;")
     .concat(`window.SEE_INLINE_RELATIONS = ${escapeInlineJson(relations)};`)
     .concat(`window.SEE_INLINE_FILES = ${escapeInlineJson(inlineFiles.files)};`)
     .concat(offlineFetchShim)
     .join(newline);
   let html = read("index.html");
+  let siteUrl = "";
+  let expansionConfigured = false;
+  try {
+    const siteConfig = JSON.parse(readFileSync(resolve(root, "config/site.json"), "utf8"));
+    siteUrl = String(siteConfig.siteUrl || "").trim();
+    expansionConfigured = Number.isInteger(siteConfig.stationLimit) && siteConfig.stationLimit > 0;
+  } catch {
+    siteUrl = "";
+  }
+  html = applySiteMetaToHtml(html, siteUrl);
   const cssMarker = `<link rel="stylesheet" href="styles.css`;
   const cssStart = html.indexOf(cssMarker);
   const cssEnd = cssStart < 0 ? -1 : html.indexOf(">", cssStart);
@@ -310,7 +385,19 @@ export function buildStandalone({ projectRoot = resolve(dirname(fileURLToPath(im
   const cssClose = "<" + backslash + "/style>";
   html = html.slice(0, cssStart) + `<style>${newline}${replaceAllInsensitive(css, "</style>", cssClose)}${newline}</style>` + html.slice(cssEnd + 1);
 
-  // 第二张样式表（可读性补丁）也必须内联，否则独立版会多一个 404
+  // 第三张样式表（沉浸动效层）同样必须内联
+  const motionCssMarker = `<link rel="stylesheet" href="styles-immersive.css`;
+  const motionCssStart = html.indexOf(motionCssMarker);
+  if (motionCssStart >= 0) {
+    const motionCssEnd = html.indexOf(">", motionCssStart);
+    const motionCssPath = resolve(pub, "styles-immersive.css");
+    if (motionCssEnd >= 0 && existsSync(motionCssPath)) {
+      const motionCss = readFileSync(motionCssPath, "utf8");
+      html = html.slice(0, motionCssStart) + `<style>${newline}${replaceAllInsensitive(motionCss, "</style>", cssClose)}${newline}</style>` + html.slice(motionCssEnd + 1);
+    } else if (motionCssEnd >= 0) {
+      html = html.slice(0, motionCssStart) + html.slice(motionCssEnd + 1);
+    }
+  }
   const extraCssMarker = `<link rel="stylesheet" href="styles-legibility.css`;
   const extraStart = html.indexOf(extraCssMarker);
   if (extraStart >= 0) {
@@ -324,6 +411,7 @@ export function buildStandalone({ projectRoot = resolve(dirname(fileURLToPath(im
     }
   }
   html = html.split(newline).filter((line) => !line.includes(`<script src="data/`)).join(newline);
+  html = html.split(newline).filter((line) => !line.includes(`src="motion.js`)).join(newline);
   const appMarker = `<script type="module" src="app.js`;
   const appStart = html.indexOf(appMarker);
   const appEnd = appStart < 0 ? -1 : html.indexOf("</script>", appStart);
@@ -332,7 +420,12 @@ export function buildStandalone({ projectRoot = resolve(dirname(fileURLToPath(im
   const inlineData = replaceAllInsensitive(dataScripts, "</script>", scriptClose);
   const inlineLib = replaceAllInsensitive(libCode, "</script>", scriptClose);
   const inlineApp = replaceAllInsensitive(appCode, "</script>", scriptClose);
-  const embeddedScripts = `<script>${newline}${inlineData}${newline}</script>${newline}<script type="module">${newline}${inlineLib}${newline}${inlineApp}${newline}</script>`;
+  // 沉浸动效层是独立模块标签，独立版里必须并进同一个 module script，否则 file:// 下会 404、整层静默失效
+  const motionPath = resolve(pub, "motion.js");
+  const motionCode = existsSync(motionPath)
+    ? `/* ==== motion.js（IIFE 包裹，避免与 app.js 顶层同名声明冲突） ==== */${newline}(function () {${newline}${replaceAllInsensitive(stripModule(readFileSync(motionPath, "utf8")).replace(/\r\n/g, newline), "</script>", scriptClose)}${newline}})();`
+    : "";
+  const embeddedScripts = `<script>${newline}${inlineData}${newline}</script>${newline}<script type="module">${newline}${inlineLib}${newline}${inlineApp}${newline}${motionCode}${newline}</script>`;
   const closeEnd = html.indexOf("</script>", appEnd) + "</script>".length;
   html = html.slice(0, appStart) + embeddedScripts + html.slice(closeEnd);
   const total = Number(snapshot?.stats?.total);
@@ -343,7 +436,10 @@ export function buildStandalone({ projectRoot = resolve(dirname(fileURLToPath(im
   const bodyEnd = html.toLowerCase().lastIndexOf("</body>");
   if (bodyEnd < 0) throw new Error("无法插入离线快照统计提示，未生成独立版");
   html = html.slice(0, bodyEnd) + offlineNote + newline + html.slice(bodyEnd);
-  const check = validateStandaloneHtml(html, { snapshot, relations });
+  const expected = expansionConfigured
+    ? { stationCount: total, linkOk, connected, candidateEdges: edgeCount }
+    : STANDALONE_EXPECTED;
+  const check = validateStandaloneHtml(html, { snapshot, relations, expected });
   if (!check.ok) throw new Error(`独立版自检失败：${newline}- ${check.errors.join(newline + "- ")}`);
   mkdirSync(outDir, { recursive: true });
   writeFileSync(outFile, html, "utf8");

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617466,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617466",
+  "sourceUpdatedAt": "2026-12-24T04:25:38.841Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "68e3721e15b003b62d747fdd19bffb4f5771b8859f05c67a1982aed8bac38bc1",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u4475452440446971",
+  "mediaStatus": {
+    "images": 13,
+    "videos": 1,
+    "experienceLinks": 1,
+    "sourceLinks": 15
+  },
+  "content": {
+    "text": "1.个人介绍 我是一名理工科大学生，这个项目来自我自己学习时反复卡住的三件事：读英文教材和论文，单词都认识，长句却读不懂；学公式，知道怎么写，却不知道每个符号在说什么；写英语作文，没人帮我改，不知道自己写的句子对不对。 所以，这个作品的第一个用户就是我自己。我希望它不只给出答案，还能让人看懂、动手试，并且知道自己错在哪里。 2.产品简介 是什么：「会说话的公式与句子」是一个 AI 学习网站，把难懂的英文长句和公式拆开讲明白，再让你亲手改一改、拖一拖，真正学会。 面向谁：主要面向要读英文资料、学公式的大学生，也适合练习英语写作的人。典型场景有三个：读教材和论文时弄懂长难句，写完英语作文后自己检查修改，学数理公式时理解符号和变化规律。 核心亮点： （1）长句一眼看清骨架。主语、谓语、宾语用颜色区分，点「只看主干」就能先读懂核心意思。 （2）写错了，告诉你为什么错。改写原文句子后，它会检查语法，并判断意思是否和原文一致；写作文也会逐条给出原因和改法。 （3）公式能动起来。指向符号就能看到含义和单位，拖动参数，曲线马上变化。曲线由数学引擎计算，不是 AI 画的。 功能清单： 句子部分：难句雷达、结构拆解、翻译、难词解释、朗读、生词本、改写与作文检查、表达提升、历史版本、导出。 公式部分：拍照或输入 LaTeX、符号讲解、通俗解释、参数互动、曲线对比、直观理解、常见误区、预测题。 另有内置示例，不用输入内容，点开就能体验。 使用路径： 句子：导入英文（粘贴文本、图片、PDF 或 Word）→ 划选句子看懂 → 动手改写 → 检查纠错 → 采纳建议，改完再查。 公式：输入公式 → 看懂每个符号 → 拖动参数看曲线 → 了解常见误区，做预测题。 3. 体验地址 ： https://37r1fhvlnfi8b2fn8e1.traesite.cn/ 目前主要是在电脑端，手机端可能有部分功能无法使用 4. 演示视频 5. TRAE 实践过程 屏幕截图 2026-12-24 120753 2559×1510 192 KB 屏幕截图 2026-12-24 120924 2559×1516 179 KB 屏幕截图 2026-12-24 121146 2559×1512 214 KB 屏幕截图 2026-12-24 121339 2539×1527 188 KB image 2559×1522 196 KB image 2554×1522 175 KB 4475452440446971:b417cfbecc9c488fb2801567696f56ea_6b0532882c8404a0f5549ce2.6b0532882c8404a0f5549ce4.6b0532882c8404a0f5549ce3:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/11/24 14:45:28) 4475452440446971:3d26fbebd81f4403ae1af1d78d54050b_6b0532882c8404a0f5549ce2.6b0560232c8404a0f554a4cc.6b0560232c8404a0f554a4cb:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/11/24 18:00:03) 4475452440446971:3d5b736f54e148268536621eb33aebe9_6b0532882c8404a0f5549ce2.6b097a575c6ebcfb98ae4672.6b097a575c6ebcfb98ae4671:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/11/27 20:40:55) 4475452440446971:181914cdce134cdb8f4739aa6b877459_6b0532882c8404a0f5549ce2.6b09900b5c6ebcfb98ae4a3f.6b09900b5c6ebcfb98ae4a3e:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/11/27 22:13:31) 4475452440446971:1efe4c6fa1344ad4bd8790bf1157b319_6b06b7dc353db2e00f79f6c8.6b06b7dc353db2e00f79f6ca.6b06b7dc353db2e00f79f6c9:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/11/25 18:26:36) 4475452440446971:ffba04bafd0341a9a82f7fdfbc32c09f_6b06b7dc353db2e00f79f6c8.6b06bd5e353db2e00f79f8cc.6b06bd5e353db2e00f79f8cb:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/11/25 18:50:06) 4475452440446971:ffba04bafd0341a9a82f7fdfbc32c09f_6b06b7dc353db2e00f79f6c8.6b06bd5e353db2e00f79f8cc.6b06bd5e353db2e00f79f8cb:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/11/25 18:50:06) 4475452440446971:aa185416c0a749dfbd89a14dc7efd573_6b06b7dc353db2e00f79f6c8.6b06cff8353db2e00f79fcb9.6b06cff8353db2e00f79fcb8:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/11/25 20:09:28) 4475452440446971:00f3705673264c44bdc2e85100628450_6b06b7dc353db2e00f79f6c8.6b06e2d8353db2e00f79ffb9.6b06e2d8353db2e00f79ffb8:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/11/25 21:30:00) 4475452440446971:1ea2047c23b24447a19600c5d2dca277_6b06b7dc353db2e00f79f6c8.6b10d441716c09fdab66d118.6b10d441716c09fdab66d117:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/3 10:30:25) 4475452440446971:ca3b5a6968b54bf19a59c02d3db1166f_6b06b7dc353db2e00f79f6c8.6b10ea54716c09fdab66d247.6b10ea54716c09fdab66d246:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/3 12:04:36) 4475452440446971:2803eef26f60417fb63ced3ec97c6eb3_6b06b7dc353db2e00f79f6c8.6b10f593716c09fdab66d38b.6b10f593716c09fdab66d38a:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/3 12:52:35) 4475452440446971:1e59ae2082c04a8d9c3a8396aceb0ee8_6b06b7dc353db2e00f79f6c8.6b10fdb4716c09fdab66d53b.6b10fdb4716c09fdab66d53a:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/3 13:27:17) 4475452440446971:ea95c2a324744cfeaf803a51829bb265_6b06b7dc353db2e00f79f6c8.6b1102e5716c09fdab66d624.6b1102e5716c09fdab66d623:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/3 13:49:25) 4475452440446971:a80b933b31f1484695ede1d777b6ac47_6b06b7dc353db2e00f79f6c8.6b110873716c09fdab66d6db.6b110873716c09fdab66d6da:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/3 14:13:08) 4475452440446971:5581fa5e502645c3b2317bd8f2cd1fb4_6b06b7dc353db2e00f79f6c8.6b110ebd716c09fdab66d7f4.6b110ebd716c09fdab66d7f3:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/3 14:39:58) 4475452440446971:fff38f9e8a6149768f6acf1cbfb3c397_6b11444325758d3bad670519.6b139e3a25758d3bad671aa0.6b139e3a25758d3bad671a9f:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/5 13:16:42) 4475452440446971:03d2a921e44044c385d3c368509bbd6c_6b2bcd37757cb1b579c60ddb.6b2bcd37757cb1b579c60ddd.6b2bcd37757cb1b579c60ddc:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/23 21:31:35) 4475452440446971:6b3ecdc514ab4ced993605538b08fad2_6b2bcd37757cb1b579c60ddb.6b2c6182757cb1b579c60e93.6b2c6182757cb1b579c60e92:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/24 08:04:18) 4475452440446971:7090b4ab7e2b46cd9fdfd3b64fb1c3f9_6b2bcd37757cb1b579c60ddb.6b2c7963757cb1b579c61207.6b2c7963757cb1b579c61206:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/24 09:46:11)",
+    "excerpt": "1.个人介绍 我是一名理工科大学生，这个项目来自我自己学习时反复卡住的三件事：读英文教材和论文，单词都认识，长句却读不懂；学公式，知道怎么写，却不知道每个符号在说什么；写英语作文，没人帮我改，不知道自己写的句子对不对。 所以，这个作品的第一个用户就是我自己。我希望它不只给出答案，还能让人看懂、动手试，并且知道自己错在哪里。 2.产品简介 是什么：「会说话的公式与句子」是一个 AI 学习网站，把难懂的英文长句和公式拆开讲明白，再让你亲手改一改、拖一拖，真正学会。 面向谁：主要面向要读英文资料、学公式的大学生，也适合练习英语写作的人。典型场景有三个：读教材和论文时弄懂长难句，写完英语作文后自己检查修改，学数理公式时理解符号和变化规律。…",
+    "title": "句子公式会说话",
+    "postUrl": "https://forum.trae.cn/t/topic/617466"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/7/e/07ee50c4682e27d7ad581bdf60237cb394cb794d.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/a/e/1aef51115b5be58d08dad77e8ce4b2870f7c97e0.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/a/e/1aef51115b5be58d08dad77e8ce4b2870f7c97e0_2_690x407.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/b/2/ab2063e6414c9067509df64a639d0266f8e8c0a6.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/b/2/ab2063e6414c9067509df64a639d0266f8e8c0a6_2_690x408.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/0/a/f0a8d22154fabafe3af7214d85f8f040c9c3d0d9.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/0/a/f0a8d22154fabafe3af7214d85f8f040c9c3d0d9_2_690x407.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/d/5/ed5e614856f329d8ea35c8a4be71cdc6feb48a6a.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/d/5/ed5e614856f329d8ea35c8a4be71cdc6feb48a6a_2_690x414.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/1/8/518310233cfefe9ae7f29db915f46277926e22c0.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/1/8/518310233cfefe9ae7f29db915f46277926e22c0_2_690x410.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/8/e/b8eafccbaf22bc2e1e386e5540453de1375ada13.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/8/e/b8eafccbaf22bc2e1e386e5540453de1375ada13_2_690x411.png"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/6/1/6618da3c5d3dff0964d45a3aad339b3f710acf2b.mp4"
+    ],
+    "experienceLinks": [
+      "https://37r1fhvlnfi8b2fn8e1.traesite.cn/"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617466",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

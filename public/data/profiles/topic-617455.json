@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617455,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617455",
+  "sourceUpdatedAt": "2026-12-24T03:58:51.447Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "0eb65111b7f5e4db8ea3b5cb181e2e24aeef366e80dcfebc529f01d9c7a78975",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u112607837823140",
+  "mediaStatus": {
+    "images": 19,
+    "videos": 1,
+    "experienceLinks": 0,
+    "sourceLinks": 20
+  },
+  "content": {
+    "text": "一、个人介绍 学校+专业：吉林工程技术师范学校，电气工程自动化 二、产品简介 是什么：造游学堂是一个在浏览器里打开就能用的编程学习小工具——每一关都是一个「坏掉的」小游戏：小人不动、跳不起来、会掉进坑里；右边摆着缺了一行的代码，补上这一行，游戏就活了。 面向谁：零基础、刚学编程的学生，以及想把小游戏改成练习题的信息技术老师。 功能： • 主线闯关：先玩坏掉的小游戏 → 看原理卡 → 补全代码 → 逐帧校验 → 进入下一关 • 原理卡：每一空配图解和逐步拆解，讲清楚这一行代码管什么 • 分档提示：卡住了先给思路，最后一档才给答案 • 逐帧校验：把「原版」和「你补的版本」放在同一套按键、同一个时钟里各跑 240 帧，逐帧比对状态和画面；从第几帧开始不一样、错成什么样，直接告诉你，还能点开那一帧看两张图的差别 • 数字实验室：通关后拖动速度、重力这些数字，左边画面立刻按新数值重跑 • 复述题：用自己的话说一遍这一行在干什么，说到点子上才算过 • 学习报告：每关的状态、试了几次、用了几档提示、填了什么，都记在本地，可一键导出 Markdown • 导入代码：粘贴、拖入或选择任意单文件 2D Canvas 小游戏，自动识别游戏循环、自动找候选行、逐处试挖（试不出对错差别的空不要），自动生成一关 设计理念 从「坏掉的现象」出发，而不是从语法出发。 不先讲变量、循环是什么，而是先给你一个能跑但坏掉的小游戏。想让它好起来，自然就会想知道那一行代码在干什么。 一关只讲一件事。 一空一行代码，一行一个概念：这一行管位置、管速度、管重力，还是管得分。少量、具体，零基础也不容易迷路。 对错由机器判定：行为等价才算懂。 把原版和你的版本放进同一套确定性时钟里，逐帧比对状态和画面（像素哈希），全部一致才算通过——不靠老师批改，也不靠模型打分，谁都可以复现。 错了，要说清楚错在哪，而不是只说你错了。 校验不通过时，会指出从第几帧开始不一样、是位置还是得分对不上、画面差在哪个区域，还能点开那一帧看两张图的差别。 提示分档，保护思考。 卡住了可以看提示，但一档一档来：先讲这一行在干什么，再给找线索的方向，最后一档才给答案。 做对之后，还要「懂了」。 通关解锁数字实验室和复述题：亲手把数字改大改小，看结果怎么变；再用自己的话把这一行说清楚——从做对，到看懂，再到说得出。 不止能学内置的关卡。 导入任意单文件 2D Canvas 小游戏，自动生成一关。老师自己的小游戏，也能一键变成练习题。 三、体验地址 造游学堂-交互原型-单文件.html (506.4 KB) 四、演示视频 五、TRAE 实践过程 f05d13abb608b725db8456e125df0e7c 1161×803 82.1 KB id：112607837823140:f9f9a706f64a4b72ad28352eacf30fc8_6b1672714ccee1b5e346af0d.6b1673c4cc8e1aa2a77c4a1c.6b1673c4cc8e1aa2a77c4a1b:TraeWork CN.3.4.30.no_sid.no_ppe.T(2026/12/7 16:52:20) 53437e8b442269fbe6b8665766743784 1099×783 99 KB id：112607837823140:ec01c1e1352b4acc9237ccef6bc2560b_6b1672714ccee1b5e346af0d.6b167b53cc8e1aa2a77c4a40.6b167b53cc8e1aa2a77c4a3f:TraeWork CN.3.4.30.no_sid.no_ppe.T(2026/12/7 17:24:36) 690c5a25e87d5348b23c7f961722ada5 1076×814 101 KB id：112607837823140:d3f0f7db2dd04c9387048e1ba8b9e22b_6b1672714ccee1b5e346af0d.6b1681fccc8e1aa2a77c4ae7.6b1681fccc8e1aa2a77c4ae6:TraeWork CN.3.4.30.no_sid.no_ppe.T(2026/12/7 17:53:00) 93943dd5df1ce222a0c9c99726cc0032 1422×768 104 KB 1c104baae5a7c87e4388c33726aca48a 1381×774 101 KB 调试过程 073facae7c7e3ac5d4b94978623df1a1 1218×798 97.2 KB id：112607837823140:74bfbb6690ef44989afa5bc6fc4d44f2_6b1672714ccee1b5e346af0d.6b168a8ccc8e1aa2a77c4bb3.6b168a8ccc8e1aa2a77c4bb2:TraeWork CN.3.4.30.no_sid.no_ppe.T(2026/12/7 18:29:32) 44c17ffabbcd30ff7582dbee4c0c6f52 1017×711 88.3 KB id：112607837823140:c043ff7a17b74f45896457dcfd54e8f2_6b1672714ccee1b5e346af0d.6b169023cc8e1aa2a77c4dd6.6b169023cc8e1aa2a77c4dd5:TraeWork CN.3.4.30.no_sid.no_ppe.T(2026/12/7 18:53:23) 096bcd152a9ac01ce8ef71be6ff654a4 1057×786 81.2 KB id：112607837823140:0d76809935b94a14b36acda453f6452e_6b1672714ccee1b5e346af0d.6b169e7dcc8e1aa2a77c4ed8.6b169e7dcc8e1aa2a77c4ed7:TraeWork CN.3.4.30.no_sid.no_ppe.T(2026/12/7 19:54:38) 18c821aef4cf524d3dbfa4593cd6f809 1360×863 72.8 KB id：112607837823140:bd2eea51c33a4b0281b566826947f372_6b1be6d94282bc0ad9cd1a3e.6b1e5b08c03eb8cdd845aeb5.6b1e5b08c03eb8cdd845aeb4:TraeWork CN.3.4.33.no_sid.no_ppe.T(2026/12/13 16:44:56)",
+    "excerpt": "一、个人介绍 学校+专业：吉林工程技术师范学校，电气工程自动化 二、产品简介 是什么：造游学堂是一个在浏览器里打开就能用的编程学习小工具——每一关都是一个「坏掉的」小游戏：小人不动、跳不起来、会掉进坑里；右边摆着缺了一行的代码，补上这一行，游戏就活了。 面向谁：零基础、刚学编程的学生，以及想把小游戏改成练习题的信息技术老师。 功能： • 主线闯关：先玩坏掉的小游戏 → 看原理卡 → 补全代码 → 逐帧校验 → 进入下一关 • 原理卡：每一空配图解和逐步拆解，讲清楚这一行代码管什么 • 分档提示：卡住了先给思路，最后一档才给答案 • 逐帧校验：把「原版」和「你补的版本」放在同一套按键、同一个时钟里各跑 240 帧，逐帧比对状态和画面…",
+    "title": "学习科研——造游学堂",
+    "postUrl": "https://forum.trae.cn/t/topic/617455"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/c/4/1c45a1173c68023cf8a0961cea8d56e0854ad14e.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/0/0/500c3502bd70ad610724266107dabb97be2136b8.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/0/0/500c3502bd70ad610724266107dabb97be2136b8_2_690x477.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/e/b/4eb17e84b3826032c33aa7f3ef10c2a18cc786d4.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/e/b/4eb17e84b3826032c33aa7f3ef10c2a18cc786d4_2_690x491.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/0/f/b0f251bb00019b431b79e0b54718dbad79928b1e.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/0/f/b0f251bb00019b431b79e0b54718dbad79928b1e_2_660x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/f/1/7f1196a5c26efc72288242ebc05dbd4a3ab7c322.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/f/1/7f1196a5c26efc72288242ebc05dbd4a3ab7c322_2_690x372.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/0/f/70f77343973d75f520428cf7fec737c95b3dcf58.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/0/f/70f77343973d75f520428cf7fec737c95b3dcf58_2_690x386.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/2/9/02929a1f0ab9c9534caacde91fbb65731d11da4e.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/2/9/02929a1f0ab9c9534caacde91fbb65731d11da4e_2_690x452.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/d/5/0d5fa92e842498f609fb389e6ac685991d46d921.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/d/5/0d5fa92e842498f609fb389e6ac685991d46d921_2_690x482.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/3/8/438b00eeb5f8e049141d09d67c3a4c4cd1b7f961.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/3/8/438b00eeb5f8e049141d09d67c3a4c4cd1b7f961_2_672x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/b/8/5b81fec676b39a1d59acb8fb1ae83a4650f22a38.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/b/8/5b81fec676b39a1d59acb8fb1ae83a4650f22a38_2_690x437.png"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/7/5/e75a487db6953437a6605eb762270da195a0494b.mp4"
+    ],
+    "experienceLinks": []
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617455",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

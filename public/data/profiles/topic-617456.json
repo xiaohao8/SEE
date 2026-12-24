@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617456,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617456",
+  "sourceUpdatedAt": "2026-12-24T03:58:53.137Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "c04fb6129933ec9d9988231cd0c60d769f7059c0eca53b8d17ecc1e1524b009b",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u2030156524291555",
+  "mediaStatus": {
+    "images": 21,
+    "videos": 1,
+    "experienceLinks": 1,
+    "sourceLinks": 23
+  },
+  "content": {
+    "text": "1.个人介绍 大家好，我是范宇宏，成都东软学院，软件工程专业大三阶段，接触vibecoding差不多半年。 随着ai技术的发展，计算机界受到了很多革新，我常认为冲击之下一定蕴含着机会，所以我一直在积极探索。 2. 产品简介 是什么 AgentTransfer 是一款运行在 Windows 桌面端的 AI 编程项目交接工具 。它解决的核心问题是：一个项目在 AI 工具里做到一半，需要 换工具（如 Codex ↔ TRAE ↔ Claude Code）、换电脑或换人接手 时，如何把 未提交代码、关键对话、项目规则和缺失清单 安全打包，并以轻量上下文恢复到新工具里继续开发。 面向谁 同时使用多个 AI 编程工具（TRAE、Codex、Claude Code）的开发者； 需要把做到一半的代码任务交给队友、跨设备继续开发的学生团队与独立开发者。 核心功能与使用路径 交出端（把工作交出来） ： 支持读取 Codex （按项目分组、自动过滤后台子代理）、 Claude Code （按真实项目分组）和 TRAE image 1920×1287 181 KB image 2138×1395 318 KB 一键勾选“保存当前代码修改”，将未提交的代码改动、对话记录、项目规则和校验信息打包为结构清晰的本地交接包；默认完全本地处理，不上传数据。如需异机交互，只需将生成的交接包发给对方即可。 image 2150×1448 331 KB 接手端（把工作接过来） ： 当收到交接包后，即可使用软件的接手功能，直接导入交接包即可。 image 2163×1454 267 KB 先检查再恢复 ：只读检查交接包完整性、列出已带入内容与缺失清单； image 1920×1276 236 KB 基础筛选 + 可选 AI 辅助筛选 ：避免直接塞入全量对话导致上下文超限；先通过本地规则筛选 + 可选 AI 辅助筛选 ，以精简的低上下文启动新对话，其余历史分段归档在 history/ 中供新 Agent 按需回读； image 2147×1452 364 KB 独立工作区恢复 ：Git 仓库优先创建隔离 worktree（无 Git 的完整源码项目支持快照复制），不污染原代码目录；恢复后可自动打开 TRAE 工作区 、写入 Claude Code 项目入口或创建 Codex 新线程 。 image 1337×1066 152 KB image 2161×1420 346 KB 不足说明 ： 不能够“无损搬家” ：无法原封不动克隆旧聊天窗口，而是在独立工作区中安全接续； TRAE 采集限制 ：只能获取开启自动记录（Hook）之后产生的新对话，开启前的旧对话无法读取；仅记录用户消息与 AI 最终回复，不补写未记录的工具调用； 安全底线 ：绝不复制环境变量密钥/密码值；三端接手目前仅支持包含真实源码的项目目录。 3. 体验地址： https://37rmv9j8zctwetpclls.traesite.cn/ AgentTransfer-1.0.1-portable.zip (24.8 MB) 4. 演示视频 【AgentTransfer：跨工具项目交接助手，换设备换工具都能接着开发。】 https://www.bilibili.com/video/BV1qJSszgEwH/?share_source=copy_web&vd_source=7cd97f58d6bb89f194e94b5e1ec651ce 5. TRAE 实践过程 image 505×556 5.79 KB image 2556×1524 404 KB image 2543×1523 284 KB 2030156524291555:e708521881034662bf7d06aaaaeb0802_6b0ab3731c92e3dff0b27bbe.6b0ab3731c92e3dff0b27bc0.6b0ab3731c92e3dff0b27bbf:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/11/28 18:56:51) 2030156524291555:d7ee7de3ec044fdcb1830758c31f5f65_6b0e92e3bdfe96dbda8aa8a5.6b0e92e3bdfe96dbda8aa8a7.6b0e92e3bdfe96dbda8aa8a6:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/1 17:26:59) 2030156524291555:4f93aadc556b4156aec0bee45242fe82_6b0d54da649a50cae8c4f193.6b0d54da649a50cae8c4f195.6b0d54da649a50cae8c4f194:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/11/30 18:50:02) 2030156524291555:443533593fc54852b986cab5e198648c_6b10eacfcdf8a6d0c16da31e.6b10eacfcdf8a6d0c16da320.6b10eacfcdf8a6d0c16da31f:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/3 12:06:39) 2030156524291555:5421eac0477344ef9df04cbb0bc52f59_6b111d34d1f48c1500f2e4fe.6b111d34d1f48c1500f2e500.6b111d34d1f48c1500f2e4ff:T raeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/3 15:41:40) 2030156524291555:f43415592f80411c89022e172db5452f_6b12b133de82e43e273b963f.6b12b133de82e43e273b9641.6b12b133de82e43e273b9640:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/4 20:25:23) 2030156524291555:dfd88c74f1ab4de2899d8cce9da2fa23_6b18d0cc8ceae3b450b1ab34.6b18d0cc8ceae3b450b1ab36.6b18d0cc8ceae3b450b1ab35:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/9 11:53:49) 2030156524291555:63769809406c4d9e8684de166dad0918_6b0cf1ec194676b0fc37a5b2.6b0cf1ec194676b0fc37a5b4.6b0cf1ec194676b0fc37a5b3:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/11/30 11:47:57) 2030156524291555:3c6b9a52c2794b328ba86cf337870ed3_6b239dbe0d30cefdde1f59cf.6b239dbe0d30cefdde1f59d1.6b239dbe0d30cefdde1f59d0:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/17 16:30:54) 2030156524291555:504e2467b5c14da5b3f97343c9bf7e38_6b291ba74b6fc5e01096f6f8.6b291ba74b6fc5e01096f6fa.6b291ba74b6fc5e01096f6f9:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/21 20:29:27) Session ID 怎么找 ：它是 TRAE 每段对话任务的唯一标识。请保留关键任务的对话记录，双击 TRAE 的对话复制对应 Session ID，发帖时附上。 [image] 也欢迎补充开发中的踩坑经历、解决方法和心得。",
+    "excerpt": "1.个人介绍 大家好，我是范宇宏，成都东软学院，软件工程专业大三阶段，接触vibecoding差不多半年。 随着ai技术的发展，计算机界受到了很多革新，我常认为冲击之下一定蕴含着机会，所以我一直在积极探索。 2. 产品简介 是什么 AgentTransfer 是一款运行在 Windows 桌面端的 AI 编程项目交接工具 。它解决的核心问题是：一个项目在 AI 工具里做到一半，需要 换工具（如 Codex ↔ TRAE ↔ Claude Code）、换电脑或换人接手 时，如何把 未提交代码、关键对话、项目规则和缺失清单 安全打包，并以轻量上下文恢复到新工具里继续开发。 面向谁 同时使用多个 AI 编程工具（TRAE、Codex、C…",
+    "title": "AgentTransfer：跨工具项目交接助手，换设备换工具都能接着开发。",
+    "postUrl": "https://forum.trae.cn/t/topic/617456"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/2/8/c28fe10aa4e95c9f2ce234c4236783f304c33258.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/2/8/c28fe10aa4e95c9f2ce234c4236783f304c33258_2_690x462.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/9/3/893051dec3599aedf58f0fe70684f3a035ac612e.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/9/3/893051dec3599aedf58f0fe70684f3a035ac612e_2_690x450.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/1/2/012a96f7b20ae25c287703fa60dfbb94027febed.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/1/2/012a96f7b20ae25c287703fa60dfbb94027febed_2_690x464.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/8/b/38b15f67deacbaa94c3c70260698da64fa4c9fc5.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/8/b/38b15f67deacbaa94c3c70260698da64fa4c9fc5_2_690x463.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/4/3/84368b0f97297ed381d4d72d64a78d3c2f68b567.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/4/3/84368b0f97297ed381d4d72d64a78d3c2f68b567_2_690x458.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/7/2/c72dab50907048ec958134db3c51404b1112c434.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/7/2/c72dab50907048ec958134db3c51404b1112c434_2_690x466.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/4/7/447f6a152bb78488c59a97e65e46471412897183.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/4/7/447f6a152bb78488c59a97e65e46471412897183_2_627x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/3/1/63153313ae4c751d00e005dd4be0f92893c6ee26.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/3/1/63153313ae4c751d00e005dd4be0f92893c6ee26_2_690x453.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/c/3/4c39942af5d65e1803dee89bad5c8cf26095552c.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/5/0/150abb76c19141f153160133a52002b2967b1ec6.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/5/0/150abb76c19141f153160133a52002b2967b1ec6_2_690x411.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/c/e/1ce87d9846260aa3b798cf978d2bf336d84584dc.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/c/e/1ce87d9846260aa3b798cf978d2bf336d84584dc_2_690x413.png"
+    ],
+    "videos": [
+      "https://www.bilibili.com/video/BV1qJSszgEwH/?share_source=copy_web&vd_source=7cd97f58d6bb89f194e94b5e1ec651ce"
+    ],
+    "experienceLinks": [
+      "https://37rmv9j8zctwetpclls.traesite.cn/"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617456",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

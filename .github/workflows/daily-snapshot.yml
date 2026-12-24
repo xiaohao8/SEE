@@ -38,6 +38,11 @@ jobs:
         with:
           node-version: "22"
 
+      # siteUrl 为空只提示 warning，不阻断快照：此时页面不会输出 canonical / og:url 绝对地址。
+      - name: 检查 siteUrl 是否为空（仅告警）
+        run: >-
+          node -e "const fs=require('node:fs');const s=String(JSON.parse(fs.readFileSync('config/site.json','utf8')).siteUrl||'').trim();if(!s){console.log('::warning title=siteUrl 为空::config/site.json 的 siteUrl 为空字符串，本次构建不会输出 canonical / og:url 绝对地址。');}else{console.log('siteUrl 当前值：'+s);}"
+
       # 采集失败会写降级快照并保留旧站点池；这里不吞掉失败，让日志里看得见。
       - name: 采集赛区索引（stations.json）
         run: npm run collect
@@ -66,6 +71,12 @@ jobs:
       - name: 打包离线单文件
         run: npm run standalone
 
+      # 用 run_id 命名独立副本，提交 git 时不包含 snapshot-artifacts，只在 workflow 产物中留存。
+      - name: 留存本次 dist 版本副本（不覆盖旧版本）
+        run: |
+          mkdir -p snapshot-artifacts/dist
+          cp -p dist/see-standalone.html "snapshot-artifacts/dist/see-standalone-${GITHUB_RUN_ID}.html"
+
       - name: 提交快照回仓库
         id: commit
         run: |
@@ -82,6 +93,7 @@ jobs:
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
+      # artifact 名称带唯一 github.run_id，历史运行产物不会被新运行覆盖。
       - name: 归档本次产物
         uses: actions/upload-artifact@v4
         with:
@@ -89,6 +101,7 @@ jobs:
           path: |
             reports/**
             dist/see-standalone.html
+            snapshot-artifacts/dist/see-standalone-${{ github.run_id }}.html
           retention-days: 30
           if-no-files-found: error
 

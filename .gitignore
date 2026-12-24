@@ -4,3 +4,4 @@ dist/
 .backup/
 .trae-html-share-packages/
 *.log
+.cache/

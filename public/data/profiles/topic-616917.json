@@ -3,9 +3,9 @@
   "topicId": 616917,
   "sourceUrl": "https://forum.trae.cn/t/topic/616917",
   "sourceUpdatedAt": "2026-12-23T12:26:49.840Z",
-  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
   "contentHash": "7069eeb924f2d06afb0ddd98e4ce6cdf19650632099faea6cbb697e06dc2da51",
-  "previousVersion": null,
+  "previousVersion": "2026-12-24T06:48:28.782Z",
   "collectionStatus": "ok",
   "author": "kirito1",
   "mediaStatus": {
@@ -93,10 +93,15 @@
   },
   "source": {
     "url": "https://forum.trae.cn/t/topic/616917",
-    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
     "method": "public-json-first-post"
   },
   "problem": "独自旅游住宿便宜酒店民宿时怕被偷拍，网上探测小工具是否靠谱无从判断",
+  "audience": "独自住进陌生房间、背起书包出行的人",
+  "interaction": "打开工作台→接入硬件或载入演练样本→看待查目标→拍手/拔电验真→光学补盲→脱敏导出存证归档",
+  "technology": "ESP32-C5 双频被动嗅探硬件，免安装浏览器工作台；USB WebSerial 本地直连，TRAE 一键部署",
+  "barrier": "真机 WebSerial 直连、热点配网与完整实时帧需连接硬件（或看演示视频）",
+  "boundary": "公网静态版 AI 问答降级为本地规则兜底",
   "extraction": {
     "problem": {
       "confidence": "strong",
@@ -121,9 +126,18 @@
       "evidence": "一枚钥匙扣大小的 ESP32-C5 双频被动嗅探硬件 ＋ 一个免安装的浏览器工作台",
       "source": "public-json-first-post",
       "appliedAt": "2026-12-24T01:58:55.910Z"
+    },
+    "barrier": {
+      "confidence": "strong",
+      "evidence": "真机相关的 WebSerial 直连、热点配网与完整实时帧，需要连接硬件或看演示视频。",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T05:03:46.437Z"
+    },
+    "boundary": {
+      "confidence": "strong",
+      "evidence": "公网静态版把 AI 问答降级为本地规则兜底",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T05:03:46.437Z"
     }
-  },
-  "audience": "独自住进陌生房间、背起书包出行的人",
-  "interaction": "打开工作台→接入硬件或载入演练样本→看待查目标→拍手/拔电验真→光学补盲→脱敏导出存证归档",
-  "technology": "ESP32-C5 双频被动嗅探硬件，免安装浏览器工作台；USB WebSerial 本地直连，TRAE 一键部署"
+  }
 }

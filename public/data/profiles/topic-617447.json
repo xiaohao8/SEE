@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617447,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617447",
+  "sourceUpdatedAt": "2026-12-24T03:41:06.941Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "cf4b427b1716098d1e9d4e0495655f03d741880f1c0b76c001375b57a6356f93",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u2056557462821082",
+  "mediaStatus": {
+    "images": 9,
+    "videos": 1,
+    "experienceLinks": 1,
+    "sourceLinks": 11
+  },
+  "content": {
+    "text": "7d853ce4-2c03-4413-b644-7a5693bba11c 1920×1199 372 KB 76612425-40e6-4bad-bea9-1e12c9a2619d 1920×1201 229 KB ea0ea309-d546-4afc-ba97-ac625e1f2000 1920×1203 223 KB fa3fd58e-5288-4390-a773-c54b9e529d56 1920×1199 370 KB 一、作品简介 PhotoAI Studio田野影像工作台源于田野调研真实工作，把批量归档、框选脱敏、三种文风图注、出处水印、压缩导出与台账做成浏览器本地工作流，照片不上云。别人修脸，我们修田野照片的工作流。 二、在线体验 37rh1d9ecst4589n4do.traesite.cn PhotoAI Studio 田野影像工作台 为基层宣传干部、乡村文旅运营、调研学生准备的田野照片工作流：批量上传、逐张标注、自动归档命名，全程本地运行。 点一键示例体验完整流程。 三、核心功能 归档（EXIF与微信无EXIF兜底）、脱敏打码、调研报告/公众号/教材三种图注、出处水印、Word/公众号/PPT压缩导出与台账。 四、为什么做 农村发展研究生田野调研整理照片耗时，服务基层宣传、乡村文旅、调研学生、公益组织。 五、TRAE实践过程 赛事期间从0搭建，Session ID：6b2b7fb62ac97691fd0e220a、6b2b89182ac97691fd0e227b、6b2b93fa2ac97691fd0e234f。 开发截图与演示视频见附件。",
+    "excerpt": "7d853ce4-2c03-4413-b644-7a5693bba11c 1920×1199 372 KB 76612425-40e6-4bad-bea9-1e12c9a2619d 1920×1201 229 KB ea0ea309-d546-4afc-ba97-ac625e1f2000 1920×1203 223 KB fa3fd58e-5288-4390-a773-c54b9e529d56 1920×1199 370 KB 一、作品简介 PhotoAI Studio田野影像工作台源于田野调研真实工作，把批量归档、框选脱敏、三种文风图注、出处水印、压缩导出与台账做成浏览器本地工作流，照片不上云。别人修脸，我们修田野照片的工作流。…",
+    "title": "学习科研＋社会公益＋PhotoAI Studio 田野影像工作台",
+    "postUrl": "https://forum.trae.cn/t/topic/617447"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/2/c/22c9de6555f264f9b936ce7b95fcfd74e6b11404.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/2/c/22c9de6555f264f9b936ce7b95fcfd74e6b11404_2_690x430.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/e/a/bea86db6eed018ce8237701b10622437df527051.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/e/a/bea86db6eed018ce8237701b10622437df527051_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/a/5/4a5c2740d884fc94f76c71ef4a01995a87fb8b8c.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/a/5/4a5c2740d884fc94f76c71ef4a01995a87fb8b8c_2_690x432.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/9/1/b917f45157c6f2d88ced1d689b0c83aedd7f8a2d.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/9/1/b917f45157c6f2d88ced1d689b0c83aedd7f8a2d_2_690x430.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/8/3/c838c29d5b250298ee3f3d906b86b85d536d6774.png"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/9/a/39a869248f0a692cec8dd5be5f53ae4a83b2f318.mp4"
+    ],
+    "experienceLinks": [
+      "https://37rh1d9ecst4589n4do.traesite.cn"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617447",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

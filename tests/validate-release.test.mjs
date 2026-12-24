@@ -55,26 +55,28 @@ function run(overrides = {}) {
   });
 }
 
-test("正例：59 站 / 147 边 / 0 人工核验 / 0 connected / 无“未说明” / 时间合法 → ok=true", () => {
+test(`正例：${RED_LINES.STATION_COUNT} 站 / ${RED_LINES.EDGE_COUNT} 边 / 0 人工核验 / 0 connected / 无“未说明” / 时间合法 → ok=true`, () => {
   const result = run();
   assert.equal(result.ok, true);
   assert.deepEqual(result.errors, []);
   assert.deepEqual(result.info, []);
 });
 
-test("M1：候选边 uniqueEdges=146 时非 0 退出语义（errors 含具体原因）", () => {
+test("M1：候选边 uniqueEdges 少 1 时非 0 退出语义（errors 含具体原因）", () => {
   const relations = makeRelations();
-  relations.stats.uniqueEdges = 146;
+  const invalidCount = RED_LINES.EDGE_COUNT - 1;
+  relations.stats.uniqueEdges = invalidCount;
   const result = run({ relations });
   assert.equal(result.ok, false);
-  assert.ok(result.errors.includes("候选边数量必须为 147（relations.stats.uniqueEdges），实际为 146"));
+  assert.ok(result.errors.includes(`候选边数量必须为 ${RED_LINES.EDGE_COUNT}（relations.stats.uniqueEdges），实际为 ${invalidCount}`));
 });
 
-test("M2：relations.entries 长度=146 时判失败", () => {
-  const relations = makeRelations(146);
+test("M2：relations.entries 长度少 1 时判失败", () => {
+  const invalidCount = RED_LINES.EDGE_COUNT - 1;
+  const relations = makeRelations(invalidCount);
   const result = run({ relations });
   assert.equal(result.ok, false);
-  assert.ok(result.errors.includes("候选关系条目数必须为 147（relations.entries.length），实际为 146"));
+  assert.ok(result.errors.includes(`候选关系条目数必须为 ${RED_LINES.EDGE_COUNT}（relations.entries.length），实际为 ${invalidCount}`));
 });
 
 test("M3：任一条 reviewStatus 非 candidate 时判失败并给首个命中位置", () => {
@@ -99,12 +101,13 @@ test("M4：stats.connected=1 且存在 status=connected 站记录时两条错误
   assert.ok(result.errors.includes("状态为 connected 的站记录必须为 0（stations[*].status === \"connected\"），实际为 1"));
 });
 
-test("M5：站点 58 条且 stats.total=58 时两条错误同时出现", () => {
-  const stations = makeStations(58);
+test("M5：站点数少 1 且 stats.total 同步少 1 时两条错误同时出现", () => {
+  const invalidCount = RED_LINES.STATION_COUNT - 1;
+  const stations = makeStations(invalidCount);
   const result = run({ stations });
   assert.equal(result.ok, false);
-  assert.ok(result.errors.includes("站点数必须为 59（stations.stations.length），实际为 58"));
-  assert.ok(result.errors.includes("站点总数必须为 59（stations.stats.total），实际为 58"));
+  assert.ok(result.errors.includes(`站点数必须为 ${RED_LINES.STATION_COUNT}（stations.stations.length），实际为 ${invalidCount}`));
+  assert.ok(result.errors.includes(`站点总数必须为 ${RED_LINES.STATION_COUNT}（stations.stats.total），实际为 ${invalidCount}`));
 });
 
 test("M6：站记录任意字符串含“未说明”时判失败并给出路径", () => {
@@ -174,20 +177,20 @@ test("时间格式：diff 时间非法时判失败，缺失时只记录 info 不
 });
 
 test("错误聚合顺序固定为 EDGE → REVIEW → CONN → STATION → NOTSTATED → TIME", () => {
-  const stations = makeStations(58);
+  const stations = makeStations(RED_LINES.STATION_COUNT - 1);
   stations.stats.connected = 2;
   stations.stations[0] = { ...stations.stations[0], status: "connected", summary: "未说明" };
   const relations = makeRelations();
-  relations.stats.uniqueEdges = 146;
+  relations.stats.uniqueEdges = RED_LINES.EDGE_COUNT - 1;
   relations.entries[0] = { reviewStatus: "reviewed", fromTopicId: 600000, toTopicId: 600001 };
   relations.generatedAt = "bad-time";
   const result = validatePublishedData({ stations, relations, diff: null });
 
   const indexOf = (prefix) => result.errors.findIndex((message) => message.startsWith(prefix));
-  const edge = indexOf("候选边数量必须为 147");
+  const edge = indexOf(`候选边数量必须为 ${RED_LINES.EDGE_COUNT}`);
   const review = indexOf("人工核验候选边必须为 0");
   const connected = indexOf("connected 必须为 0");
-  const station = indexOf("站点数必须为 59");
+  const station = indexOf(`站点数必须为 ${RED_LINES.STATION_COUNT}`);
   const notStated = indexOf("站记录禁止出现「未说明」");
   const time = indexOf("快照时间格式非法（relations.generatedAt）");
   assert.ok(edge >= 0 && review > edge, "REVIEW 应在 EDGE 之后");
@@ -215,7 +218,7 @@ function makeTempRoot({ withRelations = true } = {}) {
   writeFileSync(path.join(rootDir, "data/seed-stations.json"), readFileSync("data/seed-stations.json"));
   if (withRelations) {
     const relations = JSON.parse(readFileSync("public/data/relations.json", "utf8"));
-    relations.stats.uniqueEdges = 146;
+    relations.stats.uniqueEdges = RED_LINES.EDGE_COUNT - 1;
     writeFileSync(path.join(rootDir, "public/data/relations.json"), JSON.stringify(relations));
   }
   return rootDir;
@@ -227,7 +230,7 @@ test("main(rootDir) 链路：篡改 relations 后返回 ok=false 并聚合具体
   try {
     const result = await main({ rootDir });
     assert.equal(result.ok, false);
-    assert.ok(result.errors.some((message) => message.includes("候选边数量必须为 147（relations.stats.uniqueEdges），实际为 146")));
+    assert.ok(result.errors.some((message) => message.includes(`候选边数量必须为 ${RED_LINES.EDGE_COUNT}（relations.stats.uniqueEdges），实际为 ${RED_LINES.EDGE_COUNT - 1}`)));
   } finally {
     rmSync(rootDir, { recursive: true, force: true });
   }

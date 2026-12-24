@@ -55,6 +55,8 @@ function collectResourceRefs(html) {
   for (const match of markup.matchAll(tagPattern)) {
     const tag = match[1].toLowerCase();
     const attrs = parseAttributes(match[2]);
+    // canonical 只声明规范地址，不会发起资源加载；siteUrl 非空时它应保留在产物中。
+    if (tag === "link" && (attrs.get("rel") || "").toLowerCase() === "canonical") continue;
     for (const attrName of RESOURCE_ATTRS[tag] ?? []) {
       const raw = attrs.get(attrName);
       if (raw === undefined) continue;

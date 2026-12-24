@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617434,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617434",
+  "sourceUpdatedAt": "2026-12-24T03:24:01.553Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "905ac3b471254e6882d102cf7bd7277446b4d95b9a70e74e2fe43bbefd9c9037",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u4413910386743129",
+  "mediaStatus": {
+    "images": 9,
+    "videos": 2,
+    "experienceLinks": 2,
+    "sourceLinks": 13
+  },
+  "content": {
+    "text": "1. 个人介绍 学校 + 专业：广东东软学院，电子信息工程 基础信息：我是一名跨方向学习的大一学生，之前是园林技术大专，现在转入电子信息工程。擅长 C/C++ 原生开发，习惯用 Vibe Coding 边调试边迭代，喜欢不靠游戏引擎，只用系统底层 API 亲手做出带画面、交互的程序。 创作灵感：平时 C 语言课程作业大多只有黑框控制台，只能输入数字、看文字结果，很难直观看到代码的表现力，我想尝试只用原生 Win32 GDI 写一个完整可玩的动作游戏。 开放补充： 第一次意识到这个痛点：一次写完控制台排序作业，看着黑乎乎的窗口，我在想，同样是 C++，能不能不靠任何引擎，自己画出角色、攻击动画，做成能操作的小游戏。 第一个用户就是我自己，之后我拿给同班同学试玩。他之前写 C++ 作业也只能在控制台里调试，想做游戏只会觉得门槛很高、不知道从哪里下手。 如果没有这个作品，他想要做一个动作游戏，大概率会直接去找现成游戏引擎，很难体会底层绘图、碰撞判定、状态机这些基础原理。 项目累计投入约 42 小时，前后迭代 14 个版本，同学试玩后跟我说：“原来不用 Unity 也能做出这么流畅的游戏。” 2. 产品简介 是什么：一款基于 Dev-C++、原生 Win32 GDI 开发的桌面俯视角肉鸽动作游戏《烬灯行者：八戒斩僵》，零第三方游戏引擎，用来展示原生 C++ 图形编程的效果。 面向谁：喜欢 C/C++ 编程、想学习底层图形绘制、爱好肉鸽动作游戏的学生和编程爱好者；适合课程展示、技术交流、创意作品演示。 功能 & 用户使用路径： 启动游戏，在标题界面选择【标准 / 炼狱】难度，确认进入秘境； 屏幕截图 2026-12-24 102037 1920×1105 288 KB WASD 控制角色移动，鼠标左键释放九齿钉耙三连斩，附带扇形攻击判定与击退效果； 屏幕截图 2026-12-18 172343 1920×1096 151 KB 空格键瞬步闪避，角色升到指定等级解锁 Q、E、R 三个技能； 击杀怪物获取经验，升级后弹出三选一祝福，自由搭配强化角色； 到达指定等级召唤领主 Boss，Boss 血量降低后进入狂暴二阶段； ESC 随时暂停，击败最终领主后进入胜利结算界面；角色血量归零则游戏失败。 3. 体验地址 烬灯行者_八戒斩僵.html (146.3 KB) 说明：本作品本体是 Windows 桌面程序，HTML 原型只还原游戏菜单、战斗界面、祝福选择、暂停、结算的交互流程，用来满足提交要求；完整真实游玩效果以演示视频为准。 4. 演示视频 哔哩哔哩 《烬灯行者：八戒斩僵》_哔哩哔哩bilibili 简介：一款基于 Dev-C++、原生 Win32 GDI 开发的桌；更多实用攻略教学，爆笑沙雕集锦，你所不知道的游戏知识，热门游戏视频7*24小时持续更新,尽在哔哩哔哩bilibili 视频播放量 0、弹幕量 0、点赞数 1、投硬币枚数 0、收藏人数 0、转发人数 1, 视频作者 kk落叶, 作者简介 ，相关视频：新做的屋子头，【BiliBili toy |... 时长：2～3 分钟，上传 B 站公开。 5. TRAE 实践过程 屏幕截图 2026-12-24 111343 1233×1164 75.1 KB 屏幕截图 2026-12-24 111414 1278×751 50 KB 开发完整流程： 需求构思与玩法设计 确定作品方向：不用游戏引擎，只用 C++ + Win32 GDI 做俯视角肉鸽动作游戏。规划整套循环：选难度、移动攻击、击杀拿经验、升级抽祝福、挑战 Boss、结算胜负，确定六大游戏状态：标题、战斗、升级、暂停、胜利、失败。 整体架构与数据结构设计 使用结构体封装玩家、怪物、投射物属性，用 vector 动态管理怪物和子弹。划分程序模块：输入采集、游戏逻辑更新、状态切换、绘图渲染，保证逻辑和绘制分开，方便后续调试。 基础窗口与 GDI 渲染搭建 创建 Win32 窗口，搭建消息循环。实现双缓冲离屏绘制，拦截背景擦除消息，解决画面闪烁撕裂问题，为后续绘制角色、怪物、血条打下基础。 战斗算法开发 实现 WASD 移动、鼠标瞄准、三连斩扇形攻击判定、圆与圆碰撞检测、击退效果。接着写怪物基础 AI：追踪玩家、靠近攻击，加上伤害飘字、预警圈反馈。 升级祝福系统 & Boss 逻辑开发 写经验值获取、升级判定；用洗牌算法实现随机三选一祝福，祝福可以叠加强化角色。设计阶段领主，给 Boss 增加血条、半血狂暴二阶段机制。 技能与辅助功能开发 完成瞬步闪避、Q/E/R 技能释放、无敌帧判定；增加 ESC 暂停功能，区分胜利、失败结算界面。 排错、兼容性调试 依次解决遇到的问题：中文 GBK 乱码、gdi32 链接未定义、 windows.h 的 min/max 宏冲突、怪物穿模、绘制偏移等 bug，在 Dev-C++ 上反复测试兼容。",
+    "excerpt": "1. 个人介绍 学校 + 专业：广东东软学院，电子信息工程 基础信息：我是一名跨方向学习的大一学生，之前是园林技术大专，现在转入电子信息工程。擅长 C/C++ 原生开发，习惯用 Vibe Coding 边调试边迭代，喜欢不靠游戏引擎，只用系统底层 API 亲手做出带画面、交互的程序。 创作灵感：平时 C 语言课程作业大多只有黑框控制台，只能输入数字、看文字结果，很难直观看到代码的表现力，我想尝试只用原生 Win32 GDI 写一个完整可玩的动作游戏。 开放补充： 第一次意识到这个痛点：一次写完控制台排序作业，看着黑乎乎的窗口，我在想，同样是 C++，能不能不靠任何引擎，自己画出角色、攻击动画，做成能操作的小游戏。 第一个用户就是我…",
+    "title": "烬灯行者：八戒斩僵",
+    "postUrl": "https://forum.trae.cn/t/topic/617434"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/c/6/6c66ec941fef587ac206726dd938807677db626e.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/c/6/6c66ec941fef587ac206726dd938807677db626e_2_690x397.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/3/3/73319ebcdca36b42c419193606432ff60ff3f298.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/3/3/73319ebcdca36b42c419193606432ff60ff3f298_2_690x393.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/3/9/239b983647759e2eafe176261a673cb2c649419c.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/4/1/641142d855bc8e37564484e3f30b8a1d8df7f4d5.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/4/1/641142d855bc8e37564484e3f30b8a1d8df7f4d5_2_529x499.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/e/b/debedb6739d6c78f5052f785415f1889e87261dc.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/e/b/debedb6739d6c78f5052f785415f1889e87261dc_2_690x405.png"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/8/e/08e51e1eacbdd5873e3437d23ee96e3f467a0e71.mp4",
+      "https://www.bilibili.com/video/BV1A2SszQEVM/"
+    ],
+    "experienceLinks": [
+      "https://i0.hdslb.com/bfs/static/jinkela/long/images/favicon.ico",
+      "https://i2.hdslb.com/bfs/archive/9c07016c0f7dbe8bd6a6f0b157ea5d93da7a534c.jpg@1200w_630h"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617434",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

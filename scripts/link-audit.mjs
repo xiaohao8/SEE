@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const EXPECTED_STATIONS = 59;
+const EXPECTED_STATIONS = 100;
 const ORIGINAL_URL_PATTERN = /^https:\/\/forum\.trae\.cn\/t\/topic\/([1-9]\d*)$/;
 
 const ISSUE_LABELS = {

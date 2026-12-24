@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617450,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617450",
+  "sourceUpdatedAt": "2026-12-24T03:45:23.586Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "83738561963b70d1046e77f386fc14b098b0523bc432d07484b7abc96aa94333",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u4220361133525168",
+  "mediaStatus": {
+    "images": 29,
+    "videos": 2,
+    "experienceLinks": 1,
+    "sourceLinks": 32
+  },
+  "content": {
+    "text": "一、个人介绍 董智伟，中国矿业大学徐海学院计算机科学与技术专业 2024 级本科生。正在备考大学英语四级，也在找实习。平时习惯把重复的学习流程做成顺手的小工具，这个小助手先是做给自己用的。 二、产品简介 是什么 ：四级冲刺小助手（CET-4 Sprint）是一个 单文件、纯前端 的四级备考网页工具。整个应用只有一个 index.html （134 KB）、一个 <script> 、零外部依赖、零后端、零注册——下载后双击用浏览器打开就能用，学习数据保存在浏览器 localStorage 里，离线也能用。 面向谁 ：备考大学英语四级（CET-4）的同学，尤其是想利用碎片时间背词刷题、又需要一条“计划 → 背词 → 刷题 → 复盘 → 专注”完整闭环的同学。 核心功能（8 大模块） ： 模块 能做什么 仪表盘 考试倒计时、连续打卡、今日正确率、累计学习时长、8 周学习热力图（GitHub 风格）、今日任务清单、6 枚学习成就徽章、备考贴士 单词闪卡 60 个四级高频词；音标、词性、释义、例句与翻译；点击卡片翻转；发音朗读；「认识 / 不认识」标记；全部 / 未标记 / 生词本筛选 真题小测 10 道四级难度单选（词汇辨析 + 语法结构）；选择后即时判对错、看解析与正确答案；10 题答完自动生成成绩单（得分环、正确率、错题回顾）；错题自动收入错题本 错题本 & 生词本 答错题自动归档并附解析；闪卡标记「不认识」、听写拼错的单词自动进生词本；支持移除 写作与翻译 3 篇万能作文模板 + 常用连接词 + 5 个翻译句型，一键复制到练习本 专注番茄钟 25 分钟专注 + 5 分钟休息圆环倒计时；开始 / 暂停 / 重置 / 跳过；提示音；专注时长计入统计 智能备考计划 按每日可用分钟数，结合考试日期、生词量、错题数生成 7 天冲刺计划；可一键同步到今日任务 单词听写挑战 随机 10 词，听发音、看中文拼写英文；即时反馈；错词自动进生词本；结束出成绩 + 逐题回顾 其他细节 ：浅色 / 深色双主题；375px 移动端适配；页面切换过渡与按钮微交互；所有进度本地持久化，刷新 / 重开不丢。 三、体验地址 在线体验（推荐） ： http://43.167.156.115/cet4/ （纯静态页面，打开即用，电脑 / 手机浏览器都可以） 附件（可离线运行） ： 四级冲刺小助手.html (131.6 KB) —— 本贴附件，下载后双击即可离线体验，Chrome / Edge 最佳 演示视频（2 分 13 秒） ：见下一节（本贴内嵌播放） 四、演示视频 2 分 13 秒完整录屏，依次演示：仪表盘 → 单词闪卡 → 真题小测（含答对 / 答错、出成绩单）→ 错题本 & 生词本 → 写作与翻译 → 专注番茄钟 → 冲刺计划（生成 + 同步今日任务）→ 单词听写挑战 → 深色主题。 在线备用地址： http://43.167.156.115/cet4/demo.mp4 五、TRAE 实践过程 1. 开发方式 在 TRAE CN 的 Agent 模式中以项目模式新建 四级冲刺小助手 ，从空文件夹开始，用 3 个连续会话从 0 到 1 生成并迭代；每一轮 TRAE 都自己启动本地服务 + 浏览器实测验证（页面切换、交互、控制台报错检查）。 2. 关键任务 Session ID 轮次 Session ID 这一轮做了什么 第 1 轮 6b2c84381673562900a88ff6 从 0 到 1 生成 v1：搭建仪表盘 / 单词闪卡 / 真题小测 / 错题本 / 写作翻译 5 个页面，写入 60 个高频词、10 道单选、3 篇作文模板，接入 localStorage 持久化 第 2 轮 6b2c87d71673562900a8910e v2 功能升级：新增专注番茄钟、8 周学习热力图、智能备考计划、单词听写挑战 4 个模块，共 8 个页面 第 3 轮 6b2c8aa51673562900a8928f v3 体验升级：渐变 Hero / 卡片阴影圆角 / 过渡动效、6 枚学习成就徽章、深色主题、375px 移动端适配，并修复主题持久化、听写正确移出生词本等细节 3. 关键步骤截图 图 1｜第 1 轮：在 TRAE Agent 模式输入需求，从 0 到 1 生成 index.html 第1轮需求输入 1440×900 54.8 KB 图 2｜TRAE 自动创建并编辑 index.html，自己启动浏览器验证 TRAE生成index 1440×900 58.3 KB 图 3｜第 1 轮完成总结：功能清单 + 单个文件 +1780 行 第一轮完成 1440×900 68.3 KB 图 4｜第 2 轮 v2 功能升级完成总结（番茄钟 / 热力图 / 计划 / 听写实测通过） v2完成总结 1440×900 73.8 KB 图 5｜第 3 轮 v3 体验升级开发中 v3开发中 1440×900 65.5 KB 图 6｜v3 浏览器实测验证中（8 个页面切换、深色主题、控制台无报错） v3验证中 1440×900 70.9 KB 4. 成品截图 仪表盘（浅色） 仪表盘 1280×1808 257 KB 单词闪卡（翻转看释义与例句） 单词闪卡 1280×800 70.5 KB 真题小测成绩单（90 分 + 错题回顾） 小测成绩 1280×800 62.6 KB 错题本 错题本 1280×800 60.6 KB 专注番茄钟 番茄钟 1280×800 70.3 KB 智能备考计划（7 天冲刺） 冲刺计划 1280×800 78.6 KB 单词听写挑战成绩 听写成绩 1280×800 69.1 KB 深色主题仪表盘 深色主题 1280×1808 233 KB 5. 成果数据 交付物： index.html 单文件，134,737 字节（约 132 KB），0 个外部依赖 内容量：60 个四级高频词 / 10 道真题小测 / 3 篇作文模板 / 6 组连接词 / 5 个翻译句型 / 6 枚成就徽章 / 8 个功能页面 3 轮 TRAE 会话，从 0 到约 2400 行代码；全程真机浏览器实测无控制台报错",
+    "excerpt": "一、个人介绍 董智伟，中国矿业大学徐海学院计算机科学与技术专业 2024 级本科生。正在备考大学英语四级，也在找实习。平时习惯把重复的学习流程做成顺手的小工具，这个小助手先是做给自己用的。 二、产品简介 是什么 ：四级冲刺小助手（CET-4 Sprint）是一个 单文件、纯前端 的四级备考网页工具。整个应用只有一个 index.html （134 KB）、一个 、零外部依赖、零后端、零注册——下载后双击用浏览器打开就能用，学习数据保存在浏览器 localStorage 里，离线也能用。 面向谁 ：备考大学英语四级（CET-4）的同学，尤其是想利用碎片时间背词刷题、又需要一条“计划 → 背词 → 刷题 → 复盘 → 专注”完整闭环的…",
+    "title": "学习科研｜四级冲刺小助手 —— 一个 HTML 搞定的四级备考闭环",
+    "postUrl": "https://forum.trae.cn/t/topic/617450"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/1/c/11cf35d15316c533e4930638f35737f7696dc307.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/e/2/4e2114736b75fdd857e2f7894bee0de81adabeda.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/e/2/4e2114736b75fdd857e2f7894bee0de81adabeda_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/b/0/7b046d7f75554cf627a16982d83061f078ea79fa.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/b/0/7b046d7f75554cf627a16982d83061f078ea79fa_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/6/1/661709076890d8a28623affb8b21b8ba67af51a4.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/6/1/661709076890d8a28623affb8b21b8ba67af51a4_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/5/e/45efb70a9c7f10b75fe65690f7794641843ec6cd.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/5/e/45efb70a9c7f10b75fe65690f7794641843ec6cd_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/0/e/50e2c77f7345247ee7347542bce17c3decd60644.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/0/e/50e2c77f7345247ee7347542bce17c3decd60644_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/6/d/86de236a40dc6cdb5d08ebe52f0ed1daf4782ecb.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/6/d/86de236a40dc6cdb5d08ebe52f0ed1daf4782ecb_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/7/2/0725e5e40f19de5fccaf3e731d712fd59ef8b53f.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/7/2/0725e5e40f19de5fccaf3e731d712fd59ef8b53f_2_353x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/7/6/576b981370448640cff9c59a7f114554fce21c82.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/7/6/576b981370448640cff9c59a7f114554fce21c82_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/c/2/ac2a6a54af0039f3fb412a6a52154c9063c3491d.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/c/2/ac2a6a54af0039f3fb412a6a52154c9063c3491d_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/3/5/b358654e6ad0c38252726ac188da904a8b4e27d3.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/3/5/b358654e6ad0c38252726ac188da904a8b4e27d3_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/e/8/5e88c5a1bc43bfc3cb258f38935c6ace193f1dfa.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/e/8/5e88c5a1bc43bfc3cb258f38935c6ace193f1dfa_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/9/e/59ecc39b9680cbb1ca14c0bc5fc7851389307de5.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/9/e/59ecc39b9680cbb1ca14c0bc5fc7851389307de5_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/8/b/18b77c22dae2c776df142652833180e0cb1a0d5c.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/8/b/18b77c22dae2c776df142652833180e0cb1a0d5c_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/1/4/c1425fa438d5d58613490504da963ace1eaf13ef.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/1/4/c1425fa438d5d58613490504da963ace1eaf13ef_2_353x500.jpeg"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/6/b/16b485a1eca6630145033b8711af680b8e1b2df2.mp4",
+      "http://43.167.156.115/cet4/demo.mp4"
+    ],
+    "experienceLinks": [
+      "http://43.167.156.115/cet4/"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617450",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

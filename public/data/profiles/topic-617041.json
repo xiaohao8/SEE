@@ -2,34 +2,35 @@
   "schemaVersion": 1,
   "topicId": 617041,
   "sourceUrl": "https://forum.trae.cn/t/topic/617041",
-  "sourceUpdatedAt": "2026-12-23T11:14:26.023Z",
-  "collectedAt": "2026-12-24T01:54:20.239Z",
-  "contentHash": "5ef374f5d0eab22032c66cd319b2a04155bb709e7344f6dcd9b30e08c5fa1613",
-  "previousVersion": null,
+  "sourceUpdatedAt": null,
+  "collectedAt": "2026-12-24T06:48:28.782Z",
+  "contentHash": "0b6778c037c8ebe9509de3e4bdfc3ddfd8b9a475e4fc662e0cba44d81a536b75",
+  "previousVersion": "2026-12-24T01:54:20.239Z",
   "collectionStatus": "ok",
-  "author": "u596391726428761",
+  "author": null,
   "mediaStatus": {
-    "images": 9,
+    "images": 11,
     "videos": 2,
     "experienceLinks": 1,
-    "sourceLinks": 12
+    "sourceLinks": 21
   },
   "content": {
-    "text": "1.个人介绍 大家好，我是人工智能的ello。 这次参加学习科研赛道，我想解决一个自己交实验报告时真实遇到的问题：文字有没有抄，查重能告诉我；但数据表里抄错一位、算错一个均值、把精度记错，甚至整组数据“整齐得不像测出来的”，没有任何工具提醒我。于是我用 TRAE 做了这个小工具。 2. 产品简介 把实验报告里的数据表粘贴进来（或上传 CSV），选择数据类型和仪器精度，TooPerfect 会用可解释的统计取证方法，指出哪些地方“太完美、太整齐、太不像真实测量”，并生成一张张证据卡：发现了什么、怎么算的、阈值是多少、什么情况下是无辜的、下一步该核对什么。数据只在本地浏览器处理，不上传。 它有三个模式： 1.体检台：查自己的数据，跑全部六项检查，导出自查报告。适合交报告前自查、组长汇总组员数据前过一遍。 2. 找茬训练营：6 个预置案例，先判断哪份数据有问题、问题在哪，再揭晓取证过程。适合科研诚信课堂。 3. 真假对照实验室：拖动滑杆调节噪声，实时生成“真实测量”和“凭空编造”两组数据，看末位分布、残差、差分如何变形，亲眼理解为什么“太完美”反而可疑。 3. 体验地址：三选一 访问地址： https://37rhh04m6hsj71n6qpx.traesite.cn 可见性：所有人可见 请基于我已制作好的原型页面，将其转换为可直接在浏览器中打开的 HTML 交互原型。保留现有页面的内容、视觉风格和核心操作流程，根据目标产品形态（小程序、手机 App、桌面客户端或网页）调整界面比例、导航结构和展示容器，使其符合对应平台的使用习惯，并适配浏览器的展示空间。 支持主要页面切换、关键操作和必要的状态反馈，最终给我一个无需安装或启动服务即可展示的 HTML 文件。 4. 演示视频 5. TRAE 【《太完美了？TooPerfect——实验数据可信度实验室》】 https://www.bilibili.com/video/BV1EVUDzjEcL/?share_source=copy_web&vd_source=5574598afdcb0eaa93652e4f022d26c1 实践过程 image 1695×810 44.3 KB image 1731×1393 256 KB 2257739862783738:ac01d271083c4939907b31cc07e7f98f_6b2ba8e017d72f1b270aeb32.6b2ba8e017d72f1b270aeb34.6b2ba8e017d72f1b270aeb33:TRAE CN.3.4.18.no_sid.no_ppe.T(2026/12/23 18:56:32) image 1714×942 69.4 KB 2257739862783738:4fb0a0c93d2844bf98c8d53223dc77bc_6b2ba8e017d72f1b270aeb32.6b2ba9b717d72f1b270aeb48.6b2ba9b717d72f1b270aeb47:TRAE CN.3.4.18.no_sid.no_ppe.T(2026/12/23 19:00:07) image 1680×898 55.6 KB 2257739862783738:557dfd0f3057484fad81d76b42486646_6b2ba8e017d72f1b270aeb32.6b2baa6b17d72f1b270aeb5a.6b2baa6b17d72f1b270aeb59:TRAE CN.3.4.18.no_sid.no_ppe.T(2026/12/23 19:03:07)",
-    "excerpt": "1.个人介绍 大家好，我是人工智能的ello。 这次参加学习科研赛道，我想解决一个自己交实验报告时真实遇到的问题：文字有没有抄，查重能告诉我；但数据表里抄错一位、算错一个均值、把精度记错，甚至整组数据“整齐得不像测出来的”，没有任何工具提醒我。于是我用 TRAE 做了这个小工具。 2. 产品简介 把实验报告里的数据表粘贴进来（或上传 CSV），选择数据类型和仪器精度，TooPerfect 会用可解释的统计取证方法，指出哪些地方“太完美、太整齐、太不像真实测量”，并生成一张张证据卡：发现了什么、怎么算的、阈值是多少、什么情况下是无辜的、下一步该核对什么。数据只在本地浏览器处理，不上传。 它有三个模式： 1.体检台：查自己的数据，跑全…",
-    "title": "《太完美了？TooPerfect——实验数据可信度实验室》",
-    "postUrl": "https://forum.trae.cn/t/topic/617041"
+    "text": "TRAE 官方中文社区 《太完美了？TooPerfect——实验数据可信度实验室》 TRAE 大学生创造力大赛专区 学习科研 u596391726428761 2026 年12 月 23 日 11:14 1 1.个人介绍 大家好，我是人工智能的ello。 这次参加学习科研赛道，我想解决一个自己交实验报告时真实遇到的问题：文字有没有抄，查重能告诉我；但数据表里抄错一位、算错一个均值、把精度记错，甚至整组数据“整齐得不像测出来的”，没有任何工具提醒我。于是我用 TRAE 做了这个小工具。 2. 产品简介 把实验报告里的数据表粘贴进来（或上传 CSV），选择数据类型和仪器精度，TooPerfect 会用可解释的统计取证方法，指出哪些地方“太完美、太整齐、太不像真实测量”，并生成一张张证据卡：发现了什么、怎么算的、阈值是多少、什么情况下是无辜的、下一步该核对什么。数据只在本地浏览器处理，不上传。 它有三个模式： 1.体检台：查自己的数据，跑全部六项检查，导出自查报告。适合交报告前自查、组长汇总组员数据前过一遍。 2. 找茬训练营：6 个预置案例，先判断哪份数据有问题、问题在哪，再揭晓取证过程。适合科研诚信课堂。 3. 真假对照实验室：拖动滑杆调节噪声，实时生成“真实测量”和“凭空编造”两组数据，看末位分布、残差、差分如何变形，亲眼理解为什么“太完美”反而可疑。 3. 体验地址：三选一 访问地址： https://37rhh04m6hsj71n6qpx.traesite.cn 可见性：所有人可见 请基于我已制作好的原型页面，将其转换为可直接在浏览器中打开的 HTML 交互原型。保留现有页面的内容、视觉风格和核心操作流程，根据目标产品形态（小程序、手机 App、桌面客户端或网页）调整界面比例、导航结构和展示容器，使其符合对应平台的使用习惯，并适配浏览器的展示空间。 支持主要页面切换、关键操作和必要的状态反馈，最终给我一个无需安装或启动服务即可展示的 HTML 文件。 4. 演示视频 5. TRAE 【《太完美了？TooPerfect——实验数据可信度实验室》】 https://www.bilibili.com/video/BV1EVUDzjEcL/?share_source=copy_web&vd_source=5574598afdcb0eaa93652e4f022d26c1 实践过程 image 1695×810 44.3 KB image 1731×1393 256 KB 2257739862783738:ac01d271083c4939907b31cc07e7f98f_6b2ba8e017d72f1b270aeb32.6b2ba8e017d72f1b270aeb34.6b2ba8e017d72f1b270aeb33:TRAE CN.3.4.18.no_sid.no_ppe.T(2026/12/23 18:56:32) image 1714×942 69.4 KB 2257739862783738:4fb0a0c93d2844bf98c8d53223dc77bc_6b2ba8e017d72f1b270aeb32.6b2ba9b717d72f1b270aeb48.6b2ba9b717d72f1b270aeb47:TRAE CN.3.4.18.no_sid.no_ppe.T(2026/12/23 19:00:07) image 1680×898 55.6 KB 2257739862783738:557dfd0f3057484fad81d76b42486646_6b2ba8e017d72f1b270aeb32.6b2baa6b17d72f1b270aeb5a.6b2baa6b17d72f1b270aeb59:TRAE CN.3.4.18.no_sid.no_ppe.T(2026/12/23 19:03:07) 2 个赞 首页 类别 准则 由 Discourse 提供技术支持，启用 JavaScript 以获得最佳体验",
+    "excerpt": "TRAE 官方中文社区 《太完美了？TooPerfect——实验数据可信度实验室》 TRAE 大学生创造力大赛专区 学习科研 u596391726428761 2026 年12 月 23 日 11:14 1 1.个人介绍 大家好，我是人工智能的ello。 这次参加学习科研赛道，我想解决一个自己交实验报告时真实遇到的问题：文字有没有抄，查重能告诉我；但数据表里抄错一位、算错一个均值、把精度记错，甚至整组数据“整齐得不像测出来的”，没有任何工具提醒我。于是我用 TRAE 做了这个小工具。 2. 产品简介 把实验报告里的数据表粘贴进来（或上传 CSV），选择数据类型和仪器精度，TooPerfect 会用可解释的统计取证方法，指出哪些地方…",
+    "title": "《太完美了？TooPerfect——实验数据可信度实验室》"
   },
   "media": {
     "images": [
-      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/9/6/49699a44da14b8f481ed6a562f2a33de5b34fa5d.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/1X/d9765b8b97a534fd27692b53d6a606609b015051_2_32x32.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/1X/d9765b8b97a534fd27692b53d6a606609b015051_2_180x180.png",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/3/9/e39c92723eb8f9bf927606c97a55b270abe0982d.png",
-      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/3/9/e39c92723eb8f9bf927606c97a55b270abe0982d_2_690x329.png",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/e/9/ae9e8412979f7efc48520f9294afb0d3a8cf0a89.png",
-      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/e/9/ae9e8412979f7efc48520f9294afb0d3a8cf0a89_2_621x500.png",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/9/4/d94aefb464eb288cfc64fe57c2bca2e6fae67f27.png",
-      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/9/4/d94aefb464eb288cfc64fe57c2bca2e6fae67f27_2_690x379.png",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/7/f/17fbf7b134781bd7f5ecbc2ebfa36c01b7fd9117.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/9/6/49699a44da14b8f481ed6a562f2a33de5b34fa5d.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/3/9/e39c92723eb8f9bf927606c97a55b270abe0982d_2_690x329.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/e/9/ae9e8412979f7efc48520f9294afb0d3a8cf0a89_2_621x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/9/4/d94aefb464eb288cfc64fe57c2bca2e6fae67f27_2_690x379.png",
       "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/7/f/17fbf7b134781bd7f5ecbc2ebfa36c01b7fd9117_2_690x368.png"
     ],
     "videos": [
@@ -42,10 +43,14 @@
   },
   "source": {
     "url": "https://forum.trae.cn/t/topic/617041",
-    "collectedAt": "2026-12-24T01:54:20.239Z",
-    "method": "public-json-first-post"
+    "collectedAt": "2026-12-24T06:48:28.782Z",
+    "method": "public-html"
   },
   "problem": "查重只能查文字抄袭，数据表里抄错一位、算错均值、记错精度等问题没有工具提醒",
+  "audience": "交实验报告前自查的学生、汇总组员数据的组长，以及科研诚信课堂",
+  "interaction": "粘贴数据表或上传 CSV，选择数据类型和仪器精度，经统计取证后生成证据卡",
+  "technology": "纯浏览器本地处理，数据不上传，HTML 交互原型",
+  "barrier": "数据只在本地浏览器处理、不上传",
   "extraction": {
     "problem": {
       "confidence": "strong",
@@ -70,9 +75,12 @@
       "evidence": "数据只在本地浏览器处理，不上传",
       "source": "public-json-first-post",
       "appliedAt": "2026-12-24T01:58:30.850Z"
+    },
+    "barrier": {
+      "confidence": "strong",
+      "evidence": "数据只在本地浏览器处理，不上传。",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T05:03:46.437Z"
     }
-  },
-  "audience": "交实验报告前自查的学生、汇总组员数据的组长，以及科研诚信课堂",
-  "interaction": "粘贴数据表或上传 CSV，选择数据类型和仪器精度，经统计取证后生成证据卡",
-  "technology": "纯浏览器本地处理，数据不上传，HTML 交互原型"
+  }
 }

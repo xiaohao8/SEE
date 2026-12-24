@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617492,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617492",
+  "sourceUpdatedAt": "2026-12-24T05:05:39.728Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "f71fc50821b62a021adebcfad2b8ec411005bb2634fe8ea738d81561bfdf133f",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u3374819950472236",
+  "mediaStatus": {
+    "images": 8,
+    "videos": 0,
+    "experienceLinks": 2,
+    "sourceLinks": 10
+  },
+  "content": {
+    "text": "1.个人介绍 北京中医药大学东方学院康复治疗专业 基础信息：我是北京中医药大学东方学院的学生，了解一点中医基础理论知识，喜欢用年轻化的方式传播中医；属于Vibe Coding新手，没有系统学习过计算机编程，借助TRAE把中医想法做成可交互网页。希望打破传统中医晦涩的门槛，做一个面向年轻人的中医科普工具。 开放补充：一次意识到这个痛点，是我和同学聊体质辨识的时候，发现网上很多体质自测工具只靠单一问题判断，完全没有遵循中医望闻问切四诊合参的思路，判定很片面。 我的第一个用户是室友，她平时经常胃痛，想简单了解自己的体质。之前她只能零散刷中医科普短视频、对照网上碎片化的体质问卷，信息不成体系。 如果没有这个作品，她只能东拼西凑零散资料，缺少一套完整的四诊采集流程，很容易对自己的体质产生误判。 这个作品前后一共修改二十多版，累计投入近40小时，调整页面交互、校对中医内容、修复移动端bug。。 本部分不计入评分，主要用于赛事后续对优秀作品的展示与推荐(如获奖展示、案例宣传等)；真诚、丰富的介绍会让作品更有温度，也更容易被更多人看到 。 2. 产品简介 是什么：移动端适配的单页静态网页应用「赛博老中医」，依托中医望闻问切四诊理论，给用户提供一套完整的体质信息采集与中医科普参考工具。 面向谁：喜欢中医、想简单自查体质的年轻群体，尤其是大学生；随时随地用手机打开就能体验。 功能： 主页：5个入口：望诊、闻诊、问诊、切诊、穴位跟练，界面简约干净 望诊：上传面部照片，结合面诊知识做科普分析 闻诊：声音、气息相关信息采集科普 问诊：包含身体档案、饮食睡眠、全身症状采集 切诊：脉象科普、脉象信息采集 穴位跟练：常用保健穴位讲解、跟练指引 四诊合参：汇总四项采集信息，输出体质参考和中医养生建议 使用路径：打开网页首页 → 按需进入望、闻、问、切模块填写采集信息 → 全部信息收集完成后查看综合辨证参考 → 跳转穴位跟练板块学习保健方法。 3. 体验地址：三选一 https://37paav2t32gtkf39ee1.traesite.cn 4. 演示视频 【trae全国大学生创造力大赛 作品演示-哔哩哔哩】 https://b23.tv/Ld24weO 5. TRAE 实践过程 清晰展示用 TRAE 完成作品开发的完整流程。 附开发关键步骤截图， 不少于 3 张 。 附关键任务对话的 Session ID， 不少于 3 个 ，用于证明作品由 TRAE 开发完成。 capture_20261212185243885 2560×1600 369 KB capture_20261212185418130 2560×1600 367 KB capture_20261212185300238 2560×1600 338 KB capture_20261212185319181 2560×1600 333 KB 3374819950472236:202612121739291859332FB7D47FAB85D1_6b180bd6bfec1ca0f35b794c.6b1d16524cfadc7864ca9884.6b1d1651df3d48776341399c:TraeWork CN.3.4.33.no_sid.no_ppe.T(2026/12/12 17:39:30) 3374819950472236:202612101423538BF6FAA44465CAE6DE83_6b180bd6bfec1ca0f35b794c.6b1a463dc295ebc20225233d.6b1a463dc295ebc20225233c:TraeWork CN.3.4.33.no_sid.no_ppe.T(2026/12/10 14:27:09) 3374819950472236:20261209153547244213630047BA9ED47C_6b180bd6bfec1ca0f35b794c.6b1904d6bc6956a4adb2e232.6b1904d6bc6956a4adb2e231:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/9 15:35:50) 3374819950472236:202612121515141270F4CB213BEB46B99D_6b180bd6bfec1ca0f35b794c.6b1cf4836c1e5782a0680c4d.6b1cf482d5afa90fa8290597:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/12 15:15:16) Session ID 怎么找 ：它是 TRAE 每段对话任务的唯一标识。请保留关键任务的对话记录，双击 TRAE 的对话复制对应 Session ID，发帖时附上。 [image] 最开始我想接入后端数据库保存照片和数据，但是参赛要求作品尽量是静态文件、不需要启动服务。后来调整方案，全部做成纯前端实现，不用后端。过程里经常出现手机端排版错乱、按钮失效的问题，我把问题描述发给TRAE，一点点定位修复。同时我需要反复核对里面的中医描述，避免出现不严谨的内容，兼顾程序可用和中医专业性。",
+    "excerpt": "1.个人介绍 北京中医药大学东方学院康复治疗专业 基础信息：我是北京中医药大学东方学院的学生，了解一点中医基础理论知识，喜欢用年轻化的方式传播中医；属于Vibe Coding新手，没有系统学习过计算机编程，借助TRAE把中医想法做成可交互网页。希望打破传统中医晦涩的门槛，做一个面向年轻人的中医科普工具。 开放补充：一次意识到这个痛点，是我和同学聊体质辨识的时候，发现网上很多体质自测工具只靠单一问题判断，完全没有遵循中医望闻问切四诊合参的思路，判定很片面。 我的第一个用户是室友，她平时经常胃痛，想简单了解自己的体质。之前她只能零散刷中医科普短视频、对照网上碎片化的体质问卷，信息不成体系。 如果没有这个作品，她只能东拼西凑零散资料，缺…",
+    "title": "赛博老中医|当传统中医遇上 Vibe Coding！《赛博老中医》以望闻问切四诊为核心框架，由中医药专业学生借助 TRAE 搭建。将抽象的中医理论转化为可交互的线上体验，搭配穴位跟练模块，兼顾科普与实操练习。不用复杂配置，打开网页就能体验数字化中医四诊，探索传统文化数字化创新的可能性。",
+    "postUrl": "https://forum.trae.cn/t/topic/617492"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/a/1/1a1cf381bf7c32b07b2848bdad8d93f54ba731ba.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/a/1/1a1cf381bf7c32b07b2848bdad8d93f54ba731ba_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/c/8/bc8dc6e62d1ebbac0a5da5845ff1099cc7e9b1b5.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/c/8/bc8dc6e62d1ebbac0a5da5845ff1099cc7e9b1b5_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/4/f/a4fab28a399f57bfef2d47ae5917e088859b5f99.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/4/f/a4fab28a399f57bfef2d47ae5917e088859b5f99_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/7/6/a763b46fd801d80450a7f33137fde7a4d8d5c41e.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/7/6/a763b46fd801d80450a7f33137fde7a4d8d5c41e_2_690x431.png"
+    ],
+    "videos": [],
+    "experienceLinks": [
+      "https://37paav2t32gtkf39ee1.traesite.cn",
+      "https://b23.tv/Ld24weO"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617492",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

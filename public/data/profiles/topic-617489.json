@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617489,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617489",
+  "sourceUpdatedAt": "2026-12-24T05:05:33.772Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "cfdcdd21bcbd01ac9647d12a1e2ea149cc57b92ef9275ac5b448d91bc08ff405",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u2904252360174032",
+  "mediaStatus": {
+    "images": 11,
+    "videos": 1,
+    "experienceLinks": 1,
+    "sourceLinks": 13
+  },
+  "content": {
+    "text": "1.个人介绍 我叫陈佳萱，是一名中南财经政法大学数字经济专业在读的大一学生。 • 审核官您好！ 我的创作灵感来源于：有一次跟朋友因为执着于财大小吃街的一家美食小吃，所以在小吃街展开了地毯式搜索，废了很大劲儿去找我们想吃的那个小吃摊，开始因为这种小吃摊在美食街里面是没有导航的，所以毋庸置疑，我们没有找到，于是我就开始思考，为什么不能为大学生以及各地旅游者设计一款微信小程序，帮助各地旅游者找到真正的“本地特色美食”以及帮助人生地不熟的学生在弯曲的小巷子里找到想吃的小摊，于是我开发并设计了这个微信小程序，想试着搞一下，先从武汉中南财小吃街设计起，未来可能涉及到更多武汉本地的小巷美食，以及全国各地的烟火小巷，我本人因为是商科学生，并不会熟练写编程，所以只能合理运用、调试AI工具去完成这个小程序。 • 开放补充： ◦ 我第一次意识到这个是一个很好的创意是在我在小吃街被问路的时候，有很多外地来武汉旅游的游客对于小红书上刷到的美食并不信任，或者说是想品鉴时，发现来了小吃街确找不到摊位、店位，而我的朋友们也一样存在这个困扰，所以，这个可以作为提供生活便利的方式之一。 ◦ 我小程序的第一个用户想必是我自己，我根据小程序的指引，成功找到了我爱吃的“黄石土豆片”也大幅度减少了寻找某个小吃的时间。 ◦ 如果没有我这个作品，那旅游者和大学生会浪费很多时间在漫无目的的寻找美食摊位的过程之中。 ◦ 这个小程序花费了我大概一周时间，我前后改了三次版本，也进行了手绘地图的准备，让智能体将其每个的定位+导航写进小程序里。 2. 产品简介 我所设计的产品是一款小程序，它的主要功效就是帮助大家更迅速地定位并找到小吃街里想吃的美食，不用耗费时间去寻找。核心用户是周边大学生以及来旅游体验美食文化的游客，在第一次来到小吃街，不熟悉那哪些东西好吃、不知道好吃的摊位在哪里，那他可以通过我的小程序去观察评价以及价格参考，然后根据地图找到所心仪的摊位，避免游客和大学生踩雷！ 产品功能：可以查看整条小吃街地图，上方搜索栏可以搜索到你心仪的美食，你只用尝试搜索关键词，比如“鸡腿”，那你如果不知道哪家好吃可以查看星级评价，价格单也附着在页面，你可以参考价格，如果你找不到位置，我的小程序有导航指引功能，可以根据他的提示走。 3. 体验地址：三选一 部署完成，公网体验地址已上线（所有人可见）： 37rn17b01uswn2cl0d4.traesite.cn 财大小吃街 · 西苑｜人间烟火气，最抚凡人心 财大小吃街（西苑）电子导览：180+ 摊主、600+ 款小吃，手绘小吃街地图、摊位人气榜、步行路线导航，一条街吃到底。 说明：原生小程序（WXML/WXSS + 云函数）无法直接发布为网页，我按你选的方案把 miniprogram 里四个页面转换成了网页版，产物在 web-preview，样式由原 WXSS 逐条转换（1rem = 100rpx，暖橙烟火气风格与小程序一致），数据直接复用 data/mapData.js 、 data/stalls.js 、 utils/mapUtils.js ，地图页用 SVG 手绘街巷重绘（原生 map 组件无法在网页使用）。 压缩包文件浏览器交互链接：解压后即可查看网页 财大小吃街_浏览器交互Demo.zip (37.9 KB) 体验内容： 首页：Hero、滚动播报、分类找吃的、今日人气榜、四区导览、交通与小贴士（地址可一键复制） 地图：手绘街巷 + 26 个摊位图钉，点图钉画红色指引路线（白描边 + 流动虚线），支持拖动/滚轮/双指缩放、区域筛选、搜索联想、定位到我 导航：点击「开始导航」进入高德式导航（顶部指令条 + 底部面板、剩余米数、进度、转向图标、分步指引，到达提示） 摊位：搜索 + 分类筛选 + 热度排序 + 「带我去」 详情：评分、特色、价格表、点评、摊主故事、步行路线分步指引、底部「系统地图 / 看地图导航」 4. 演示视频 5. TRAE 实践过程 a8dc3d88a68bda85564d0eb8f241c633 718×2936 332 KB c6d4d3a32e6201f6394a767c4cc9234d 731×4755 1010 KB 4274c318283a3737a97c7c2eb3118f1c 718×4959 450 KB 6d0b5923abd07db13b54859a0c281034 719×1214 55 KB 日期 主题 Session ID 2026-12-11 指定 miniprogram-1 工作目录，开始小程序需求 6b1b5674c49390c9779b2246 2026-12-23 修复「开始导航」，改为真实定位导航 6b1b5674c49390c9779b2246 2026-12-24 转换为浏览器 HTML 交互 Demo 并打包 ZIP 6b1b5674c49390c9779b2246",
+    "excerpt": "1.个人介绍 我叫陈佳萱，是一名中南财经政法大学数字经济专业在读的大一学生。 • 审核官您好！ 我的创作灵感来源于：有一次跟朋友因为执着于财大小吃街的一家美食小吃，所以在小吃街展开了地毯式搜索，废了很大劲儿去找我们想吃的那个小吃摊，开始因为这种小吃摊在美食街里面是没有导航的，所以毋庸置疑，我们没有找到，于是我就开始思考，为什么不能为大学生以及各地旅游者设计一款微信小程序，帮助各地旅游者找到真正的“本地特色美食”以及帮助人生地不熟的学生在弯曲的小巷子里找到想吃的小摊，于是我开发并设计了这个微信小程序，想试着搞一下，先从武汉中南财小吃街设计起，未来可能涉及到更多武汉本地的小巷美食，以及全国各地的烟火小巷，我本人因为是商科学生，并不会熟…",
+    "title": "人间烟火巷：帮助游客和大学生找到特色美食！",
+    "postUrl": "https://forum.trae.cn/t/topic/617489"
+  },
+  "media": {
+    "images": [
+      "https://forum.trae.cn/images/emoji/twitter/blush.png?v=15",
+      "https://forum.trae.cn/images/emoji/twitter/heart_eyes.png?v=15",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/5/f/95f19bfb8c6c60f46094bca7bcd07b6e922459b5.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/8/f/d8f4b7d8ae79388df23ec4b1ef3ca858e914165d.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/8/f/d8f4b7d8ae79388df23ec4b1ef3ca858e914165d_2_122x499.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/2/6/a263ed9061636c6a0e2d8e8bcda0f633d0e99056.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/2/6/a263ed9061636c6a0e2d8e8bcda0f633d0e99056_2_76x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/2/e/62eeb692c257f107f22faae282d34d60b5f221e1.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/2/e/62eeb692c257f107f22faae282d34d60b5f221e1_2_72x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/9/c/29c3112a85aafc40e30ed057ec42beee4bf5f891.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/9/c/29c3112a85aafc40e30ed057ec42beee4bf5f891_2_296x500.png"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/a/7/da79803dac9a095eabaf7e1ddbedb59128521e06.mp4"
+    ],
+    "experienceLinks": [
+      "https://37rn17b01uswn2cl0d4.traesite.cn"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617489",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

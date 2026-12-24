@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617472,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617472",
+  "sourceUpdatedAt": "2026-12-24T04:25:53.286Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "c83e4f2d1c89313ad024f5216ffc8e74d4dc83a777b406ca65b994d13b7991a8",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u1599138670328666",
+  "mediaStatus": {
+    "images": 14,
+    "videos": 1,
+    "experienceLinks": 1,
+    "sourceLinks": 16
+  },
+  "content": {
+    "text": "1.个人介绍 合肥师范学院 电气工程及其自动化专业 我是26级新生于欣彤，我的创作灵感主要是11月份回家的一次经历，我家在安徽宿州的一个小县城里，直达车只有一班，是晚上的六点半，这个时间对于我处在合肥偏远地区的学校来说根本不可能在五点下课后赶得上，我只能去搜索符合时间通勤的中转火车。起初，在12306APP的中转那里并没有找到符合要求的车次，我在朋友的提醒下，去找了合肥到商丘中转，再从商丘到砀山的车票，才找到合适的车票。但其实这个中转的车次是在app中转那里没有见到的，我就在想也许很多同学会有和我一样的烦扰，我能不能做个东西去解决一下这件事，所以智能火车票中转分析平台就诞生了。 补充： 每当我看到同学愁眉苦脸的看着12306APP内的各种车票进行彻夜分析的时候，我真真觉得现在我做的事是有意义的。 这个平台花了我四天时间，近三十小时，改了十版以上，加入了ai管家，高铁安心包等创新模块。 2. 产品简介 是什么 ：一个网页版「智能火车票中转分析平台」，核心解决 12306 中转方案覆盖不全、时间窗与学生下课时间对不上的问题，并叠加「学校 ↔ 出发车站」的校园顺风车接驳。 面向谁 ：核心用户是高校学生（尤其校区偏远、下课时间卡点的人）和学校周边的合规司机；典型场景是周五下课后回家、节假日返乡抢票。 功能 ： 1）直达/中转查询与时间窗筛选； 2) 对比证据：常规中转 vs 平台补充小站/跨站/时间窗方案； 3) AI行程管家：自然语言/语音拆解“学校→车站接驳 + 火车行程”； 4) 余票状态与会员提醒； 5) 顺风车接驳匹配（上车点=学校，到达点=出发车站，本地司机匹配度拆解）； 6) 乘客/司机双端登录、接单与低抽成结算； 7) 一次性出行用品加购与商业模式/校园合作页 image 1920×1042 172 KB image 1920×1021 182 KB 屏幕截图 2026-12-23 153712 1920×1053 189 KB 屏幕截图 2026-12-23 153646 2470×1402 407 KB 屏幕截图 2026-12-23 153559 1920×1073 254 KB 3. 体验地址 ： https://37qtluwteacxlillkko.traesite.cn/ 4. 演示视频 https://t.bilibili.com/1284950375561953289?share_source=pc_native 5. TRAE 实践过程 整体流程：需求拆解 → 功能与页面结构设计 → 前后端工程化 → 真实数据接入 → 中转算法与对比证据 → AI 管家与校园闭环 → 演示脚本与部署。 需求拆解与选型：先梳理「下课时间 → 车站 → 中转 → 到家」的真实路径，把问题拆成站名匹配、时间窗筛选、中转组合、余票提醒、接驳五块；确定 React + Vite 前端 + Express 后端的方案，前端不直接跨域请求 12306，统一走后端代理。 数据层：接入全国车站字典（3423 个车站、431 个城市，含站名/电报码/拼音/所属城市），实现站名严格匹配（合肥南 ≠ 合肥）、城市名映射主站、勾选后才扩展同城车站。 中转算法：直达 + 全国枢纽两段查询（A→H、H→B），过滤换乘等待 25 分钟至用户上限，跨站换乘加市内交通预估，排除同城伪中转，结果限流分页。 对比证据与合规口径：按当前任意线路实时统计常规/补充及小站、跨站、时间窗、同站换乘细分；统一文案「以 12306 实际查询为准 / 不代售 / 不加价 / 顺风车仅校园实名撮合、非营运」。 AI 管家：自然语言解析出发地、目的地、时间与偏好，映射全国车站字典后触发真实查询，四步进度展示，解析失败回退表单。 校园场景闭环：顺风车接驳、司机端接单结算、余票提醒与会员、出行用品与商业模式页；非合肥站点改为预约登记，避免虚构司机与距离。 演示与部署：写一键演示脚本（搜索→中转→对比证据→AI→顺风车→司机端接单结算），统一数据口径后部署到 TRAE 插件市场，并在浏览器实测桌面与手机端。 踩坑与解决： 12306 票价接口在机房 IP 常返回空 → 不做价格推算，改为「待查」+ 失败重试一次，宁缺毋假； 中转方案被配额挤掉小站 → 改为「常规 3 + 补充 5」配额并按枢纽去重； 一键演示高亮错位 → 改成按容器 id 定位、先滚动居中再高亮； 演示切司机端未生效 → 先关闭遮罩、校验司机端容器、补 storage 事件刷新； 部署时车站字典未被打包 → 把数据文件随 utils 目录打包后重新构建。 附开发关键步骤截图 image 1126×1398 94.4 KB image 1122×1368 78.1 KB 附关键任务对话的 Session ID1599138670328666:c43ad50dcdb8392778c525b57de91664_6b2640b520108e179a2ed0e5.6b2642de20108e179a2ed0e7.6b2642dd0f134cb13ba44af9:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/19 16:39:58) 1599138670328666:978ba179937844688739aec0b3137d92_6b2640b520108e179a2ed0e5.6b267a9f5ca2e079dcfcba73.6b267a9f5ca2e079dcfcba72:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/19 20:37:51) 1599138670328666:ee219de9d3104250a70e0df429be8fb7_6b2640b520108e179a2ed0e5.6b277b570e318050b775024b.6b277b570e318050b775024a:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/20 14:53:11) 1599138670328666:ea6aab9f46104f90b7161f08c0c8616c_6b2640b520108e179a2ed0e5.6b277c060e318050b7750278.6b277c060e318050b7750277:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/20 14:56:06) 1599138670328666:dedcb69773764468901873ce59081ca1_6b2640b520108e179a2ed0e5.6b28bb4bfc1f2bea0dd21674.6b28bb4bfc1f2bea0dd21673:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/21 13:38:19) 1599138670328666:c43ad50dcdb8392778c525b57de91664_6b2640b520108e179a2ed0e5.6b2642de20108e179a2ed0e7.6b2642dd0f134cb13ba44af9:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/19 16:39:58) 1599138670328666:978ba179937844688739aec0b3137d92_6b2640b520108e179a2ed0e5.6b267a9f5ca2e079dcfcba73.6b267a9f5ca2e079dcfcba72:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/19 20:37:51) 1599138670328666:ee219de9d3104250a70e0df429be8fb7_6b2640b520108e179a2ed0e5.6b277b570e318050b775024b.6b277b570e318050b775024a:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/20 14:53:11) 1599138670328666:ea6aab9f46104f90b7161f08c0c8616c_6b2640b520108e179a2ed0e5.6b277c060e318050b7750278.6b277c060e318050b7750277:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/20 14:56:06) 1599138670328666:dedcb69773764468901873ce59081ca1_6b2640b520108e179a2ed0e5.6b28bb4bfc1f2bea0dd21674.6b28bb4bfc1f2bea0dd21673:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/21 13:38:19)",
+    "excerpt": "1.个人介绍 合肥师范学院 电气工程及其自动化专业 我是26级新生于欣彤，我的创作灵感主要是11月份回家的一次经历，我家在安徽宿州的一个小县城里，直达车只有一班，是晚上的六点半，这个时间对于我处在合肥偏远地区的学校来说根本不可能在五点下课后赶得上，我只能去搜索符合时间通勤的中转火车。起初，在12306APP的中转那里并没有找到符合要求的车次，我在朋友的提醒下，去找了合肥到商丘中转，再从商丘到砀山的车票，才找到合适的车票。但其实这个中转的车次是在app中转那里没有见到的，我就在想也许很多同学会有和我一样的烦扰，我能不能做个东西去解决一下这件事，所以智能火车票中转分析平台就诞生了。 补充： 每当我看到同学愁眉苦脸的看着12306APP…",
+    "title": "校园生活|智行通 · 智能火车票中转分析平台",
+    "postUrl": "https://forum.trae.cn/t/topic/617472"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/2/7/a27aa0701e865017efd06373c5d035f7cedf7851.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/2/7/a27aa0701e865017efd06373c5d035f7cedf7851_2_690x374.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/f/8/9f8f7691202b067fd1ededaed3668fb94e3eb557.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/f/8/9f8f7691202b067fd1ededaed3668fb94e3eb557_2_690x366.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/f/8/2f81fa883407a70bd3612538c8a80b93ade98938.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/f/8/2f81fa883407a70bd3612538c8a80b93ade98938_2_690x378.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/9/d/e9da1e4ef27a32c5d25ab3f61998ba148f60eff0.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/9/d/e9da1e4ef27a32c5d25ab3f61998ba148f60eff0_2_690x391.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/9/5/b95c01fed2729c8d263265a3a569168381e07778.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/9/5/b95c01fed2729c8d263265a3a569168381e07778_2_690x385.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/b/1/2b16d1a19b8e9ae531498740b20112eef9601689.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/b/1/2b16d1a19b8e9ae531498740b20112eef9601689_2_402x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/f/e/4fe409e02b37da9f266260576268e80be754fdd5.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/f/e/4fe409e02b37da9f266260576268e80be754fdd5_2_410x500.png"
+    ],
+    "videos": [
+      "https://t.bilibili.com/1284950375561953289?share_source=pc_native"
+    ],
+    "experienceLinks": [
+      "https://37qtluwteacxlillkko.traesite.cn/"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617472",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

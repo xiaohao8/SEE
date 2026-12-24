@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617448,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617448",
+  "sourceUpdatedAt": "2026-12-24T03:42:34.705Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "a1a4ecc6e35930ee95a417dd9343d4e7cb97e82d3ca28caed2bccd0e4285aed7",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u2540332970416768",
+  "mediaStatus": {
+    "images": 15,
+    "videos": 1,
+    "experienceLinks": 0,
+    "sourceLinks": 16
+  },
+  "content": {
+    "text": "1. 个人介绍 我来自西安交通大学，专业是过程装备与控制工程。 “还是不一样啊。”我把一张支架图和生成的立体图并排放在屏幕上时，最先说的是这句话。底板、立柱都在，可侧孔到底通到哪里？只旋转外形，我还是拿不准。于是我把自己当作第一个学生，给自己出了一道题。 盲孔底在 Z＝25 mm。再往下切 1 mm，为什么断面中间还有一条空槽？ MechVision-Z24 1512×832 132 KB 2. 产品简介 MechVision 是给机械制图初学者用的离线交互网页。用同一个台阶支架，先猜切口，再动手验证。 先猜。 打开课堂第 4 题，选一个答案再提交。此时竖直盲孔已经消失，但横孔轴线在 Z＝30 mm，半径为 8 mm。切面离轴只有 6 mm，仍然切到横孔。槽宽可以自己算出来，2 × √(8² − 6²) ≈ 10.6 mm 。 动手切。 把 Z 从 24 推到 30 mm，再降到 10 mm。看看槽宽和底板外轮廓各在什么时候变。向下滚动到自由实验，旋转支架、对准孔轴，切换 X、Y、Z，比较三维切口、带剖面线的断面和三视图。 回看错因。 五题做完后可以重试、回看错题。第一次选错，订正后首答记录仍保留，方便区分自己一开始就看懂的题和后来才想通的题。 MechVision-sections 1512×826 137 KB 另一道练习是读孔标注。 点“读图重建”，可用内置样例、粘贴文字，或上传保留文字的 SVG。逐组对照原文、螺纹深度、沉孔尺寸和钻底总深，查看局部剖面。只写了螺纹深度时，钻底总深仍显示未知。 MechVision-hole 1512×838 142 KB 三维实验用的是内置教学支架。上传功能只做标注判读和孔口示意，暂不支持从扫描图、PDF 或任意图纸自动还原整件。遇到“通孔”和有限钻深同时出现，页面会报警，但数值栏仍保留原数字，需要回看原图核对。仅用于教学。 3. 体验地址 MechVision-v1.zip (93 KB) 下载 ZIP 后 完整解压 ，保留三个文件在同一目录。用支持 WebGL 的桌面版 Chrome 双击打开 index.html 即可练习，无需安装或启动服务。也可以直接打开 drawing.html 试读孔标注。 4. 演示视频 1 分 54 秒实机录屏，带中文字幕。先看错题订正和三向剖切，再看两张自绘 SVG 如何显示已知尺寸与缺项。 5. TRAE 实践过程 我提出学习场景并选择独立开发这个实验室。TRAE 在空目录里完成零件设计、网页代码、图形和例题。Codex 代我操作桌面，向 TRAE 转达需求和复测反馈，协助独立测试、录屏和整理投稿。此前试过的识图平台代码和数据没有放进这个作品。 第一步 · 建立带相交孔的支架和三向断面 01-design 1178×576 109 KB 第二步 · 单独开发标注判读，保留尺寸依据和缺项 02-svg 1178×562 87.3 KB 第三步 · 给实验加上预测题、联动滑尺和错题复盘 03-lesson 1178×510 105 KB 一次很有用的返工。 课堂初稿的 15 项自检都通过了，X＝40 mm 的断面却把横孔画成了圆。横孔沿 Y 贯通，切面正好穿过它的轴线，应该出现贯通的槽。把这个反例交回 TRAE 后，它同步改了断面、选项和解析。解压体验包后，又把课堂与自由实验分别放到 26 个切面位置抽样核对，未再发现这处偏差。 04-review 780×570 126 KB 读图另测了 7 组基础标注和 14 组扩展标注。基础组 7 组通过，扩展组有 13 组通过，上述通孔冲突例保留为未通过。这里只报告这些样例。 TRAE Session ID（按开发顺序） 三向剖切 2540332970416768:7abeaaba0b404caaa3a4fd592de5359b_6b2bd9148da0413aa0a1c8b9.6b2bd9148da0413aa0a1c8bb.6b2bd9148da0413aa0a1c8ba:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/23 22:22:12) 孔标注判读 2540332970416768:400228c8583345ff977ef7a282bd7037_6b2bddf28da0413aa0a1c8c1.6b2bddf28da0413aa0a1c8c3.6b2bddf28da0413aa0a1c8c2:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/23 22:42:58) 课堂预测与复盘 2540332970416768:d03d700de03c40038d0c463ef73d7219_6b2be2ca8da0413aa0a1c93b.6b2be2ca8da0413aa0a1c93d.6b2be2ca8da0413aa0a1c93c:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/23 23:03:38)",
+    "excerpt": "1. 个人介绍 我来自西安交通大学，专业是过程装备与控制工程。 “还是不一样啊。”我把一张支架图和生成的立体图并排放在屏幕上时，最先说的是这句话。底板、立柱都在，可侧孔到底通到哪里？只旋转外形，我还是拿不准。于是我把自己当作第一个学生，给自己出了一道题。 盲孔底在 Z＝25 mm。再往下切 1 mm，为什么断面中间还有一条空槽？ MechVision-Z24 1512×832 132 KB 2. 产品简介 MechVision 是给机械制图初学者用的离线交互网页。用同一个台阶支架，先猜切口，再动手验证。 先猜。 打开课堂第 4 题，选一个答案再提交。此时竖直盲孔已经消失，但横孔轴线在 Z＝30 mm，半径为 8 mm。切面离轴只有…",
+    "title": "学习科研｜MechVision 三向剖切实验室",
+    "postUrl": "https://forum.trae.cn/t/topic/617448"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/d/e/7de5449b2d2897597f5d4f9ca4122d05ec1f9582.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/d/e/7de5449b2d2897597f5d4f9ca4122d05ec1f9582_2_690x379.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/c/e/ecef340281df994cdb3db8c48efccab074dd6808.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/c/e/ecef340281df994cdb3db8c48efccab074dd6808_2_690x376.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/c/a/9ca0d0d90f7638f0cca0c80cb7be102f8d8fb298.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/c/a/9ca0d0d90f7638f0cca0c80cb7be102f8d8fb298_2_690x382.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/1/4/e147f834d9b780ee3c6f68c30be4d6014c228c6c.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/4/b/64b1d25a0163322567d1195b4b0462a2788ed433.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/4/b/64b1d25a0163322567d1195b4b0462a2788ed433_2_690x337.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/3/4/63465e0b66c24b9def44906583e44fafa0065abe.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/3/4/63465e0b66c24b9def44906583e44fafa0065abe_2_690x329.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/0/a/80a65af99ba05214c268b22e9fe9f3a7928ffe9a.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/0/a/80a65af99ba05214c268b22e9fe9f3a7928ffe9a_2_690x298.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/d/6/4d69da7019c3448ac6eb5ee41e8e86ccb7f68598.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/d/6/4d69da7019c3448ac6eb5ee41e8e86ccb7f68598_2_684x500.jpeg"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/9/2/092faa801f0baf3edb5636eec824357c9e518492.mp4"
+    ],
+    "experienceLinks": []
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617448",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

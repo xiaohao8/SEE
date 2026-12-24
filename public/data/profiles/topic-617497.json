@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617497,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617497",
+  "sourceUpdatedAt": "2026-12-24T05:14:13.731Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "8618382690603904d75f6ffdadef7b60f6aa7c4141e0578c70cd281027138203",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u4479875515159708",
+  "mediaStatus": {
+    "images": 43,
+    "videos": 1,
+    "experienceLinks": 0,
+    "sourceLinks": 44
+  },
+  "content": {
+    "text": "1.个人介绍 1. 个人介绍 学校＋专业：山东第一医科大学，康复治疗学专业，本科在读。 我是一名康复治疗学专业的本科生，编程基础不多。这次参赛，我主要用 Vibe Coding 的方式：把自己的想法写成一段段提示词交给 TRAE，看它生成的页面，再根据实际效果提出修改，一轮轮迭代出来。 2. 产品简介 - 是什么：「灵感试玩台」是一个用浏览器直接打开的单页网页作品。用户说一句话，就能得到一个马上能玩的小作品，解决的是有想法但不会编程的同学做不出小工具、小游戏的问题。 - 面向谁：主要面向大学生，用在校园生活里。比如班委要随机点名或排宿舍值日，社团活动要抽奖，同学在纠结下午茶喝奶茶还是咖啡，或者想做一个期末倒计时、社团人格测试、限时点击挑战。 - 功能： 1. 一句话生成作品，支持五种类型：抽签或抽奖、评分、倒计时、人格测试、限时点击挑战。首页有示例气泡和示例卡片，点一下就能试。 2. 生成等待时，浅色画面依次显示「听懂想法、画出草图、长出功能、可以玩了」，专属插画从线稿画到上色，下面有进度条和预计剩余时间，也可以跳过。 3. 每个作品会生成一张和这句话相关的专属插画，可以下载图片（PNG），也可以播放约 5 秒的短片并下载视频（webm）。 4. 五种风格可以切换：可爱风、像素风、科技感、手绘风、极简风，插画会跟着风格变化。 5. 生成后可以继续用一句话修改，例如换风格、改标题、改候选项。每次修改都会留下版本，可以回到之前的版本，也可以撤销。 6. 分享时可以复制试玩链接，也可以生成一张浅色海报，上面有专属插画、标题、候选项、二维码和原来那句话，海报可以下载。 7. 作品可以发布到作品广场。广场可以按类型筛选，按最新或最多改编排序，并显示试玩次数。 8. 别人试玩后可以点「照这个再做一个」，在已有作品的基础上改出自己的版本。 9. 手机上也能正常使用。作品、版本和广场数据保存在浏览器本地，不会上传到服务器。 - 使用路径：打开页面，看自动演示或输入一句话，等待生成，试玩作品，用一句话修改，然后下载插画或短片、生成海报、分享链接，或者发布到广场，别人再「照这个再做一个」。 - 如实说明：作品没有连接云端 AI 模型，而是用内置规则理解用户的话、判断作品类型、生成作品和插画，关于页里也写明了这一点。 - 产品截图：依次为首页、生成等待、生成结果与专属插画、抽签结果、一句话修改后的像素风、分享海报、作品广场、手机端首页、关于页。 01-首页 1440×900 100 KB 02-生成等待 1440×900 73.6 KB 03-生成结果与专属插画 1440×900 112 KB 04-抽签结果 1440×900 111 KB 05-一句话修改后的像素风 1440×900 135 KB 06-分享海报 1440×900 80.5 KB 07-作品广场 1440×900 153 KB 08-手机端首页 390×844 208 KB 09-关于页 1440×900 96.6 KB 3. 体验地址 作品是单个 HTML 文件 灵感试玩台.html (208.9 KB)，不用安装，也不用启动服务，双击就能在浏览器里打开体验。文件随本帖上传。 4. 演示视频 演示视频「灵感试玩台-演示视频.mp4」约 1 分 39 秒，依次展示：在首页输入「下午茶喝奶茶还是咖啡」，生成等待和插画出现，抽签，下载插画图片，播放短片，用一句话「换成像素风」修改，生成分享海报，发布到作品广场，最后点「照这个再做一个」改出自己的版本。 5. TRAE 实践过程 作品从 2026 年 12 月 11 日开始，在 TRAE 里从 0 到 1 完成，之后按检查出来的问题一轮轮修改，到 12 月 23 日定稿。TRAE 保存的版本记录显示了下面几个阶段： 1. 12 月 11 日初版：做出首页、一句话生成、五种作品类型、生成过程、分享和作品广场。当时是深蓝星空背景，而且「下午茶喝奶茶还是咖啡」被做成了评分器，标题是「下午茶喝奶茶还是评分器」。 2. 12 月 11 日晚：背景换成浅色的柔光清晨风格。 3. 12 月 12 日：修正对句子的理解，「下午茶喝奶茶还是咖啡」能正确生成「奶茶还是咖啡抽签器」，候选项是奶茶和咖啡。这一阶段还修了候选项识别、标题和示例作品试玩次数等问题。 4. 12 月 19 日：加上和每句话相关的专属插画，以及可以播放、下载的短片。插画最初只是右侧信息栏里的一张小图。 5. 12 月 19 日稍后：生成等待改成浅色，插画会逐步画出，并加上进度条；结果页顶部放上大插画；首页加上示例卡片。 6. 12 月 23 日：重做分享海报，改成浅色并放上专属插画；「要不要」「想不想」这类句子改成给出明确的两个选项；广场和首页的封面统一成浅色插画风格。 开发过程截图 01-开发-2026-12-11-2034-初版首页 1440×900 79.3 KB 02-开发-2026-12-11-2034-初版生成结果 1440×900 97 KB 03-开发-2026-12-11-2124-浅色版首页 1440×900 74.1 KB 04-开发-2026-12-11-2124-浅色版生成结果 1440×900 89.2 KB 05-开发-2026-12-12-1143-首页 1440×900 73.9 KB 06-开发-2026-12-12-1143-生成结果 1440×900 95.7 KB 07-开发-2026-12-19-1132-首页 1440×900 74.3 KB 08-开发-2026-12-19-1132-生成结果-插画 1440×900 105 KB 09-开发-2026-12-19-1157-首页-示例卡片 1440×900 102 KB 10-开发-2026-12-19-1157-生成结果-大插画 1440×900 124 KB 11-开发-2026-12-23-1149-当前版首页 1440×900 101 KB 12-开发-2026-12-23-1149-当前版生成结果 1440×900 118 KB Session ID： 这个作品的开发对话在 TRAE 本地记录里的会话编号是 6b1be613a7d38bf15263aac0。下面是其中几个关键任务的编号，括号里是时间和内容： - 6b1be9aded190c23f1863f4d（12 月 11 日 20:16 开始，生成初版） - 6b25f89c36f09ed68f87fe23（12 月 19 日 11:23 开始，加入专属插画和短片） - 6b25fee636f09ed68f87fe70（12 月 19 日 11:49 开始，改生成等待和首页示例卡片） - 6b2b41fe296eae9e9f1f5f04（12 月 23 日 11:37 开始，修改海报、选项和封面） 最后一版：4479875515159708:38e55ad21b4244ddb6065eb01c422af5_6b1be613a7d38bf15263aac0.6b2b44be296eae9e9f1f5f6c.6b2b44be296eae9e9f1f5f6b:TRAE CN.3.4.38.no_sid.no_ppe.T(2026/12/23 11:49:18) 踩坑和心得： - 一开始有些句子会被理解错，例如「下午茶喝奶茶还是咖啡」被做成评分器，候选项里也会混进「下午」这样的字。后来一轮轮补充规则，让句子里列出的选项能被正确提取。 - 加上插画后，插画一开始很小，生成等待也比较单调。后来把插画放大到结果页顶部，并让等待过程显示插画从线稿画到上色。 - 用 TRAE 开发时，每次修改都写清楚「不要改坏已经做好的功能」，再逐项检查，能减少修好一处又弄坏另一处的情况。",
+    "excerpt": "1.个人介绍 1. 个人介绍 学校＋专业：山东第一医科大学，康复治疗学专业，本科在读。 我是一名康复治疗学专业的本科生，编程基础不多。这次参赛，我主要用 Vibe Coding 的方式：把自己的想法写成一段段提示词交给 TRAE，看它生成的页面，再根据实际效果提出修改，一轮轮迭代出来。 2. 产品简介 - 是什么：「灵感试玩台」是一个用浏览器直接打开的单页网页作品。用户说一句话，就能得到一个马上能玩的小作品，解决的是有想法但不会编程的同学做不出小工具、小游戏的问题。 - 面向谁：主要面向大学生，用在校园生活里。比如班委要随机点名或排宿舍值日，社团活动要抽奖，同学在纠结下午茶喝奶茶还是咖啡，或者想做一个期末倒计时、社团人格测试、限时…",
+    "title": "校园生活｜灵感试玩台——说一句话，让想法长成能玩的作品",
+    "postUrl": "https://forum.trae.cn/t/topic/617497"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/4/f/64fd52a39e0f41deb18b2f1594039449e481d546.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/4/f/64fd52a39e0f41deb18b2f1594039449e481d546_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/7/8/d780c2c4ee438b4bd05e4426bc52158ecc276604.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/7/8/d780c2c4ee438b4bd05e4426bc52158ecc276604_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/2/5/225738f539930159f109f02b4229d4827cf91e47.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/2/5/225738f539930159f109f02b4229d4827cf91e47_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/e/d/ced7ca74bcd830aa5d402efc8f16d729f0fabeb5.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/e/d/ced7ca74bcd830aa5d402efc8f16d729f0fabeb5_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/7/e/d7efedcecbfe9f276a74430f26d2eaa3b68b7ee1.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/7/e/d7efedcecbfe9f276a74430f26d2eaa3b68b7ee1_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/7/3/2730467054ceca181102959f0627f4679ead4b7b.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/7/3/2730467054ceca181102959f0627f4679ead4b7b_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/2/3/f2342ebc0084df9cd5485c2d2e743cc2f83daaef.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/2/3/f2342ebc0084df9cd5485c2d2e743cc2f83daaef_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/b/4/3b4867fd5e6c857b9e782148cd14cfc579c2e7f8.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/b/4/3b4867fd5e6c857b9e782148cd14cfc579c2e7f8_2_231x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/7/6/6768bd3b421bbfb089d34efbcff49a2cfc475676.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/7/6/6768bd3b421bbfb089d34efbcff49a2cfc475676_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/8/f/78f09dd0c83c5ecf835f693b28296338af13478b.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/1/a/31aa430af00d167fadd5f999abcf73ff139c32a2.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/1/a/31aa430af00d167fadd5f999abcf73ff139c32a2_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/3/4/b34ba6a72db54b3a00263e377b3b9c7e201d638b.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/3/4/b34ba6a72db54b3a00263e377b3b9c7e201d638b_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/7/5/f75e9530e0cc6241f2d9ca8c002b7d684e556ac0.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/7/5/f75e9530e0cc6241f2d9ca8c002b7d684e556ac0_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/5/5/a55bee0cbfb0e2781a1daaf5c5bed19cc6f2d116.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/5/5/a55bee0cbfb0e2781a1daaf5c5bed19cc6f2d116_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/5/f/45ffdce0f1bcdf300b01abce79776cd40d222964.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/5/f/45ffdce0f1bcdf300b01abce79776cd40d222964_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/e/a/6ea73074afd0f4212dc989f89a673cb75629410c.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/e/a/6ea73074afd0f4212dc989f89a673cb75629410c_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/8/a/c8afbcdcd5b9e804d10ecd293f1d5f561f0a29fe.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/8/a/c8afbcdcd5b9e804d10ecd293f1d5f561f0a29fe_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/4/d/74d63fae2240c93872e74dc8b4eeda661f39a54e.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/4/d/74d63fae2240c93872e74dc8b4eeda661f39a54e_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/c/b/fcb1876ac1fa9186ed82baaf476dd4b709121025.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/c/b/fcb1876ac1fa9186ed82baaf476dd4b709121025_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/b/d/ebde09e5c589539a31ece7b43027fcf1fd7ce3b5.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/b/d/ebde09e5c589539a31ece7b43027fcf1fd7ce3b5_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/0/e/20ee2ee7009d7372823547b7044151fb67ec8959.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/0/e/20ee2ee7009d7372823547b7044151fb67ec8959_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/5/f/35fe4a5e30d5d7dedee0c3fa3ad1b6ff61c0f18a.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/5/f/35fe4a5e30d5d7dedee0c3fa3ad1b6ff61c0f18a_2_690x431.jpeg"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/5/c/55c8dc16c4bd4f292295be34dd534e5813e7cba8.mp4"
+    ],
+    "experienceLinks": []
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617497",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

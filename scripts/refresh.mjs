@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { runCollect } from "./collect.mjs";
 import { patrolSnapshot } from "./patrol.mjs";
 import { validateSnapshot } from "./validate.mjs";
-import { buildDiff } from "./lib/diff.mjs";
+import { buildDiff, trimDiffForInline } from "./lib/diff.mjs";
 import { buildPreview } from "./lib/preview.mjs";
 import { collectProfiles } from "./lib/profiles.mjs";
 import { buildRelationEvidence } from "./lib/relations.mjs";
@@ -222,7 +222,7 @@ export async function runRefresh({
   };
   const inlineFiles = [
     { path: stationsInlinePath, content: "window.SEE_INLINE_SNAPSHOT = " + JSON.stringify(patrolled, null, 2) + ";\n" },
-    { path: diffInlinePath, content: "window.SEE_INLINE_DIFF = " + JSON.stringify(diff, null, 2) + ";\n" },
+    { path: diffInlinePath, content: "window.SEE_INLINE_DIFF = " + JSON.stringify(trimDiffForInline(diff), null, 2) + ";\n" },
     { path: bootstrapPath, content: "window.__SEE_BOOTSTRAP__=" + JSON.stringify(patrolled, null, 2) + ";\n" }
   ];
   try {

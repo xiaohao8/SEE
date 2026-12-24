@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617443,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617443",
+  "sourceUpdatedAt": "2026-12-24T03:29:27.422Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "ec877b54bf14e171c1ebb42da4ba04744d89994ebc1d3c037549c00d5b41b695",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u1124123815449227",
+  "mediaStatus": {
+    "images": 23,
+    "videos": 1,
+    "experienceLinks": 1,
+    "sourceLinks": 25
+  },
+  "content": {
+    "text": "推荐-论坛主封面-A-1920x1080 3840×2160 330 KB 学习科研 · 个人作品 打开 FairSeat 公平席位，亲手加一个名额 组会上，一道看起来不可能的题 假设在一次组会上，导师突然问了一个问题。如果学院临时多争取到几个奖学金名额，重新分配之后，有没有可能反而让原本入选的人落选？ 我的第一反应是，怎么可能？多出来的名额，再怎么分，总不至于把原来的人挤出去吧。 直到我真的算了一遍。 我是大连理工大学管理科学与工程专业的硕士研究生，平时研究 ICU 资源分配、公平排序和容量约束下的决策优化。我抱着“验证一下不可能的事”的心态，用经典的 Hamilton 最大余数法算了一个例子。信息学院 50 人、经管学院 30 人、艺术学院 10 人，共 90 人报名。 4 个名额时，三个学院分别拿到 2、1、1 个。假如学院内部排名固定，艺术学院第一名的同学稳稳入选。 01-home-initial-K4 3840×2160 311 KB 学校扩招到 5 个名额，重新一算，分配结果变成了 3、2、0。 那个同学，原本是入选的。 02-home-alabama-paradox-K5 3840×2160 367 KB 这是怎么发生的？先按人数比例算配额，每个学院先拿整数部分，剩下的名额按小数部分从大到小分。分 4 个名额时，艺术学院的余数约为 0.44，比另外两个学院都大。扩招后，它的余数涨到了 0.56，却排在了 0.78 和 0.67 后面。最后两个名额都给了别的学院。 这就是“阿拉巴马悖论”。总名额变多了，某个群体的名额反而变少了。我想，如果连我这个学这个的人，都要靠“真的算了一遍”才相信，那其他人呢？ 把自己放进名单里 于是有了 FairSeat 公平席位，一个在浏览器里运行的交互式公平分配实验室。学生可以拿它做课堂实验，老师和辅导员也可以用它比较分配方案。不用登录，数据在浏览器本地计算。 打开首页，点一次“增加一个名额”，看艺术学院唯一的席位被撤回。切到“个人视角”，把自己代入那个排名第一的学生，沿着时间轴看自己何时入选、何时落选。 04-personal-view-selected-waitlisted 1920×1080 148 KB 进入“分配实验室”，自己调人数、调容量，再去“算法竞技场”比较四种规则。Hamilton 按余数分配剩余名额，D’Hondt 倾向于较大的群体，Sainte-Laguë 使用另一组除数。FairSeat 是我为教学设计的稳定增量策略，每次把新增席位给当前配额缺口最大的可选群体。在人数固定、沿同一路径扩招时，已经分出去的席位会保留。它不主张学术原创，也不保证全局最优。 05-arena-four-algorithms 1920×1080 161 KB 奖学金怎么分、推免名额怎么扩，都可以在“真实场景”里粘贴表格数据跑一遍。拿内置的合成数据试试，先存 20 个奖学金名额的基准方案，再存 25 个名额的扩招方案。按这个顺序勾选，文、理、工学院分别多了 1、2、2 个名额，医学院维持 3 个。 10-plans-scholarship-compare 3840×2160 390 KB 最后生成公平性分析报告，把理论配额和实际分配放在一起，可以复制，也可以打印带到组会上讨论。 11-fairness-report 3840×2160 389 KB 体验地址与演示视频 在线体验 FairSeat · 打开即用，首次体验可跟随首页的 60 秒引导。 下面是约 1 分 36 秒的实际操作录屏，带中文字幕，无需开声音。 我是怎么用 TRAE 做出来的 第一步，先让每个名额都算得清楚。 我在 TRAE 里搭起项目骨架，把四种算法从界面中拆出来，单独测试名额守恒、人数上限和平局处理，再把“从现有分配继续扩招”做成可以复验的计算过程。 Session ID 6b2a9a84eab5a3f347bd0765 01-TRAE-扩招算法与回归测试 1707×1067 214 KB 第二步，让人看见谁失去了席位。 静态数字很容易让人只看到总数增加。我和 TRAE 反复调整首页动画，把重新计算、两个学院各加一席、艺术学院席位退场分开呈现，又加上个人视角和移动端适配。 Session ID 6b2b49264f02dc75ccd3c94e 02-TRAE-视觉与交互精修 1707×1067 160 KB 第三步，用反例纠正自己。 开发过程中，我自己还闹过一次笑话。最初跑了几千组随机数据，我以为 FairSeat 和 Sainte-Laguë 只是平局处理不同，差点就把这句话写进产品里。 后来我被一个反例拦住了。输入 [10, 3, 2]，只分两个名额。第一席都给了甲组。第二席，Sainte-Laguë 仍选甲组，FairSeat 却选了配额缺口更大的乙组。全程没有平局，两种规则却给出了不同的结果。 08-divergence-no-tie-10-3-2 1920×1080 165 KB 我撤回了原来的结论，把这个反例写进回归测试，又做了 50,000 组固定种子的复核。现在，大家可以用“悖论发现器”在后台搜索反例，也可以切到模式 B，找到两个算法第一次分歧的那一席。 Session ID 6b2b575e4f02dc75ccd3cccf 03-TRAE-数学纠错与方案对比 1707×1067 167 KB 我最想把这段经历留在作品里，因为讨论公平，最怕的就是想当然。 公平，从来不只有一种答案。FairSeat 想做的，是让不同选择的代价，被看见。",
+    "excerpt": "推荐-论坛主封面-A-1920x1080 3840×2160 330 KB 学习科研 · 个人作品 打开 FairSeat 公平席位，亲手加一个名额 组会上，一道看起来不可能的题 假设在一次组会上，导师突然问了一个问题。如果学院临时多争取到几个奖学金名额，重新分配之后，有没有可能反而让原本入选的人落选？ 我的第一反应是，怎么可能？多出来的名额，再怎么分，总不至于把原来的人挤出去吧。 直到我真的算了一遍。 我是大连理工大学管理科学与工程专业的硕士研究生，平时研究 ICU 资源分配、公平排序和容量约束下的决策优化。我抱着“验证一下不可能的事”的心态，用经典的 Hamilton 最大余数法算了一个例子。信息学院 50 人、经管学院 30…",
+    "title": "学习科研｜FairSeat 公平席位：多一个名额，为什么我反而落选了？",
+    "postUrl": "https://forum.trae.cn/t/topic/617443"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/0/d/70da993f80939bad4054c2d2c32346451886c34d.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/0/d/70da993f80939bad4054c2d2c32346451886c34d_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/1/d/e1dd350eaa47511fc37d330a3bd7c2f0f274d0a3.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/1/d/e1dd350eaa47511fc37d330a3bd7c2f0f274d0a3_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/3/8/338da35829a96ecbc53f417a456133b1aee652db.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/3/8/338da35829a96ecbc53f417a456133b1aee652db_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/e/d/3edd2f991ee79c58c1af7731ce3daf65a3503dba.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/e/d/3edd2f991ee79c58c1af7731ce3daf65a3503dba_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/b/f/9bfca29121d993641ab788c06fa31a9cdb8dee4e.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/b/f/9bfca29121d993641ab788c06fa31a9cdb8dee4e_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/2/7/827d90b72b6fdadc5fa6c5acb66f23ba7ccc3e66.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/2/7/827d90b72b6fdadc5fa6c5acb66f23ba7ccc3e66_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/7/e/a7ea1dbd19460a34c96da30f57d2dd2c599ea910.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/7/e/a7ea1dbd19460a34c96da30f57d2dd2c599ea910_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/7/7/077baf13843dbc22b377e2b50428eafc7f8a30a0.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/d/5/ed5bed6dd0a8229e9a3aff510d274df7577b8a17.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/d/5/ed5bed6dd0a8229e9a3aff510d274df7577b8a17_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/4/b/f4b4500002d9abc186e1560a4fbe7356997fcc79.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/4/b/f4b4500002d9abc186e1560a4fbe7356997fcc79_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/2/8/6281e63c2d503311c952f2193404e9c223d793cf.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/2/8/6281e63c2d503311c952f2193404e9c223d793cf_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/0/f/e0f4da68f48c38132854d688aecb94e173ab9774.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/0/f/e0f4da68f48c38132854d688aecb94e173ab9774_2_690x431.jpeg"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/e/6/4e60de65e1ece79477fb2e7008dcf85da7ecc9ea.mp4"
+    ],
+    "experienceLinks": [
+      "https://37rmlahs5izq4j56sx3.traesite.cn/"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617443",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

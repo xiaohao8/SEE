@@ -147,7 +147,10 @@ export async function patrolSnapshot({
   // refresh 总是传入配置；此时 siteUrl 为空也必须拒绝 connected 晋升。
   const strictConnectionMode = config !== undefined;
   const configuredSiteUrl = normalizedUrl(config?.siteUrl);
-  const stationLimit = Number.isSafeInteger(maxStations) && maxStations >= 0 ? maxStations : MAX_STATIONS;
+  const configuredLimit = Number(config?.stationLimit);
+  const stationLimit = Number.isSafeInteger(configuredLimit) && configuredLimit >= 0
+    ? configuredLimit
+    : Number.isSafeInteger(maxStations) && maxStations >= 0 ? maxStations : MAX_STATIONS;
   const requestTimeout = Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : DEFAULT_TIMEOUT_MS;
   const spacingMs = Number.isFinite(delayMs) && delayMs > 0 ? delayMs : 0;
   const retries = Number.isSafeInteger(maxRetries) && maxRetries > 0 ? maxRetries : 0;

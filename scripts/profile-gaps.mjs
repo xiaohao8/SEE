@@ -16,7 +16,9 @@ const LABELS = {
   problem: "解决的问题",
   audience: "面向对象",
   interaction: "交互形态",
-  technology: "技术与部署"
+  technology: "技术与部署",
+  barrier: "使用门槛",
+  boundary: "功能边界"
 };
 
 const CONFIDENCE_LABELS = { strong: "强", medium: "中", weak: "弱" };
@@ -71,7 +73,7 @@ export async function buildGaps({ rootDir = ROOT } = {}) {
       } else {
         cells[key] = "—";
         counts[key].missing += 1;
-        missing.push({ topicId: station.topicId, seq: station.seq, title: station.title, key, reason: MISSING_REASONS[`${station.topicId}:${key}`] || "原帖没有可直接引用的陈述" });
+        missing.push({ topicId: station.topicId, seq: station.seq, title: station.title, key, reason: MISSING_REASONS[`${station.topicId}:${key}`] || (key === "barrier" ? "原帖没有可直接引用的「使用门槛」陈述，未做推断" : key === "boundary" ? "原帖没有可直接引用的「功能边界」陈述，未做推断" : "原帖没有可直接引用的陈述") });
       }
     }
     rows.push({ station, cells });
@@ -86,7 +88,7 @@ export function renderMarkdown(report) {
   const lines = [];
   lines.push("# 档案字段缺口表（PROFILE_GAPS）");
   lines.push("");
-  lines.push(`> 由 \`node scripts/profile-gaps.mjs\` 从 \`public/data/profiles/*.json\` 生成，不要手改。共 ${report.stations} 站 × 4 字段 = ${report.total} 格，**写入 ${report.written} 格，留空 ${report.total - report.written} 格**。`);
+  lines.push(`> 由 \`node scripts/profile-gaps.mjs\` 从 \`public/data/profiles/*.json\` 生成，不要手改。共 ${report.stations} 站 × ${EXTRACTED_FIELD_KEYS.length} 字段 = ${report.total} 格，**写入 ${report.written} 格，留空 ${report.total - report.written} 格**。`);
   lines.push("> 留空的格子不是失败：原帖没写就不写，档案里不会出现「未说明」占位。强的判定、引文出处见各档案的 `extraction` 字段。");
   lines.push("");
   lines.push("## 字段覆盖");
@@ -101,10 +103,10 @@ export function renderMarkdown(report) {
   lines.push("");
   lines.push("## 逐站字段（强 / 中 / 弱，「—」= 原帖无依据，未写入）");
   lines.push("");
-  lines.push("| NO. | topicId | 作品 | 解决的问题 | 面向对象 | 交互形态 | 技术与部署 |");
-  lines.push("| ---: | --- | --- | --- | --- | --- | --- |");
+  lines.push("| NO. | topicId | 作品 | 解决的问题 | 面向对象 | 交互形态 | 技术与部署 | 使用门槛 | 功能边界 |");
+  lines.push("| ---: | --- | --- | --- | --- | --- | --- | --- | --- |");
   for (const { station, cells } of report.rows) {
-    lines.push(`| ${station.seq} | ${station.topicId} | ${cell(station.title)} | ${cells.problem} | ${cells.audience} | ${cells.interaction} | ${cells.technology} |`);
+    lines.push(`| ${station.seq} | ${station.topicId} | ${cell(station.title)} | ${cells.problem} | ${cells.audience} | ${cells.interaction} | ${cells.technology} | ${cells.barrier} | ${cells.boundary} |`);
   }
   lines.push("");
   lines.push(`## 留空的 ${report.missing.length} 格及原因`);

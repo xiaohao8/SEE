@@ -1,5 +1,20 @@
 {
-  "generatedAt": "2026-12-24T00:00:00.000Z",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-24T09:49:37.525Z",
   "repository": "xiaohao8/SEE",
+  "source": "github-issues",
+  "labels": [
+    "work-submission"
+  ],
+  "totals": {
+    "issues": 0,
+    "valid": 0,
+    "invalid": 0,
+    "duplicateIssues": 0,
+    "duplicateSourceUrls": 0,
+    "snapshotUrlOverlaps": 0,
+    "stationSourceCounts": {},
+    "githubIssueStations": 0
+  },
   "works": []
 }

@@ -3,6 +3,36 @@ import { buildRelationDiff } from "./relations.mjs";
 
 export const DIFF_SCHEMA_VERSION = 1;
 
+/** 页面只消费差异类型、字段名和关系汇总；完整 before/after 证据保留在 diff.json。 */
+export function trimDiffForInline(diff) {
+  const source = isPlainObject(diff) ? diff : {};
+  const entries = Array.isArray(source.entries)
+    ? source.entries.map((entry) => ({
+        topicId: entry?.topicId,
+        type: entry?.type,
+        fields: Array.isArray(entry?.fields) ? [...entry.fields] : []
+      }))
+    : [];
+  const relations = isPlainObject(source.relations)
+    ? {
+        schemaVersion: source.relations.schemaVersion,
+        generatedAt: source.relations.generatedAt,
+        previousGeneratedAt: source.relations.previousGeneratedAt,
+        currentGeneratedAt: source.relations.currentGeneratedAt,
+        summary: source.relations.summary || null
+      }
+    : null;
+  return {
+    schemaVersion: source.schemaVersion,
+    generatedAt: source.generatedAt,
+    previousGeneratedAt: source.previousGeneratedAt,
+    currentGeneratedAt: source.currentGeneratedAt,
+    summary: source.summary || null,
+    entries,
+    relations
+  };
+}
+
 const UNKNOWN_CHECK_STATES = new Set(["unverified", "unreachable", "timeout", "invalid"]);
 export const CONTENT_FIELDS = ["title", "officialTrack", "seeTheme", "summary", "author", "publishedAt", "tags", "url", "source", "profilePath", "patrolFailure"];
 const STATUS_FIELDS = ["status", "check.state", "connection"];

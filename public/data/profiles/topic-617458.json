@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617458,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617458",
+  "sourceUpdatedAt": "2026-12-24T03:58:56.745Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "1eb4bb75ed3bf9fdac8dde2a2877e778ee5c73bee4343684d487851e1fbc81e2",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u85082908141207",
+  "mediaStatus": {
+    "images": 9,
+    "videos": 1,
+    "experienceLinks": 1,
+    "sourceLinks": 11
+  },
+  "content": {
+    "text": "1.个人介绍 我是一名来自山西工程科技职业大学的大三学生，编程时长三年，习惯从自身真实学习痛点出发做轻量化、纯本地运行的工具，不爱堆砌花哨的外部服务，优先保证数据可控、流程贴合单人学习节奏。 我第一次意识到这个痛点需要解决，是在连续赶论文和编程任务的备考周：明明提前写好了满满一页计划，预估的时间看着很合理，结果总是低估调试、阅读文献的耗时；下午明明脑子已经发沉，还硬排高难度任务，计划接连崩盘，复盘的时候只知道 “今天效率很差”，却说不清自己到底什么时候状态最好、哪类任务最容易消耗精力、哪种专注方式更适合我。 我的第一个用户就是我自己。在没有这个工具之前，我只能靠备忘录手写任务，粗略估算时间，累了就凭感觉休息，计划乱了就直接摆烂，事后复盘只有零散文字，没有办法把历史里的专注记录、精力感受变成能指导下次安排的依据。 2. 产品简介 是什么 ：智序 MindFlow 是纯本地运行的单人网页版认知排程系统，依托任务记录、专注计时与元认知反馈生成个人认知画像，解决学习者凭直觉规划任务、忽略自身脑力规律，导致计划频繁崩盘、效率难以复盘优化的问题。 面向谁 ：核心面向自主学习的学生、独立创作者、需要长期深度专注的单人学习者；典型场景：备考攻坚、编程开发、论文写作、长期自主学习规划、每日精力复盘。 功能 ：功能清单： 基础任务管理：任务录入、专注计时、任务依赖、课表导入、计划崩坏恢复、周调度； 过程采集：预估时长、实际耗时记录、精力打分、情绪标签、元认知卡点笔记； 智能分析模块：任务耗时偏差校准、个人精力疲劳曲线、黄金高效时段识别、学习策略效果评估、走神诱因与高频洞察提取； 认知画像闭环：由真实数据实时生成画像，画像结论反向驱动排程引擎，自动调整任务排布、插入休息窗口、修正预估时长； 可视化与复盘：画像多维度图表展示、Markdown 复盘报告生成导出、排程调整说明提示； 存储方案：全部数据本地存储，不接入后端、不调用外部接口，保障单人数据隐私。 3. 体验地址： https://37rmnp9vm6nj29yr9ck.traesite.cn/ 4. 演示视频 5. TRAE 实践过程 85082908141207:1ec7f711355e4105bc77d134f109a9e5_6b277e24afa217c6b145a4d0.6b277e24afa217c6b145a4d2.6b277e24afa217c6b145a4d1:TRAE CN.3.4.38.no_sid.no_ppe.T(2026/12/20 15:05:08) 1636×1194 83.3 KB 85082908141207:c424b474266948e3ae38be1f17ff6bb0_6b277e24afa217c6b145a4d0.6b2783bfafa217c6b145a555.6b2783bfafa217c6b145a554:TRAE CN.3.4.38.no_sid.no_ppe.T(2026/12/20 15:29:03) 1372×1102 64.4 KB 85082908141207:4f0342d1f48d42f599c10dfae76c6672_6b277e24afa217c6b145a4d0.6b278894afa217c6b145a6a9.6b278894afa217c6b145a6a8:TRAE CN.3.4.38.no_sid.no_ppe.T(2026/12/20 15:49:40) 1348×1111 85.9 KB 85082908141207:489b2dec3206494a8936e760be783d99_6b277e24afa217c6b145a4d0.6b2793caafa217c6b145a89f.6b2793caafa217c6b145a89e:TRAE CN.3.4.38.no_sid.no_ppe.T(2026/12/20 16:37:30) 1387×901 88.7 KB",
+    "excerpt": "1.个人介绍 我是一名来自山西工程科技职业大学的大三学生，编程时长三年，习惯从自身真实学习痛点出发做轻量化、纯本地运行的工具，不爱堆砌花哨的外部服务，优先保证数据可控、流程贴合单人学习节奏。 我第一次意识到这个痛点需要解决，是在连续赶论文和编程任务的备考周：明明提前写好了满满一页计划，预估的时间看着很合理，结果总是低估调试、阅读文献的耗时；下午明明脑子已经发沉，还硬排高难度任务，计划接连崩盘，复盘的时候只知道 “今天效率很差”，却说不清自己到底什么时候状态最好、哪类任务最容易消耗精力、哪种专注方式更适合我。 我的第一个用户就是我自己。在没有这个工具之前，我只能靠备忘录手写任务，粗略估算时间，累了就凭感觉休息，计划乱了就直接摆烂，事…",
+    "title": "智序 MindFlow",
+    "postUrl": "https://forum.trae.cn/t/topic/617458"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/4/1/341e9024d1ae8839cc4cedabec3a724fda71f781.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/6/6/6661af8525f79e17dd54d4ab74ce7029fe7694c3.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/6/6/6661af8525f79e17dd54d4ab74ce7029fe7694c3_2_342x250.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/4/8/048be92dba0924f0e3881321e39a0f0957251392.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/4/8/048be92dba0924f0e3881321e39a0f0957251392_2_311x250.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/1/4/81498272fba313ec8a774582771a1887466a538f.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/1/4/81498272fba313ec8a774582771a1887466a538f_2_303x250.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/b/5/5b527babd5f8f0ce417cc108fc3f7c349470d48d.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/b/5/5b527babd5f8f0ce417cc108fc3f7c349470d48d_2_345x224.png"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/f/1/1f1f5aedcc4830906dfd7a5d378c959d3b24192a.mp4"
+    ],
+    "experienceLinks": [
+      "https://37rmnp9vm6nj29yr9ck.traesite.cn/"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617458",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

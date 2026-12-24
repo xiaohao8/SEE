@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617469,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617469",
+  "sourceUpdatedAt": "2026-12-24T04:25:47.412Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "63f081f02fa4de478ea5e4eaeb69adf9a822055e3826df62aab46b1606bcc45e",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u757986188337635",
+  "mediaStatus": {
+    "images": 11,
+    "videos": 1,
+    "experienceLinks": 0,
+    "sourceLinks": 12
+  },
+  "content": {
+    "text": "1. 个人介绍 我是广西大学机械制造设计及其自动化专业的曾祥凯。学机械时，我经常把一个设计拆成几道题来想。传动比算出来了，轴能不能装进去？滚筒换大了，原来的轴承还能不能用？仓库里已有的零件，又能留下几件？ 我想把这些问题放回同一台机器里，让同学和工程师试着换一个零件，马上看到它影响了哪些地方。 2. 产品简介 机理工坊是一个可以离线运行的机械装配与选型工作台。它面向学机械的同学和需要初步比较改造方案的工程师。 这次请你接手一台输送机。带速约 0.471 m/s，目标是 0.63 ± 0.02 m/s，采购预算只有 490 元。你会先换电机，还是先换滚筒？ 机理工坊-运行预览 1440×900 171 KB 先试装。 点击「试装 370 W 电机」。模型会标红两处不匹配的接口。24 mm 的轴装不进 20 mm 的输入孔，90 mm 的法兰也对不上 80 mm 的法兰。换回 180 W 电机后，六项接口重新匹配。 再选型。 点击「筛选提速方案」和「选用推荐方案」。保留电机，换用 80 mm 滚筒和匹配的联轴器、轴承座，带速达到 0.628319 m/s。在示例库存中，10 件复用 7 件，另购 3 件，输送带按米单列。 试着少给一分钱。 在改造需求里把预算改成 489.99 元，点击「更新需求并重算」。在这组库存和价格下，系统会说明为什么没有可行方案。改回 490 元，再看对比表和下载报告。 还可以在「自由搭建」里加载机械臂，修改零件尺寸、连接端口、拆装并导出三视图。在「辅助排查」里输入传动链各处的运动状态，查看值得继续检查的区段。「物料与成本」和「方案快照」用于比较改动前后的缺料与金额。「依据与验证」可以复算带速、转矩并追溯参数来源。 输送机选型使用有限零件库和示例库存，金额是估算。自由搭建展示几何关系，三视图用于方案讨论。辅助排查使用固定规则，离线版没有接入大模型。 3. 交互体验 下载附件中的 HTML，用电脑上的 Edge 或 Chrome 直接打开。无需安装、登录或启动服务器。打开后从模型旁的「快速体验」开始。如果浏览器不支持 WebGL，可用三视图继续选型和导出报告。 机理工坊-双击体验.html (1.0 MB) 4. 操作演示 76 秒实机录屏，包含接口冲突、换件、预算筛选、下载报告、机械臂拆装与模拟排查。 5. TRAE 实践过程 先在 TRAE 空工程里搭建输送机，让零件选择、接口判断和物料清单使用相同的配置。随后把自由装配的尺寸和位置同时用于三维与三视图，再加入拆装演示。最后围绕提速任务，把预算、库存、候选筛选和报告放到同一条操作路径里。 开发中有个容易忽略的问题。调整预算后，原来的选型仍然可以显示在当前方案里，但如果已经超预算，就不能继续把它推荐给使用者。现在推荐栏只列满足约束的方案，保留当前选型方便比较。 工具与来源说明 主体功能和多轮迭代使用 TRAE。另有外部 AI 编程工具直接参与界面、部分改造逻辑和三维舞台的开发，以及测试、修复与离线打包。三维渲染使用 Three.js r160，许可随体验文件保留。下面是实际开发过程的截图与关键会话记录。 ① 从空工程建立输送机工作台 TRAE-02-实际生成核心与界面 1920×1080 178 KB ② 把三维装配与三视图放进同一场景 TRAE-08-三视图与自由搭建任务 1920×1080 187 KB ③ 设计装配控制台与粒子展示 TRAE-第五阶段任务提交 1920×1080 174 KB ④ 核对改造功能、测试结果和代码来源 TRAE-第六阶段完成记录 1920×1080 184 KB 初版工作台 · Session ID 757986188337635:a853d768659c45a29823651a1ee6b1ec_6b14d21193ee66fb5b9507c4.6b14d2e393ee66fb5b9507d2.6b14d2e393ee66fb5b9507d1:TraeWork CN.3.4.28.no_sid.no_ppe.T(2026/12/6 11:13:39) 三视图与自由搭建 · Session ID 757986188337635:d6ba181bc87442e78caf8aaea33f2284_6b14d21193ee66fb5b9507c4.6b1777dddcf7e8b7a43c95c8.6b1777dddcf7e8b7a43c95c7:TraeWork CN.3.4.28.no_sid.no_ppe.T(2026/12/8 11:22:05) 装配控制台 · Session ID 757986188337635:bae3fcff4b70410ea8e43962051ef6a3_6b14d21193ee66fb5b9507c4.6b196d07e9bd4b4f16f2a8ce.6b196d07e9bd4b4f16f2a8cd:TraeWork CN.3.4.30.no_sid.no_ppe.T(2026/12/9 23:00:23) 输送机改造任务 · Session ID 757986188337635:fa2aedb2749948d489998361860d5ed5_6b14d21193ee66fb5b9507c4.6b1a65b81f144dcdf4433bad.6b1a65b81f144dcdf4433bac:TraeWork CN.3.4.30.no_sid.no_ppe.T(2026/12/10 16:41:29) 改造任务整合复核 · Session ID 757986188337635:6324cbbd4ff545e7aedbc0ad1b39b62c_6b14d21193ee66fb5b9507c4.6b1a6dfa1f144dcdf4433d9c.6b1a6dfa1f144dcdf4433d9b:TraeWork CN.3.4.30.no_sid.no_ppe.T(2026/12/10 17:16:42)",
+    "excerpt": "1. 个人介绍 我是广西大学机械制造设计及其自动化专业的曾祥凯。学机械时，我经常把一个设计拆成几道题来想。传动比算出来了，轴能不能装进去？滚筒换大了，原来的轴承还能不能用？仓库里已有的零件，又能留下几件？ 我想把这些问题放回同一台机器里，让同学和工程师试着换一个零件，马上看到它影响了哪些地方。 2. 产品简介 机理工坊是一个可以离线运行的机械装配与选型工作台。它面向学机械的同学和需要初步比较改造方案的工程师。 这次请你接手一台输送机。带速约 0.471 m/s，目标是 0.63 ± 0.02 m/s，采购预算只有 490 元。你会先换电机，还是先换滚筒？ 机理工坊-运行预览 1440×900 171 KB 先试装。 点击「试装 3…",
+    "title": "【学习科研】机理工坊｜用 490 元给输送机提速，哪些零件可以留下？",
+    "postUrl": "https://forum.trae.cn/t/topic/617469"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/f/e/afe75cf2ca37e604729faea32bbd94cb8d661589.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/f/e/afe75cf2ca37e604729faea32bbd94cb8d661589_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/4/1/1413e816f0d0a5103ebb1b30615ad119dbcc95ff.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/0/0/a004284ee1f41cd63a30f0e559aa3ea8292a59a1.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/0/0/a004284ee1f41cd63a30f0e559aa3ea8292a59a1_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/4/7/647d86477135c80016e49d34411155abd61c60f8.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/4/7/647d86477135c80016e49d34411155abd61c60f8_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/6/4/96451d1bd994138e2b00bc7b16fce9365925a645.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/6/4/96451d1bd994138e2b00bc7b16fce9365925a645_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/6/a/76a0e8d00cd71d2eb4ec04bb1bdbc9fb3d391a24.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/6/a/76a0e8d00cd71d2eb4ec04bb1bdbc9fb3d391a24_2_690x388.jpeg"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/2/1/22190c10af9cf4ce86757e06a4f92aca0efd4c3b.mp4"
+    ],
+    "experienceLinks": []
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617469",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

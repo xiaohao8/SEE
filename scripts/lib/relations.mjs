@@ -66,22 +66,114 @@ function relationKey(entry) {
   return `${entry.kind}:${entry.fromTopicId}:${entry.toTopicId}`;
 }
 
-function chooseSharedTerms(left, right, limit = 8) {
-  const leftTerms = new Set(tokenize(stationText(left)));
-  const rightTerms = new Set(tokenize(stationText(right)));
+const EVIDENCE_STOP_PHRASES = ["截图", "屏幕", "标题", "正文", "图片", "视频", "链接", "地址", "时间", "作者", "评论", "回复", "阅读"];
+
+/**
+ * 正文里的高频汉字片段：只取 3–5 字、在本篇反复出现（>=4 次）的片段。
+ * 单字和双字在这里故意不要——它们几乎全是「的、了、我们、可以」和跨词切碎的双字。
+ */
+export function extractEvidenceTerms(text, { min = 3, max = 5 } = {}) {
+  const cleaned = String(text ?? "").replace(
+    /TRAE|大学生创造力大赛|个人参赛|个人介绍|项目名称|项目简介|赛道[一二三四五六]?|体验地址|更新时间|版权所有|回复|点赞/g,
+    " "
+  );
+  const chars = [...cleaned].filter((char) => /[\u4e00-\u9fa5]/.test(char)).join("");
+  const counts = new Map();
+  for (let size = min; size <= max; size += 1) {
+    for (let index = 0; index + size <= chars.length; index += 1) {
+      const gram = chars.slice(index, index + size);
+      counts.set(gram, (counts.get(gram) ?? 0) + 1);
+    }
+  }
+  return counts;
+}
+
+/**
+ * 为每篇正文挑出「能代表它」的词：本篇高频 + 全库只出现在少数几篇里。
+ * 目的很朴素：两个作品连线时，给出的共同词要能让人一眼看懂，而不是「础信」「1.」。
+ */
+export function buildEvidenceVocabulary(texts, { minCount = 3, maxDocRatio = 0.1 } = {}) {
+  const perDocument = new Map();
+  for (const [topicId, text] of texts) perDocument.set(Number(topicId), extractEvidenceTerms(text));
+  const documentFrequency = new Map();
+  for (const counts of perDocument.values()) {
+    for (const term of counts.keys()) documentFrequency.set(term, (documentFrequency.get(term) ?? 0) + 1);
+  }
+  const ceiling = Math.max(3, Math.round(perDocument.size * maxDocRatio));
+  const vocabulary = new Map();
+  for (const [topicId, counts] of perDocument) {
+    const candidates = [...counts.entries()]
+      .filter(([term, count]) => count >= minCount && (documentFrequency.get(term) ?? 0) >= 2 && (documentFrequency.get(term) ?? 0) <= ceiling)
+      .sort(
+        (left, right) =>
+          (documentFrequency.get(left[0]) ?? 0) - (documentFrequency.get(right[0]) ?? 0) ||
+          right[0].length - left[0].length ||
+          right[1] - left[1] ||
+          left[0].localeCompare(right[0], "zh-Hans")
+      );
+    const chosen = [];
+    for (const [term] of candidates) {
+      if (EVIDENCE_STOP_PHRASES.some((stop) => term.includes(stop))) continue;
+      if (chosen.some((keep) => keep.includes(term) || term.includes(keep))) continue;
+      chosen.push(term);
+      if (chosen.length >= 16) break;
+    }
+    vocabulary.set(topicId, chosen);
+  }
+  return vocabulary;
+}
+
+function sharedEvidenceTerms(left, right, limit) {
+  if (!left || !right) return [];
+  const rightSet = new Set(right);
+  return left
+    .filter((term) => rightSet.has(term))
+    .sort((a, b) => b.length - a.length || a.localeCompare(b, "zh-Hans"))
+    .slice(0, limit);
+}
+
+function chooseSharedTerms(left, right, limit = 8, context = null) {
+  const leftTerms = context?.sets?.get(left.topicId) ?? new Set(tokenize(stationText(left)));
+  const rightTerms = context?.sets?.get(right.topicId) ?? new Set(tokenize(stationText(right)));
   const shared = [...leftTerms].filter((term) => rightTerms.has(term));
   // Prefer bigrams and longer Latin tokens over single CJK characters so that
   // evidence is easier for a reviewer to read. The exact matched token list is
   // still algorithmic output; it is not an assertion of author intent.
-  return shared
+  const ranked = shared
     .sort((a, b) => {
       const lengthRank = Number(b.length > 1) - Number(a.length > 1);
       return lengthRank || b.length - a.length || a.localeCompare(b, "zh-Hans");
+    });
+
+  // 「1.」「trae」「础信」这类词几乎每篇原帖都有（论坛固定用语、编号、被切碎的双字），
+  // 拿它们当证据等于没有证据。这里按文档频率把它们筛掉，只留真正能分辨作品的说法。
+  const total = context?.documentCount || 0;
+  if (!context || !total) return ranked.slice(0, limit);
+  const informative = ranked
+    .filter((term) => {
+      if (term.length < 2) return false;
+      if (/^\d+[.、,，]?$/.test(term)) return false;
+      const df = context.documentFrequency.get(term) ?? 0;
+      return df / total <= 0.5;
     })
-    .slice(0, limit);
+    .sort((a, b) => {
+      const leftDf = context.documentFrequency.get(a) ?? 0;
+      const rightDf = context.documentFrequency.get(b) ?? 0;
+      return leftDf - rightDf || b.length - a.length || a.localeCompare(b, "zh-Hans");
+    });
+  return (informative.length >= 2 ? informative : ranked).slice(0, limit);
 }
 
-function evidenceForPair(left, right, sharedTerms) {
+function bodySnippet(text, term, radius = 46) {
+  const source = String(text ?? "").replace(/\s+/g, " ");
+  const index = source.indexOf(term);
+  if (index < 0) return "";
+  const start = Math.max(0, index - radius);
+  const end = Math.min(source.length, index + term.length + radius);
+  return `${start > 0 ? "…" : ""}${source.slice(start, end)}${end < source.length ? "…" : ""}`;
+}
+
+function evidenceForPair(left, right, sharedTerms, bodyTexts = null) {
   const toEvidence = (station, item) => ({
     url: station.url,
     topicId: station.topicId,
@@ -89,10 +181,21 @@ function evidenceForPair(left, right, sharedTerms) {
     text: item.text,
     contentHash: stableHash(item.text)
   });
-  return {
-    evidenceA: evidenceFor(left, sharedTerms).slice(0, 3).map((item) => toEvidence(left, item)),
-    evidenceB: evidenceFor(right, sharedTerms).slice(0, 3).map((item) => toEvidence(right, item))
-  };
+  const evidenceA = evidenceFor(left, sharedTerms).slice(0, 3).map((item) => toEvidence(left, item));
+  const evidenceB = evidenceFor(right, sharedTerms).slice(0, 3).map((item) => toEvidence(right, item));
+  // 证据词来自正文时，标题/摘要里当然找不到它；这里从正文里截一句带这个词的原文当证据，
+  // 保证「有共同词」的边一定能点开看到出处。
+  if (bodyTexts && sharedTerms.length) {
+    for (const side of [{ station: left, target: evidenceA }, { station: right, target: evidenceB }]) {
+      if (side.target.length) continue;
+      const body = bodyTexts.get(side.station.topicId);
+      if (!body) continue;
+      const term = sharedTerms.find((item) => body.includes(item));
+      if (!term) continue;
+      side.target.push(toEvidence(side.station, { field: "content", text: bodySnippet(body, term) }));
+    }
+  }
+  return { evidenceA, evidenceB };
 }
 
 function stableHash(value) {
@@ -111,7 +214,7 @@ function stableHash(value) {
  * to three suggestions). This file stores one canonical undirected edge for a
  * pair, while retaining `selectedBy` to show which directions selected it.
  */
-export function buildRelationEvidence(input, { computedAt } = {}) {
+export function buildRelationEvidence(input, { computedAt, bodyTexts } = {}) {
   const stations = relationStations(input);
   const byTopicId = new Map(stations.map((station) => [stableNumber(station?.topicId), station]).filter(([id]) => id !== null));
   const vectors = buildVectors(stations);
@@ -135,6 +238,17 @@ export function buildRelationEvidence(input, { computedAt } = {}) {
   }
 
   const entries = [];
+  const termSets = new Map();
+  const documentFrequency = new Map();
+  for (const station of stations) {
+    const id = stableNumber(station?.topicId);
+    if (id === null) continue;
+    const set = new Set(tokenize(stationText(station)));
+    termSets.set(id, set);
+    for (const term of set) documentFrequency.set(term, (documentFrequency.get(term) ?? 0) + 1);
+  }
+  const termContext = { sets: termSets, documentFrequency, documentCount: termSets.size };
+  const vocabulary = bodyTexts && bodyTexts.size ? buildEvidenceVocabulary(bodyTexts) : null;
   for (const [pairKey, selectors] of selectedBy.entries()) {
     const [fromTopicId, toTopicId] = pairKey.split(":").map(Number);
     const fromStation = byTopicId.get(fromTopicId);
@@ -143,8 +257,10 @@ export function buildRelationEvidence(input, { computedAt } = {}) {
     const fromIndex = indexByTopicId.get(fromTopicId);
     const toIndex = indexByTopicId.get(toTopicId);
     const score = Math.round(cosineSimilarity(vectors[fromIndex], vectors[toIndex]) * 10000) / 10000;
-    const sharedTerms = chooseSharedTerms(fromStation, toStation);
-    const pairEvidence = evidenceForPair(fromStation, toStation, sharedTerms);
+    const sharedTerms = vocabulary
+      ? sharedEvidenceTerms(vocabulary.get(fromTopicId), vocabulary.get(toTopicId), 6)
+      : chooseSharedTerms(fromStation, toStation, 8, termContext);
+    const pairEvidence = evidenceForPair(fromStation, toStation, sharedTerms, bodyTexts);
     const entry = {
       fromTopicId,
       toTopicId,

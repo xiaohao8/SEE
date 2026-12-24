@@ -16,15 +16,14 @@ const REQUIRED_KEY_IDS = [
   "hero-connected",
   "line-map",
   "map-title",
+  "ticket-drawer",
   "ticket",
   "ticket-title",
   "ticket-summary",
-  "compare-panel",
-  "compare-title",
-  "compare-count",
-  "compare-picker",
-  "compare-tools",
-  "compare-output"
+  "intake-panel",
+  "intake-title-input",
+  "intake-url",
+  "intake-status"
 ];
 
 const SELECTOR_ID_PATTERNS = [
@@ -88,7 +87,7 @@ function findInlineOnclick(filePath, source) {
   return hits;
 }
 
-test("index.html 保留 hero 三数字、line-map、车票卡、compare 容器等关键节点", () => {
+test("index.html 保留 hero 三数字、line-map、车票详情与分享面板等关键节点", () => {
   const ids = indexIds();
   const missing = REQUIRED_KEY_IDS.filter((id) => !ids.has(id));
   assert.deepEqual(missing, [], `index.html 缺少关键节点 id：${missing.join("、")}`);

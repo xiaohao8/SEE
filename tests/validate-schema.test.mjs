@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { buildSnapshot } from "../scripts/lib/snapshot.mjs";
 import { FALLBACK_URL } from "../scripts/lib/url.mjs";
-import { validatePublishedData, validateSnapshot } from "../scripts/validate.mjs";
+import { RED_LINES, validatePublishedData, validateSnapshot } from "../scripts/validate.mjs";
 
 const NOW = "2026-12-23T08:00:00.000Z";
 const CONFIG = {
@@ -47,7 +47,7 @@ function assertError(result, fragment) {
   assert.ok(result.errors.some((message) => message.includes(fragment)), `未找到错误片段：${fragment}\n实际：${result.errors.join("\n")}`);
 }
 
-function makePublishedStations(count = 59) {
+function makePublishedStations(count = RED_LINES.STATION_COUNT) {
   return {
     stations: Array.from({ length: count }, (_, index) => ({
       topicId: 600000 + index,
@@ -61,13 +61,13 @@ function makePublishedStations(count = 59) {
   };
 }
 
-function makePublishedRelations(count = 147) {
+function makePublishedRelations(count = RED_LINES.EDGE_COUNT) {
   return {
     stats: { uniqueEdges: count, candidateLinks: count, evidenceEdges: count },
     entries: Array.from({ length: count }, (_, index) => ({
       reviewStatus: "candidate",
-      fromTopicId: 600000 + (index % 59),
-      toTopicId: 600000 + ((index + 1) % 59)
+      fromTopicId: 600000 + (index % RED_LINES.STATION_COUNT),
+      toTopicId: 600000 + ((index + 1) % RED_LINES.STATION_COUNT)
     })),
     generatedAt: "2026-12-23T14:46:43.262Z",
     snapshotGeneratedAt: "2026-12-23T14:46:43.262Z"
@@ -131,7 +131,7 @@ test("空数据：null 与空对象返回可读错误且不抛", () => {
   assert.ok(emptyResult.errors.length > 0);
 });
 
-test("发布口径基线：59 站 / 147 边 / 0 人工核验 / 0 connected 通过", () => {
+test(`发布口径基线：${RED_LINES.STATION_COUNT} 站 / ${RED_LINES.EDGE_COUNT} 边 / 0 人工核验 / 0 connected 通过`, () => {
   const result = validatePublishedData({
     stations: makePublishedStations(),
     relations: makePublishedRelations(),
@@ -154,11 +154,11 @@ test("relations 端点：from/to 必须存在于站点集合", () => {
   assertError(result, "relations.entries[5].toTopicId 不存在于站点集合（期望站点 topicId 之一，实际为 999999）");
 });
 
-test("候选边一致性：uniqueEdges=146 时失败", () => {
+test("候选边一致性：uniqueEdges 少 1 时失败", () => {
   const relations = makePublishedRelations();
-  relations.stats.uniqueEdges = 146;
+  relations.stats.uniqueEdges = RED_LINES.EDGE_COUNT - 1;
   const result = validatePublishedData({ stations: makePublishedStations(), relations, diff: null });
-  assertError(result, "候选边数量必须为 147（relations.stats.uniqueEdges），实际为 146");
+  assertError(result, `候选边数量必须为 ${RED_LINES.EDGE_COUNT}（relations.stats.uniqueEdges），实际为 ${RED_LINES.EDGE_COUNT - 1}`);
 });
 
 test("人工核验一致性：存在 reviewed 条目时失败并给首个命中", () => {

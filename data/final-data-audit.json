@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "kind": "see-final-data-audit",
+  "generatedAt": "2026-12-24T09:54:06.208Z",
+  "scope": {
+    "stationLimit": null,
+    "pagesFetched": 4,
+    "expansionPlan": {
+      "previousTotal": 59,
+      "targetTotal": 100,
+      "pagesFetched": 4,
+      "addedCount": 41
+    }
+  },
+  "snapshot": {
+    "stations": 100,
+    "uniqueTopicIds": 100,
+    "uniqueUrls": 100,
+    "formatPassed": 100,
+    "idMatched": 100,
+    "checks": {
+      "ok": 100
+    },
+    "failedChecks": 0,
+    "unverifiedChecks": 0,
+    "duplicateTopicIds": [],
+    "duplicateUrls": [],
+    "fieldIssueCounts": {}
+  },
+  "baseline": {
+    "total": 59,
+    "uniqueTopicIds": 59,
+    "uniqueUrls": 59,
+    "formatPassed": 59,
+    "idMatched": 59,
+    "checks": {
+      "ok": 59
+    },
+    "failedChecks": 0,
+    "unverifiedChecks": 0,
+    "sourceCounts": {
+      "seed": 1,
+      "forum-index": 58
+    },
+    "duplicates": {
+      "topicIds": [],
+      "urls": []
+    },
+    "fieldIssues": {},
+    "issues": []
+  },
+  "github": {
+    "documentPresent": true,
+    "generatedAt": "2026-12-24T09:49:37.525Z",
+    "repository": "xiaohao8/SEE",
+    "works": 0,
+    "valid": 0,
+    "invalid": 0,
+    "closed": 0,
+    "duplicateIssueNumbers": [],
+    "duplicateSourceUrls": [],
+    "snapshotOverlaps": [],
+    "githubIssueStations": 0,
+    "issues": []
+  },
+  "filters": {
+    "sourceCounts": {
+      "seed": 1,
+      "forum-index": 99
+    },
+    "trackCounts": {
+      "社会公益": 7,
+      "未识别": 33,
+      "校园生活": 23,
+      "学习科研": 32,
+      "AI硬件": 5
+    },
+    "checkCounts": {
+      "ok": 100
+    },
+    "edgeCounts": {
+      "has": 100
+    },
+    "experienceCounts": {
+      "has": 80,
+      "none": 20
+    }
+  },
+  "dashboard": {
+    "snapshotStats": {
+      "total": 100,
+      "indexed": 100,
+      "connected": 0,
+      "linkOk": 100,
+      "linkBad": 0
+    },
+    "recomputed": {
+      "total": 100,
+      "indexed": 100,
+      "connected": 0,
+      "linkOk": 100,
+      "linkBad": 0
+    },
+    "matches": true,
+    "mismatches": [],
+    "relations": {
+      "stats": {
+        "candidateLinks": 300,
+        "uniqueEdges": 246,
+        "evidenceEdges": 8
+      },
+      "entries": 246,
+      "reviewed": 0,
+      "matches": true,
+      "mismatches": []
+    },
+    "githubIssueStations": 0
+  },
+  "issues": [],
+  "warnings": [],
+  "blockers": [],
+  "ok": true
+}

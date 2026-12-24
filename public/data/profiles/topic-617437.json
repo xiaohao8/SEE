@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617437,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617437",
+  "sourceUpdatedAt": "2026-12-24T03:29:14.985Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "aefd04c75bf7fddd91c1389d72d78b20ee05ac47371592537133662122bfabba",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u2069720446277226",
+  "mediaStatus": {
+    "images": 7,
+    "videos": 1,
+    "experienceLinks": 1,
+    "sourceLinks": 9
+  },
+  "content": {
+    "text": "1. 个人介绍 大家好，我是东北大学计算机研二的学生。我喜欢用 C++/Python/JS等做能解决日常问题的桌面工具。这次我想解决的是校园搬运时，借车和找人总得分头联系的问题。 搬三箱书从一舍到图书馆，推车在哪儿取？一个人搬不动，谁刚好有空？临时换时间，怎么让一起搬的人知道？ 我想让借车的人和来帮忙的人打开同一张订单，就能知道在哪儿见、几点到、还缺几个人。 2. 产品简介 MoveRelay 是给学生、志愿者和教职工用的校园搬运互助与调度桌面应用。发起人能看路线、选车、约时间和招募帮手。助搬人能看到谁发起了请求、何时集合、还缺几人，加入后双方就在订单里沟通。 路线与预约支持按车型、车号和时段选车，也能改期、取消和候补。时刻表可以查看占用情况。 我的预约区分自己发起和参与助搬的订单。通知中心保留事件发生时的用车信息，点开可查看最新订单。 车辆与统计展示使用情况。遇到车辆故障或订单争议，可以提交报修与申诉。 桌面版桃桃支持结合库存、个人安排与指南生成草稿，点击引用可查看核验依据。提交前由用户确认，服务端重新检查冲突。 3. 体验地址 交互附件 · MoveRelay.html MoveRelay.html (2.3 MB) 下载附件，用桌面浏览器打开即可。体验使用虚拟账号与演示数据，刷新后恢复初始场景，请勿填写个人真实信息。 用“林知夏“的身份把出发地改为一舍，去图书馆，保留默认的 11:00、60 分钟和 1 名助搬，提交预约。 在顶部切换到周远，进入互助广场，找到刚才的订单，点“我来帮忙”，用演示联系 方式确认。打开“我的预约”，在订单里留言约定集合地点。 切回林知夏，查看通知。把演示时钟调到 10:55，在“我的预约”里分别领取、核验取车码和还车码。完成后查看车辆状态和调度复盘。 试着问桃桃“帮我预约明天下午一点十分从一舍到图书馆用车30分钟”。检查草稿是否选中覆盖 13:10 的 13:00 时段，再决定是否提交。 4. 演示视频 MoveRelay.mp4 · 1 分 33 秒 视频前段演示两名用户如何完成预约、助搬、留言和取还车，末段展示完整版 Qt 客户端的实际界面（桌面客户端版本未上传，架构、功能、代码等详情以下面提供的github仓库链接为准）。 HTML 是交互原型，使用内存数据与本地规则。真实跨设备同步、数据库持久化和云模型调用需使用完整工程。 完整版使用 C++17、Qt、REST 和 WebSocket。一次隔离测试中，16 个客户端争用 3 辆车，3 人预约成功、13 人进入候补。另验证了重复提交、权限、改期、补位、重启与恢复。云模型未进行在线验收。 5. TRAE 实践过程 我用 TRAE 梳理车型、时间、地图和助搬规则等，生成单文件原型，并尝试独立构建客户端、服务端和领域测试。 6. 项目git链接（将不断更新迭代） 链接： amazingLH/MoveRelay: 校园搬运互助与推车调度系统 | C++17 · Qt Widgets · TCP · SQLite WAL | 支持实时预约、顺序候补、互助接单、原地交接匹配与全天动态规划复盘 TRAE 开发截图与对应会话 1、开发截图一 · Session ID：2069720446277226:d695bab0ea6e41679dcf021ddda2ea59_6b2bea222b4f5807cfc8cdd0.6b2c8a652b4f5807cfc8de86.6b2c8a652b4f5807cfc8de85:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/24 10:58:46) image 1987×1290 186 KB 2、开发截图二 · Session ID：2069720446277226:6319282b2b1a403697aa33a5a335f4be_6b26a41de4c94518b5a18455.6b2be9e92b4f5807cfc8cdc2.6b2be9e92b4f5807cfc8cdc1:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/23 23:34:01) image 2073×1283 196 KB 3、开发截图三 · Session ID：2069720446277226:9174c77b4b654133b5297351a1b3a9b7_6b2bea112b4f5807cfc8cdc7.6b2c8a7b2b4f5807cfc8de93.6b2c8a7b2b4f5807cfc8de92:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/24 10:59:07) image 1887×1281 128 KB",
+    "excerpt": "1. 个人介绍 大家好，我是东北大学计算机研二的学生。我喜欢用 C++/Python/JS等做能解决日常问题的桌面工具。这次我想解决的是校园搬运时，借车和找人总得分头联系的问题。 搬三箱书从一舍到图书馆，推车在哪儿取？一个人搬不动，谁刚好有空？临时换时间，怎么让一起搬的人知道？ 我想让借车的人和来帮忙的人打开同一张订单，就能知道在哪儿见、几点到、还缺几个人。 2. 产品简介 MoveRelay 是给学生、志愿者和教职工用的校园搬运互助与调度桌面应用。发起人能看路线、选车、约时间和招募帮手。助搬人能看到谁发起了请求、何时集合、还缺几人，加入后双方就在订单里沟通。 路线与预约支持按车型、车号和时段选车，也能改期、取消和候补。时刻表可以…",
+    "title": "【校园生活】MoveRelay 搬搭子——校园搬运互助与智能调度平台",
+    "postUrl": "https://forum.trae.cn/t/topic/617437"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/5/f/55fa9d3e5bbe6e7d20188cc1e49f3c3df63bd999.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/4/a/04a06e9e683415dec3478b860fd650334f237f6e.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/4/a/04a06e9e683415dec3478b860fd650334f237f6e_2_690x447.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/f/f/6ff53b1b346adcc430e79e513f061ccf04c92ffe.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/f/f/6ff53b1b346adcc430e79e513f061ccf04c92ffe_2_690x427.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/3/0/53021a773639ccab94b3e2a355784485e23d73ad.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/3/0/53021a773639ccab94b3e2a355784485e23d73ad_2_690x468.png"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/4/0/e40f3e95b087b2657f6001ef593d387da975c8bb.mp4"
+    ],
+    "experienceLinks": [
+      "https://github.com/amazingLH/MoveRelay"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617437",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

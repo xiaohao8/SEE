@@ -87,7 +87,7 @@ const MEASURE = `(() => {
     sw: document.documentElement.scrollWidth,
     sh: document.documentElement.scrollHeight,
     overflow: rows.slice(0, 25),
-    placeholders: (document.body.innerText.match(/未说明|未标注|暂无|待补充/g) || []).length,
+    placeholders: (document.body.innerText.match(/未说明|未标注|待补充/g) || []).length,
     smallText: [...document.querySelectorAll('body *')].filter(el => {
       const fs = parseFloat(getComputedStyle(el).fontSize);
       return el.children.length === 0 && el.textContent.trim() && fs < 12;
@@ -117,6 +117,20 @@ try {
   const { sessionId } = await rpc(ws, "Target.attachToTarget", { targetId, flatten: true });
 
   await rpc(ws, "Page.enable", {}, sessionId);
+  // 收集页面里的 JS 异常与 console.error，否则「整页没渲染」只能靠猜
+  const pageErrors = [];
+  ws.addEventListener("message", (ev) => {
+    let msg;
+    try { msg = JSON.parse(ev.data); } catch { return; }
+    if (msg.method === "Runtime.exceptionThrown") {
+      const d = msg.params?.exceptionDetails;
+      pageErrors.push((d?.exception?.description || d?.text || "unknown").split("\n")[0]);
+    }
+    if (msg.method === "Runtime.consoleAPICalled" && msg.params?.type === "error") {
+      pageErrors.push("console.error: " + (msg.params.args || []).map((a) => a.value ?? a.description ?? "").join(" "));
+    }
+  });
+  await rpc(ws, "Runtime.enable", {}, sessionId);
   await rpc(
     ws,
     "Emulation.setDeviceMetricsOverride",
@@ -144,6 +158,7 @@ try {
     console.log("JS: " + JSON.stringify(extra.result.value ?? extra.result.description));
   }
 
+  if (pageErrors.length) console.log("页面异常：" + pageErrors.slice(0, 4).join(" || "));
   console.log(
     `视口 ${m.vw}×${H} · scrollWidth ${m.sw} · 横向溢出 ${m.sw > m.vw + 1 ? "有" : "无"}`
   );

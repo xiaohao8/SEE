@@ -166,6 +166,21 @@ export function buildSnapshot({
     byTopicId.set(normalized.topicId, withHistory(normalized, previousById));
   }
 
+  const stationLimit = Number(config.stationLimit);
+  const hasStationLimit = Number.isInteger(stationLimit) && stationLimit > 0;
+  if (hasStationLimit) {
+    // 扩展模式保留上一版已发布站点，再用新抓到的帖子补足上限；
+    // 未配置 stationLimit 时仍保持“当前分类页决定收录池”的旧行为。
+    for (const [topicId, previous] of previousById) {
+      if (byTopicId.has(topicId)) continue;
+      byTopicId.set(topicId, {
+        ...previous,
+        profilePath: previous.profilePath || `./data/profiles/topic-${topicId}.json`,
+        detailAvailable: Array.isArray(config.profileTopicIds) && config.profileTopicIds.includes(topicId)
+      });
+    }
+  }
+
   const seenEntries = new Set();
   for (const entry of Array.isArray(connectedEntries) ? connectedEntries : []) {
     const topicId = Number(entry?.topicId);
@@ -194,10 +209,19 @@ export function buildSnapshot({
   }
 
   const seedFinal = { ...byTopicId.get(seedStation.topicId), seq: 0 };
-  const others = [...byTopicId.values()]
+  const sortedOthers = [...byTopicId.values()]
     .filter((station) => station.topicId !== seedStation.topicId)
-    .sort(compareStations)
-    .map((station, index) => ({ ...station, seq: index + 1 }));
+    .sort(compareStations);
+  let limitedOthers = sortedOthers;
+  if (hasStationLimit && sortedOthers.length + 1 > stationLimit) {
+    const retained = sortedOthers.filter((station) => previousById.has(station.topicId));
+    const fresh = sortedOthers.filter((station) => !previousById.has(station.topicId));
+    const retainedLimit = Math.min(retained.length, Math.max(0, stationLimit - 1));
+    const kept = retained.slice(0, retainedLimit);
+    const freshLimit = Math.max(0, stationLimit - 1 - kept.length);
+    limitedOthers = [...kept, ...fresh.slice(0, freshLimit)].sort(compareStations);
+  }
+  const others = limitedOthers.map((station, index) => ({ ...station, seq: index + 1 }));
   const stations = enrichStations([seedFinal, ...others]);
 
   return {

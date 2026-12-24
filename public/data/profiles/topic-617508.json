@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617508,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617508",
+  "sourceUpdatedAt": "2026-12-24T06:27:06.860Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "f63999f04efa8908e74ef57fef2e60c840175db36ed7ff81a0d8bc5adb547993",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "世博",
+  "mediaStatus": {
+    "images": 32,
+    "videos": 1,
+    "experienceLinks": 2,
+    "sourceLinks": 35
+  },
+  "content": {
+    "text": "1. 个人介绍 大家好，我是来自 辽宁科技学院 、 数据科学与大数据 专业的 专升本大四 学生，这次我想分享的是一款给大学生做的 AI 学习工作台，叫「学委」！来解决学生在学校上课中，那些繁琐的事！现在已开启网页端、桌面端和移动端～ “十六除以八，得到二。” 片子里的同学把结果抄进了笔记，却在 8 下面画了个问号。十六除以八当然会算，可老师刚刚为什么选了八？等她抬头，课已经讲到下一页了。 我做学委，想解决的就是这段空白。课后，能不能顺着这个问号听回老师的解释？到了考前，能不能再找到这道题，换个数字，看看这回自己会不会做？ 为了试试这个想法，我准备了一段 5 分 43 秒 的模拟课，围绕它问了 7 个问题。有一道题，学委算对了答案，我却还是回去改了程序。原因和「听到哪一句」有关。 2. 产品简介 学委是一个给大学生用的 AI 学习工作台，打开浏览器就能用。 它按课程整理课件、课堂录音、笔记和疑问，再把不同课程的作业、考试和复习计划放到同一张时间表里。 下面用 11 张产品截图，带你走一遍从早课到期末复习的过程。截图使用模拟数据，来自不同日期的演示环境和正式站。 为什么叫「学委」？上大学之后，有几句话好像总会发给班里的学习委员。 “老师刚才说，作业交什么来着？” “群里那条通知，跟上周发的是同一件事吗？” “明天就考试了，我还有哪几道题没弄懂？” 这三个问题，分别要去课堂、群聊和自己的笔记里找答案。我想把这些线索放在一起，让大家从早上出门到晚上自习，都能少翻几次记录。 早八之前，先看今天哪件事最急 打开「今日」，早报先把快到期的作业、临近的考试和没解决的疑问挑出来。往下看，课表和个人日程按时间排在一起，上午在哪间教室上课，下午要不要参加小组讨论，一眼就能看到。 比如截图里，分布式数据库还有 4 天考试，课堂上还留着 2 个问题。点开提醒，就能回到当时记下疑问的那节课。 一条考试倒计时，变成了今天可以动手做的两件小事。 今日｜考试还剩 4 天，点开提醒就能回看这门课的 2 个疑问。 计划一周的自习时间时，我还会切到周课表。哪几节课连在一起，哪两节中间能留出一段完整的复习时间，看一眼就知道。 周课表｜切到整周视图，按颜色找课程，也能看出哪天下午有空。 上课时，来不及听懂的地方先留个记号 老师刚讲完注意力机制，投影已经翻到下一页，你还在想，为什么要除以根号下的维度？ 在学委里，可以先把这句话记成课堂疑问，继续听后面的内容。取得必要授权后，还可以录音或上传课堂音频，生成转写和纪要。下课再打开这节课，笔记、板书、疑问和关联课件都在一起。 课堂纪要｜这节课讲了多头注意力。先看标黄的重点，再往下读逐句转写。 等到复习时，想知道「这个公式为什么这样写」，就去课程问答里查已经解析好的课件，点引用看出处。想听「老师刚才怎么举例」，就回到那一节课，直接问录音里的内容。 课程问答｜问“缩放点积注意力要除以什么？”，从这门课的资料里找解释。 下课后，给一句回答按下播放键 在「自然语言处理基础」的模拟课堂里，老师给了一道题。键向量有 64 个维度，原始点积是 16，缩放后是多少？ 课件给出了算法。64 的平方根是 8，所以 16 除以 8，得到 2。我还想弄懂的是，为什么偏偏要除以维度的平方根？ 课堂问答｜比赛片中的问答特写。学委解释了缩放与分数波动的关系。 点开这次回答下面的 录音转写 · 03:30 ，播放器会跳到老师讲缩放作用的那句话。往前回听几秒，还能听到推导的关键。 标准差大约按维度的平方根增长。 在课堂采用的简化假设下，维度越高，点积分数的波动就越大。除以维度的平方根，可以让不同维度下的分数波动更接近。 回听定位｜蓝框标出回答引用的原句。往前听一句，就能把原因和结论连起来。 现在把 64 维换成 100 维，原始点积还是 16。先别往下翻，你会除以几？ 下午，班长一条消息里藏着三件事 宣传片里还有一条很像大学群聊的通知。 明早十点交实验报告，下午两点去 A305 答辩。周一前把个人总结发给组长。 整条收藏起来很容易。第二天看到「交实验报告」时，还记得下面那句「周一前」吗？ 把这段话交给「智能收集」，就能在收集箱逐条核对。实验报告有截止时间，答辩要记住地点，个人总结还要看清发给谁。确认后，再把它们放进待办或日程。遇到老师临时调整要求，也能回看课程通知，核对作业变更。 收集箱｜这里有 6 条待确认的模拟消息。展开其中一条，核对后再加入待办或日程。 晚上七点，社团开会和复习撞车了 假设你打算 19:00 复习注意力机制，计算机协会的总结会却要从 19:00 开到 20:30。学委发现时间重叠，会给出其他可用时段。看一眼，散会后还有半小时，那就选 20:30，确认改期。 日程改期｜这次把“复习文本分类实验”挪到 21:30，页面会先检查这半小时是否有空。 要是今晚只剩这半小时，还可以问 AI 学委： 明天有考试，手里还有作业没交。今晚先复习什么？ 它会结合最近的考试、待办、学习安排、课堂疑问和已记录的学习偏好给出建议。你可以点回相关记录，看看它为什么把这件事排在前面，再自己决定怎么用这半小时。 AI 学委｜问“我最近有哪些自然语言处理的疑问？”，回答列出两条未解决的问题，并附上来源。 到了期末，看看哪些问题还值得再做一遍 一学期积下来的笔记很厚，复习可以从一个更小的问题开始。 上次没弄懂的那道题，现在能独立做出来吗？ 从考前提醒回到那节课，先看自己当时留下的疑问。再用复习卡回忆概念，打开错题重做一遍，给自己开一段专注计时。到了周末，学习周报会把完成的待办、学习计划、专注时长和复习正确率分开列出来。 学习周报｜这一周完成了 1 项待办、3 项学习计划，专注了 75 分钟。 学委也会把成绩和目标放在一起看。比如体验账号的目标是期末专业课均分 85 分，期中均分已经有 86 分。点开细看，自然语言处理只有 79 分，分布式数据库是 81 分。期末还没考，目标当然还不能算完成，但下一周该多留时间给哪两门课，已经有了线索。 学业成绩｜均分 86 分，展开各科成绩还能看到自然语言处理 79 分、分布式数据库 81 分。 还记得前面那道变式题吗？ 100 的平方根是 10，16 除以 10，得到 1.6。 能自己选出除数，也能说清为什么，这时才可以把笔记里的问号划掉。 你负责学习，学委负责记住。 3. 体验地址 打开学委网页版 · 评审登录信息单独提供。 评委体验指南 听回老师的原话。 打开「课程」→「自然语言处理基础」→「课堂记录」→「【模拟】注意力机制（完整版）」→「问这一节课」。输入「为什么注意力分数要除以根号 dk？」点开回答下面的录音引用，听听老师对分数波动的解释。片中引用在课堂录音约 03:30，实际回答和引用位置可能略有不同。 找回没弄懂的问题。 打开「AI 学委」，问「我最近有哪些自然语言处理的疑问？」展开回答来源，回到对应的课堂记录，看看当时留下的两个问题。 决定今晚先复习什么。 在「学业」里对照期中均分 86 分和自然语言处理的 79 分，再问 AI 学委「结合最近的考试、待办和课堂疑问，今晚只有半小时，建议我先复习什么？」点回来源，核对建议依据。 共享账号已备好 10 门课程、76 条课堂记录、10 份课件和 2 段可回听的合成教学录音。上传和部分设置受限，问答历史不会保留，请勿输入私人信息。首页建议会随日期和操作变化。 4. 演示视频 《老师，这一步我没跟上》｜2 分 30 秒 https://xuewei.shawu.chat/blue-bookmark/study-duo.mp4 打开网页版播放器 5. TRAE 实践过程 项目页是使用 Trae 完整的实现出来啦～虽然中间遇到特别多的挫折还有报错，但是都一点一点实现出来了！下面就是实践过程～ 首先就是输出我的想法 在这里就是使用日然语言，先把我的想法告诉 Trae，然后 Trae 来给我拆解对应的一下功能点等，在这里最后也给我生成一个“产品创想.md” 这个文档，以方便我进行观看 想法 1 1920×1050 226 KB 想法 2 1920×1050 337 KB 55425536894599:7c71b445a7b54d73806049db1ff32032_6b12481ad9c993abf55879ac.6b12481ad9c993abf55879ae.6b12481ad9c993abf55879ad:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/4 12:56:58) 然后接下来就是第二个功能点，我觉得还是比较重要的，那就是 Logo 啦 主要就是先把地基打好，等之后开发起来才最舒服 头像 1image|690x377 头像 2|690x377 1920×1050 418 KB 55425536894599:748c9183816d482f96b9ba0e2c6b15c8_6b12481ad9c993abf55879ac.6b1248f5d9c993abf55879bc.6b1248f5d9c993abf55879bb:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/4 13:00:37) 那我觉得给的这些头像太丑了，我肯定不能喜欢啊。那我因为他这个主要还是想法嘛，现阶段的话，我也没有继续深入，我先重新建了一个会话，然后在里面专门做我的Logo Logo 1 1920×1050 202 KB 55425536894599:54787d6fe387483c94298d8d15847e5f_6b1509e56767de121c4cbdeb.6b1509e56767de121c4cbded.6b1509e56767de121c4cbdec:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/6 15:08:21) 那 logo 做完了之后呢？其实我想做一个多种表情，这样的一个形式 多表情 1920×1050 200 KB 55425536894599:6e920dc32c9f4b09a04f9ba7aa0e580c_6b12481ad9c993abf55879ac.6b126ab7d9c993abf5587a60.6b126ab7d9c993abf5587a5f:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/4 15:24:40) 当然后面还有起名等～ 55425536894599:cd2cc12c3bfb459ab517f8a6f9b03717_6b12481ad9c993abf55879ac.6b126629d9c993abf5587a33.6b126629d9c993abf5587a32:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/4 15:05:14) 起名 1920×1050 305 KB 之后就是我们的开发了 移动端 移动端 1920×1050 288 KB 55425536894599:59ffc95b1451497bab961b089f7fc373_6b127f14d9c993abf5587b80.6b127f14d9c993abf5587b82.6b127f14d9c993abf5587b81:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/4 16:51:32) 前端 前端 1920×1050 231 KB 后端 后端 1920×1050 218 KB 55425536894599:ab53efaf58974550bba356b70264ff1c_6b127ed2d9c993abf5587b72.6b127ed2d9c993abf5587b74.6b127ed2d9c993abf5587b73:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/4 16:50:26) 当然我们还做了对应的法律条约等，确保产品合规性 image 1920×1050 213 KB 55425536894599:5894b4f1947942fbbc9d003165f038b7_6b14abd26767de121c4ca7a8.6b14abd26767de121c4ca7aa.6b14abd26767de121c4ca7a9:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/6 08:26:58) 那之后就是这些前端、后端、移动端一直的扩展新功能与调优啦，虽然有些时候可能会出错，但是一点一点调，慢慢的调，总会调好的 那到最后，如果能给自己上过的一节课加个书签，你会把它放在哪一句？",
+    "excerpt": "1. 个人介绍 大家好，我是来自 辽宁科技学院 、 数据科学与大数据 专业的 专升本大四 学生，这次我想分享的是一款给大学生做的 AI 学习工作台，叫「学委」！来解决学生在学校上课中，那些繁琐的事！现在已开启网页端、桌面端和移动端～ “十六除以八，得到二。” 片子里的同学把结果抄进了笔记，却在 8 下面画了个问号。十六除以八当然会算，可老师刚刚为什么选了八？等她抬头，课已经讲到下一页了。 我做学委，想解决的就是这段空白。课后，能不能顺着这个问号听回老师的解释？到了考前，能不能再找到这道题，换个数字，看看这回自己会不会做？ 为了试试这个想法，我准备了一段 5 分 43 秒 的模拟课，围绕它问了 7 个问题。有一道题，学委算对了答案，…",
+    "title": "老师，这一步我没跟上！我用 TRAE 做了大学生 AI 学习工作台「学委」来解决学生的痛点！",
+    "postUrl": "https://forum.trae.cn/t/topic/617508"
+  },
+  "media": {
+    "images": [
+      "https://xuewei.shawu.chat/blue-bookmark/screen-1.png",
+      "https://xuewei.shawu.chat/blue-bookmark/screen-5.png",
+      "https://xuewei.shawu.chat/blue-bookmark/screen-6.png",
+      "https://xuewei.shawu.chat/blue-bookmark/screen-2.png",
+      "https://xuewei.shawu.chat/blue-bookmark/study-3.png",
+      "https://xuewei.shawu.chat/blue-bookmark/study-4.png",
+      "https://xuewei.shawu.chat/blue-bookmark/screen-7.png",
+      "https://xuewei.shawu.chat/blue-bookmark/screen-8.png",
+      "https://xuewei.shawu.chat/blue-bookmark/screen-9.png",
+      "https://xuewei.shawu.chat/blue-bookmark/screen-10.png",
+      "https://xuewei.shawu.chat/blue-bookmark/screen-11.png",
+      "https://xuewei.shawu.chat/blue-bookmark/study-cover.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/b/7/1b70e140d0fc0a65f75899eecd00730992fe456d.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/b/7/1b70e140d0fc0a65f75899eecd00730992fe456d_2_690x377.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/9/d/09dc52291332d6fb7bcc4065e85e4c073f1f53c0.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/9/d/09dc52291332d6fb7bcc4065e85e4c073f1f53c0_2_690x377.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/0/d/50d5de0d675bd0fe4921a51659bc4631693c404d.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/0/d/50d5de0d675bd0fe4921a51659bc4631693c404d_2_690x377.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/e/2/9e26501ea54a9641ff78baa6aef370c6e413c93a.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/e/2/9e26501ea54a9641ff78baa6aef370c6e413c93a_2_690x377.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/e/9/ae9f99645c5521080b248f6063d57bed6266dedb.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/e/9/ae9f99645c5521080b248f6063d57bed6266dedb_2_690x377.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/c/3/ec318104d3db39df436e59d9bae763f0bdfe677b.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/c/3/ec318104d3db39df436e59d9bae763f0bdfe677b_2_690x377.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/8/a/38ad91aa23adb5915d432d9ff1f6fe2add358a32.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/8/a/38ad91aa23adb5915d432d9ff1f6fe2add358a32_2_690x377.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/4/6/b46552cbb7aaa222f9473457bee48a509844b3d6.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/4/6/b46552cbb7aaa222f9473457bee48a509844b3d6_2_690x377.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/3/f/93f6da24e3c79e8fa693c4a28a9ed606726cf97d.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/3/f/93f6da24e3c79e8fa693c4a28a9ed606726cf97d_2_690x377.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/c/d/4cd19239320d03c4b5d4a40475334a74eb93e8eb.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/c/d/4cd19239320d03c4b5d4a40475334a74eb93e8eb_2_690x377.jpeg"
+    ],
+    "videos": [
+      "https://xuewei.shawu.chat/blue-bookmark/study-duo.mp4"
+    ],
+    "experienceLinks": [
+      "https://xuewei.shawu.chat",
+      "https://xuewei.shawu.chat/blue-bookmark/#film"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617508",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

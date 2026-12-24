@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617438,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617438",
+  "sourceUpdatedAt": "2026-12-24T03:29:16.874Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "6339efefeb34885643410ad3662178bc46e6a575a218c1871799ed152706df43",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u3995006265998555",
+  "mediaStatus": {
+    "images": 22,
+    "videos": 0,
+    "experienceLinks": 1,
+    "sourceLinks": 23
+  },
+  "content": {
+    "text": "1.个人介绍 学校 + 专业 ：我来自河北师范大学软件工程专业。 创作灵感 ：我的灵感来自一个很小的瞬间——班级群一天刷出上百条消息，真正跟我有关的那条被夹在中间，前后各是一条外卖优惠和集赞活动。我想要的不是\"更多通知\"，而是一个能替我筛掉噪音、把剩下几条摆到眼前的东西。 开放补充 第一次意识到\"这事得有人管\" ：是这学期奖学金材料提交的那一周。辅导员在群里发了一条两百多字的长通知，“纸质申请表和证明材料”、“电子版提交到班级收集表”、“10日 20日17:00 前\"这三个关键信息分散在不同句子里，后面还跟着十几条接龙和广告。我当时的第一反应不是\"大家可能都会看漏”，而是——我自己已经滑过去了，回头才发现截止时间是明天。 我的第一个用户 ：是我自己。我现在的解决办法是：把班群消息截图存到相册，在备忘录里手打一行\"交材料 20 号\"，然后继续被下一批消息刷下去。截图会沉到相册最底下，备忘录那行字没有截止时间、没有联系人，也没有任何提醒。 如果没有这个作品，我今天会怎么办 ：继续用\"截图 + 备忘录\"凑合，靠某天突然想起来，或者靠同学在群里问一句\"那个表交了吗\"来完成确认。也就是说，我的安全感不来自系统，而来自\"碰巧有人提醒\"。 从第一版到现在的可用版本，一共改了40多版 ； 一条两百字的多事项通知，手工整理成待办大概要 3 分钟，现在粘贴进去3 秒出结果； 2. 产品简介 是什么：「重要的事不会漏」是一个纯前端网页（单文件 HTML，双击即开、无需安装、无需联网）的校园信息降噪与闭环助手。它解决的问题是：通知又多又长，重要的事被广告和时间噪音埋住，事办完了也不知道到底有没有真正结束。 面向谁：核心用户是 每天被班级群、社团群、辅导员通知同时轰炸的在校大学生 。 典型场景： 1.群里一条长通知里塞了三件事，截止时间还是\"明天下午五点\"这种相对说法； 2.报修提交之后就没了下文，不知道谁在处理、什么时候能好； 3.想找一件待办，只记得\"好像是辅导员发的\"，翻不到。 功能清单： 1.通知拆解 ：粘贴或导入 txt，自动提取\"要做什么 / 截止时间 / 找谁 / 材料\"。 2.相对时间识别 ：明天下午五点、本周五 19:00、月底前，统一换算成具体时间。 3.多事项拆分 ：一条通知拆成多条独立事项，逐条编辑、一次保存。 4.原文依据高亮 ：时间、联系人、材料在原文里对应标色，看得见依据在哪。 5.不确定就标\"待确认\" ：没写清具体时间或联系人的，不编造，直接标出来。 6.三分法降噪 ：必须办 / 可选 / 广告。广告只折叠、不进待办。 7BF8CF9D-E22D-4ebe-82B7-D1B7BD01E4EE 2560×1238 255 KB 7.分类可反悔 ：折错了点\"这不是广告\"回到待办；误当待办的可以点\"这是广告\"折叠掉。 686DD018-316D-4530-9D1D-3F0E0EE82260 2560×1238 139 KB 8.我的待办 ：按标题、来源、联系人搜索；按必须办 / 可选 / 只看逾期 / 已完成筛选。 C57808E9-B8E0-471d-B682-A0254233D46C 2560×1238 229 KB 9.二次提醒 ：截止前 1 天 + 前 2 小时，浏览器通知；完成或删除自动停。 10.今日桌面 ：今天要处理的、24 小时内截止的、临期事项集中在一屏。 3229F5A5-E709-483d-804A-B59017ABC2BF 2560×1238 273 KB 11.事情闭环 ：报修 / 咨询从提交、受理、处理中到待评价、已闭环，全程留痕。 6CB4DA67-1941-4d9d-9FE4-93E1A8E6560C 2560×1238 170 KB 12.处理信息可补充 ：处理人、预计完成时间、下一步，随时可改。 58D2A583-38E9-46ac-9AF9-81192A3EF3D3 2560×1238 127 KB 13.匿名评价 + 单条重置 ：确认解决后匿名打分；任一记录可一键回到第 1 阶段重新演示。 用户使用路径： 收到长通知 → 粘贴进「通知拆解」→ 看原文高亮核对依据 → 一条通知拆成 2–3 条事项 → 逐条改成 必须办 / 可选 / 广告 → 点「生成我的待办」→ 进入「我的待办」，搜索/筛选/勾完成 → 有事要报修 → 「事情闭环」提交 → 补充处理人与预计时间 → 处理完成 → 匿名评价 → 这件事正式闭环 3. 体验地址：三选一 重要的事不会漏-单文件版.html (1.0 MB) 4. 演示视频 bilibili: https://b23.tv/QjJ69ED 5. TRAE 实践过程 389F22C9-4688-47b6-8BEC-2580433AE962 2163×1350 151 KB 269855762954555:no_trace_6b23c1d10b4fd231912cd5a0.6b23c1ff0b4fd231912cd5aa.6b23c1ff0b4fd231912cd5a9:TRAE CN.3.4.3.no_sid.no_ppe.T(2026/12/17 19:05:35) D373EF53-F30C-4261-9DBB-AFAFE1943E51 2163×1350 224 KB 269855762954555:no_trace_6b23c1d10b4fd231912cd5a0.6b28d71097473c3fac73d247.6b28d71097473c3fac73d246:TRAE CN.3.4.3.no_sid.no_ppe.T(2026/12/21 15:36:48) 11C818E0-86B9-4c3d-92BC-6BC2A8CBF8E1 2163×1350 153 KB 269855762954555:no_trace_6b23c1d10b4fd231912cd5a0.6b28daef97473c3fac73d2ad.6b28daef97473c3fac73d2ac:TRAE CN.3.4.3.no_sid.no_ppe.T(2026/12/21 15:53:19) 421CF305-9076-414f-A709-EC72BF6E7AE9 2163×1350 143 KB 269855762954555:ed836b51bfeb41daa3c2404784ddf56e_6b23c1d10b4fd231912cd5a0.6b2c6b125bdc0171a826867a.6b2c6b125bdc0171a8268679:TRAE CN.3.4.3.no_sid.no_ppe.T(2026/12/24 08:45:06) 319E80AD-E949-4f71-A910-B4A043437F89 2163×1350 140 KB 269855762954555:dd2de5bb5d8e4d988b4f6380cac3e0f6_6b23c1d10b4fd231912cd5a0.6b2c75245bdc0171a826883b.6b2c75245bdc0171a826883a:TRAE CN.3.4.3.no_sid.no_ppe.T(2026/12/24 09:28:04)",
+    "excerpt": "1.个人介绍 学校 + 专业 ：我来自河北师范大学软件工程专业。 创作灵感 ：我的灵感来自一个很小的瞬间——班级群一天刷出上百条消息，真正跟我有关的那条被夹在中间，前后各是一条外卖优惠和集赞活动。我想要的不是\"更多通知\"，而是一个能替我筛掉噪音、把剩下几条摆到眼前的东西。 开放补充 第一次意识到\"这事得有人管\" ：是这学期奖学金材料提交的那一周。辅导员在群里发了一条两百多字的长通知，“纸质申请表和证明材料”、“电子版提交到班级收集表”、“10日 20日17:00 前\"这三个关键信息分散在不同句子里，后面还跟着十几条接龙和广告。我当时的第一反应不是\"大家可能都会看漏”，而是——我自己已经滑过去了，回头才发现截止时间是明天。 我的第一…",
+    "title": "校园生活：重要的事不会漏",
+    "postUrl": "https://forum.trae.cn/t/topic/617438"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/2/8/a28c239ab7a2d1ca0e8e68523383ff65d3afa395.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/2/8/a28c239ab7a2d1ca0e8e68523383ff65d3afa395_2_690x333.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/3/2/6323e99b11292d22060ee090205ffde3caa5f393.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/3/2/6323e99b11292d22060ee090205ffde3caa5f393_2_690x333.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/f/0/ff0bc0498b56f8467a188ebfb442f78413d0affe.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/f/0/ff0bc0498b56f8467a188ebfb442f78413d0affe_2_690x333.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/d/6/7d678ae3bb5d4abc565af72b65adc2ac252302e5.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/d/6/7d678ae3bb5d4abc565af72b65adc2ac252302e5_2_690x333.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/9/5/f95e4a589a0d3342cceeed65855b7c5f779766f8.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/9/5/f95e4a589a0d3342cceeed65855b7c5f779766f8_2_690x333.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/d/8/ad8fb0572f40959c3452c1a50e16ce0f87330f57.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/d/8/ad8fb0572f40959c3452c1a50e16ce0f87330f57_2_690x333.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/6/e/96e5d1cf77f8d30577ef6acd103af0072e572b77.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/6/e/96e5d1cf77f8d30577ef6acd103af0072e572b77_2_690x430.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/7/1/e71bc3d1deaeb2334b0596586d5f76ffeb729fa6.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/7/1/e71bc3d1deaeb2334b0596586d5f76ffeb729fa6_2_690x430.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/e/d/3ede52e0d79c683c497a73d3da4eef4708b81e85.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/e/d/3ede52e0d79c683c497a73d3da4eef4708b81e85_2_690x430.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/8/e/18ebaf82032bff7ba8410726ab4b3b42036a32ea.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/8/e/18ebaf82032bff7ba8410726ab4b3b42036a32ea_2_690x430.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/2/2/422767d7dbf2b36c7018a776b0bd876a8c12fbdd.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/2/2/422767d7dbf2b36c7018a776b0bd876a8c12fbdd_2_690x430.png"
+    ],
+    "videos": [],
+    "experienceLinks": [
+      "https://b23.tv/QjJ69ED"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617438",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

@@ -12,7 +12,7 @@ import { isSafeHttpUrl } from "./lib/url.mjs";
  *  - 走 Discourse 的 /t/topic/<id>.json（首帖 cooked），而不是整页 HTML，
  *    正文里不会再混进页头、页脚、Discourse 提示和 session id 噪声。
  *  - 重跑时保留已有的抽取字段（problem / audience / interaction / technology /
- *    extraction），抓取只刷新 content / media / contentHash，不覆盖人工核验结果。
+ *    barrier / boundary / extraction），抓取只刷新 content / media / contentHash，不覆盖人工核验结果。
  *
  * 用法：
  *   node scripts/collect-profiles.mjs                # 抓 config.profileTopicIds 里的站（为空则全部）
@@ -21,7 +21,7 @@ import { isSafeHttpUrl } from "./lib/url.mjs";
  */
 
 export const PROFILE_SCHEMA_VERSION = 1;
-export const EXTRACTED_FIELD_KEYS = ["problem", "audience", "interaction", "technology"];
+export const EXTRACTED_FIELD_KEYS = ["problem", "audience", "interaction", "technology", "barrier", "boundary"];
 
 const TIMEOUT_MS = 15000;
 const DEFAULT_DELAY_MS = 350;

@@ -2,6 +2,7 @@ import { readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { isSafeHttpUrl } from "./lib/url.mjs";
+import { applySiteMeta } from "./lib/site-meta.mjs";
 
 /**
  * 回填 config/site.json 的 siteUrl。
@@ -64,6 +65,9 @@ async function main() {
   const tempPath = `${configPath}.tmp`;
   await writeFile(tempPath, `${JSON.stringify(config, null, 2)}\n`, "utf8");
   await rename(tempPath, configPath);
+  const indexPath = path.join(rootDir, "public/index.html");
+  const indexHtml = await readFile(indexPath, "utf8");
+  await writeFile(indexPath, applySiteMeta(indexHtml, next), "utf8");
   console.log(`siteUrl 已从 ${JSON.stringify(config.siteUrl === next && current ? current : "")} 写入：${next}`);
 }
 

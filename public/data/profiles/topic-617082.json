@@ -2,43 +2,44 @@
   "schemaVersion": 1,
   "topicId": 617082,
   "sourceUrl": "https://forum.trae.cn/t/topic/617082",
-  "sourceUpdatedAt": "2026-12-23T11:27:39.674Z",
-  "collectedAt": "2026-12-24T01:54:20.239Z",
-  "contentHash": "1de967018633db693a4546d0d97c52c87981f7120a3ffe753b8e81451365cd8f",
-  "previousVersion": null,
+  "sourceUpdatedAt": null,
+  "collectedAt": "2026-12-24T06:48:28.782Z",
+  "contentHash": "2794da5a51da3499787a10d4bcc31bed9accee28e89dad059648834efb0b744d",
+  "previousVersion": "2026-12-24T01:54:20.239Z",
   "collectionStatus": "ok",
-  "author": "Janine",
+  "author": null,
   "mediaStatus": {
-    "images": 18,
+    "images": 20,
     "videos": 1,
     "experienceLinks": 2,
-    "sourceLinks": 21
+    "sourceLinks": 30
   },
   "content": {
-    "text": "学校 ：上海工程技术大学 专业 ：统计学 赛道 ：校园生活 1.个人介绍 大家好，我叫袁靓，是一名 2027 届应届毕业生。今年秋招，我去过线下宣讲会，在公司官网填过网申，也在 BOSS 直聘这些第三方平台投过简历。一路下来面了不少场。这次做的 Relay，就是给这段时间的自己用的。 创作灵感：面试通知来了，我反而要从头找一遍。 宣讲会上扫的招聘码在手机相册里，网申回执在邮箱里，BOSS 上聊过什么得回聊天框看。只投一两份的时候，靠记性就够了。可手里同时有几家在走流程，收到一句「想和你约一下二面」，要准备的就不只是时间和地点了：当时投的是哪个岗位？交的哪一版简历？一面聊到哪个项目，对方又追问了什么？ 正是准备下一轮的这个场景，让我觉得该做一本求职手账。我需要它记住的，不只是「这家进二面了」，还有 一面时我没讲清楚、二面前值得再想一遍的那件事 。 第一个用户就是我自己。 不用 Relay，我也能准备面试：翻邮箱、找聊天记录、对简历文件名，再回忆上一场怎么答的。最可惜的是，有些东西靠翻记录找不回来。比如面试刚结束时，脑子里会冒出一句「刚才要是先讲这个例子就好了」。如果只随手记了四个字「复盘项目」，过几天再看，连当时想说的是哪个例子都忘了。所以我特意留了两个分开的框： 「我当时怎么答？」和「再来一次，我会怎么答？」 我不想用后来想好的答案，把当时真正卡住的地方盖掉。 做 Relay 时，我在 TRAE 对话里提过一句很直白的意见： 「投递这一页想投和准备中是一个意思，不需要这么区分保留一个就行了。」 后来，投递阶段真的从 6 个减到了 3 个 。这大概也是我做这个作品时最在意的事：晚上刚面完一场，已经很累了，如果还要先研究该选哪个分类，我自己就不会想打开它。 2. 产品简介 是什么 ：Relay 是一本网页求职手账，把一份岗位的投递记录、面试轮次和复盘放在一起，让人既能查到「进展到哪一步」，也能找回「下一场我想怎么答」。 面向谁 ：一类是正在秋招或找实习、同时跟进几份岗位的同学；另一类是还没决定投什么的人。我以前第一次自己找实习时也挺迷茫，看到一个岗位名，往往想象不出上班后具体做什么。所以除了记投递，我也留了一个「方向」页：先了解两种工作的日常，再试一小件事，不急着给自己下结论。 功能 ： 今天｜面试前只有几分钟，先练哪道题？ 打开首页，可以先看接下来的面试和待办。如果时间不多，就从上次没答顺的题里挑一道，点「去练」，把当时卡住的那句话再说一遍。 image 1920×1391 260 KB 投递｜想投的先存，投完的留个底。 宣讲会上扫到岗位链接，还没来得及改简历，可以先存进「想投」。真正投完，再记下从哪里投的、交的是哪版简历。之后收到约面通知，点开这份岗位，就不用再去邮箱里猜当时发的是哪个附件。 image 1920×1163 124 KB 经历｜有些细节，现在不记，改简历时就想不起来了。 比如实习里遇到一个问题，最后是自己查了几条数据才发现原因。这种事刚做完时最清楚，可以先随手写两句，不必当场凑成一段简历。等要投相关岗位了，再挑出来整理成一段能讲明白的经历。 image 1920×1446 188 KB 面试｜把当时的回答和后来想到的答案分开留。 收到通知，点「记一场面试」，可以手填，也可以把原消息粘进来，核对岗位、轮次和时间再保存。面完哪怕只记得一道题，也可以先写下来。「我当时怎么答？」留原话，「再来一次，我会怎么答？」写新想法。觉得还没说顺，就把这道题单独留下，下次从首页接着练。 image 1920×777 76.7 KB 方向｜还不知道投什么，也有地方开始。 如果拿不准两个岗位有什么区别，可以并排看看它们平常做什么，再挑一个小任务试试。做完记一句自己的感受：是挺想继续做，还是光看介绍觉得有意思，亲手一试却没那么喜欢？这两种答案，对下一次选岗位都有用。 image 1920×1418 249 KB 3. 体验地址：三选一 公开体验地址： https://relayjobjournal.traesite.cn/ 第一次打开，建议选 「体验示例」 。里面是一套填好的虚构求职记录，不需要上传简历。可以先找一场面试，看看当时的回答和后来改过的回答有什么不同。想亲手试一遍，就选「从空白开始」，存一份自己感兴趣的岗位。 image 440×258 19.1 KB 4. 演示视频 https://www.douyin.com/user/self?modal_id=7722456431944797490 5. TRAE 实践过程 4038986585349883:ba9522ea663d4b18ac23c5ac3ec9cdd9_6b23aecdadcb69dc442aa249.6b28b421adcb69dc442ab270.6b28b421adcb69dc442ab26f:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/21 13:07:45) image 1900×1244 144 KB 4038986585349883:6ad3ef3184a04957bf5c2de75bb13007_6b23aecdadcb69dc442aa249.6b28abc9adcb69dc442ab20c.6b28abc9adcb69dc442ab20b:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/21 12:32:09) image 1654×1242 160 KB 4038986585349883:1315c1aaf2ea4b4f97d31e0dfbbafa25_6b23aecdadcb69dc442aa249.6b23c859adcb69dc442aa793.6b23c859adcb69dc442aa792:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/17 19:32:41) image 1692×1244 124 KB",
-    "excerpt": "学校 ：上海工程技术大学 专业 ：统计学 赛道 ：校园生活 1.个人介绍 大家好，我叫袁靓，是一名 2027 届应届毕业生。今年秋招，我去过线下宣讲会，在公司官网填过网申，也在 BOSS 直聘这些第三方平台投过简历。一路下来面了不少场。这次做的 Relay，就是给这段时间的自己用的。 创作灵感：面试通知来了，我反而要从头找一遍。 宣讲会上扫的招聘码在手机相册里，网申回执在邮箱里，BOSS 上聊过什么得回聊天框看。只投一两份的时候，靠记性就够了。可手里同时有几家在走流程，收到一句「想和你约一下二面」，要准备的就不只是时间和地点了：当时投的是哪个岗位？交的哪一版简历？一面聊到哪个项目，对方又追问了什么？ 正是准备下一轮的这个场景，让我…",
-    "title": "校园生活｜Relay・我的求职手账",
-    "postUrl": "https://forum.trae.cn/t/topic/617082"
+    "text": "TRAE 官方中文社区 校园生活｜Relay・我的求职手账 TRAE 大学生创造力大赛专区 校园生活 Janine 2026 年12 月 23 日 11:27 1 学校 ：上海工程技术大学 专业 ：统计学 赛道 ：校园生活 1.个人介绍 大家好，我叫袁靓，是一名 2027 届应届毕业生。今年秋招，我去过线下宣讲会，在公司官网填过网申，也在 BOSS 直聘这些第三方平台投过简历。一路下来面了不少场。这次做的 Relay，就是给这段时间的自己用的。 创作灵感：面试通知来了，我反而要从头找一遍。 宣讲会上扫的招聘码在手机相册里，网申回执在邮箱里，BOSS 上聊过什么得回聊天框看。只投一两份的时候，靠记性就够了。可手里同时有几家在走流程，收到一句「想和你约一下二面」，要准备的就不只是时间和地点了：当时投的是哪个岗位？交的哪一版简历？一面聊到哪个项目，对方又追问了什么？ 正是准备下一轮的这个场景，让我觉得该做一本求职手账。我需要它记住的，不只是「这家进二面了」，还有 一面时我没讲清楚、二面前值得再想一遍的那件事 。 第一个用户就是我自己。 不用 Relay，我也能准备面试：翻邮箱、找聊天记录、对简历文件名，再回忆上一场怎么答的。最可惜的是，有些东西靠翻记录找不回来。比如面试刚结束时，脑子里会冒出一句「刚才要是先讲这个例子就好了」。如果只随手记了四个字「复盘项目」，过几天再看，连当时想说的是哪个例子都忘了。所以我特意留了两个分开的框： 「我当时怎么答？」和「再来一次，我会怎么答？」 我不想用后来想好的答案，把当时真正卡住的地方盖掉。 做 Relay 时，我在 TRAE 对话里提过一句很直白的意见： 「投递这一页想投和准备中是一个意思，不需要这么区分保留一个就行了。」 后来，投递阶段真的从 6 个减到了 3 个 。这大概也是我做这个作品时最在意的事：晚上刚面完一场，已经很累了，如果还要先研究该选哪个分类，我自己就不会想打开它。 2. 产品简介 是什么 ：Relay 是一本网页求职手账，把一份岗位的投递记录、面试轮次和复盘放在一起，让人既能查到「进展到哪一步」，也能找回「下一场我想怎么答」。 面向谁 ：一类是正在秋招或找实习、同时跟进几份岗位的同学；另一类是还没决定投什么的人。我以前第一次自己找实习时也挺迷茫，看到一个岗位名，往往想象不出上班后具体做什么。所以除了记投递，我也留了一个「方向」页：先了解两种工作的日常，再试一小件事，不急着给自己下结论。 功能 ： 今天｜面试前只有几分钟，先练哪道题？ 打开首页，可以先看接下来的面试和待办。如果时间不多，就从上次没答顺的题里挑一道，点「去练」，把当时卡住的那句话再说一遍。 image 1920×1391 260 KB 投递｜想投的先存，投完的留个底。 宣讲会上扫到岗位链接，还没来得及改简历，可以先存进「想投」。真正投完，再记下从哪里投的、交的是哪版简历。之后收到约面通知，点开这份岗位，就不用再去邮箱里猜当时发的是哪个附件。 image 1920×1163 124 KB 经历｜有些细节，现在不记，改简历时就想不起来了。 比如实习里遇到一个问题，最后是自己查了几条数据才发现原因。这种事刚做完时最清楚，可以先随手写两句，不必当场凑成一段简历。等要投相关岗位了，再挑出来整理成一段能讲明白的经历。 image 1920×1446 188 KB 面试｜把当时的回答和后来想到的答案分开留。 收到通知，点「记一场面试」，可以手填，也可以把原消息粘进来，核对岗位、轮次和时间再保存。面完哪怕只记得一道题，也可以先写下来。「我当时怎么答？」留原话，「再来一次，我会怎么答？」写新想法。觉得还没说顺，就把这道题单独留下，下次从首页接着练。 image 1920×777 76.7 KB 方向｜还不知道投什么，也有地方开始。 如果拿不准两个岗位有什么区别，可以并排看看它们平常做什么，再挑一个小任务试试。做完记一句自己的感受：是挺想继续做，还是光看介绍觉得有意思，亲手一试却没那么喜欢？这两种答案，对下一次选岗位都有用。 image 1920×1418 249 KB 3. 体验地址：三选一 公开体验地址： https://relayjobjournal.traesite.cn/ 第一次打开，建议选 「体验示例」 。里面是一套填好的虚构求职记录，不需要上传简历。可以先找一场面试，看看当时的回答和后来改过的回答有什么不同。想亲手试一遍，就选「从空白开始」，存一份自己感兴趣的岗位。 image 440×258 19.1 KB 4. 演示视频 https://www.douyin.com/user/self?modal_id=7722456431944797490 5. TRAE 实践过程 4038986585349883:ba9522ea663d4b18ac23c5ac3ec9cdd9_6b23aecdadcb69dc442aa249.6b28b421adcb69dc442ab270.6b28b421adcb69dc442ab26f:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/21 13:07:45) image 1900×1244 144 KB 4038986585349883:6ad3ef3184a04957bf5c2de75bb13007_6b23aecdadcb69dc442aa249.6b28abc9adcb69dc442ab20c.6b28abc9adcb69dc442ab20b:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/21 12:32:09) image 1654×1242 160 KB 4038986585349883:1315c1aaf2ea4b4f97d31e0dfbbafa25_6b23aecdadcb69dc442aa249.6b23c859adcb69dc442aa793.6b23c859adcb69dc442aa792:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/17 19:32:41) image 1692×1244 124 KB 4 个赞 首页 类别 准则 由 Discourse 提供技术支持，启用 JavaScript 以获得最佳体验",
+    "excerpt": "TRAE 官方中文社区 校园生活｜Relay・我的求职手账 TRAE 大学生创造力大赛专区 校园生活 Janine 2026 年12 月 23 日 11:27 1 学校 ：上海工程技术大学 专业 ：统计学 赛道 ：校园生活 1.个人介绍 大家好，我叫袁靓，是一名 2027 届应届毕业生。今年秋招，我去过线下宣讲会，在公司官网填过网申，也在 BOSS 直聘这些第三方平台投过简历。一路下来面了不少场。这次做的 Relay，就是给这段时间的自己用的。 创作灵感：面试通知来了，我反而要从头找一遍。 宣讲会上扫的招聘码在手机相册里，网申回执在邮箱里，BOSS 上聊过什么得回聊天框看。只投一两份的时候，靠记性就够了。可手里同时有几家在走流程，…",
+    "title": "校园生活｜Relay・我的求职手账"
   },
   "media": {
     "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/1X/d9765b8b97a534fd27692b53d6a606609b015051_2_32x32.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/1X/d9765b8b97a534fd27692b53d6a606609b015051_2_180x180.png",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/a/6/3a6e9441b2d3fd5de90a9467e85bd11e3ce7a5c6.jpeg",
-      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/a/6/3a6e9441b2d3fd5de90a9467e85bd11e3ce7a5c6_2_690x499.jpeg",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/2/f/82f5e2c2d7cb0270bdad1b442cbfbb659f7a8117.jpeg",
-      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/2/f/82f5e2c2d7cb0270bdad1b442cbfbb659f7a8117_2_690x417.jpeg",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/b/1/eb1322724bb95fbd23b8c104ab4ae8b1e207fe33.jpeg",
-      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/b/1/eb1322724bb95fbd23b8c104ab4ae8b1e207fe33_2_663x500.jpeg",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/6/6/d669ee3d2744d17bde95a86ab2e1b7a8495dc574.jpeg",
-      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/6/6/d669ee3d2744d17bde95a86ab2e1b7a8495dc574_2_690x279.jpeg",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/9/d/e9df182df3c72e6199571a43d5cb2bf5e8888a15.jpeg",
-      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/9/d/e9df182df3c72e6199571a43d5cb2bf5e8888a15_2_677x500.jpeg",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/5/c/45c676e4e1bdec6d4e94704e185ac4c33adca2a3.png",
-      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/1/8/f18633ca7ff7a076eec6c4b1db06278fb0d7e750.jpeg",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/5/3/053fe5ef03276d823df98a85e567b2421ad6648d.jpeg",
-      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/5/3/053fe5ef03276d823df98a85e567b2421ad6648d_2_690x451.jpeg",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/e/8/ae82f78fa744659946b9f383e2e130b1af993e3b.jpeg",
-      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/e/8/ae82f78fa744659946b9f383e2e130b1af993e3b_2_665x500.jpeg",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/8/1/28176d8ec4374710278c1fb2381e91c01449e6f7.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/a/6/3a6e9441b2d3fd5de90a9467e85bd11e3ce7a5c6_2_690x499.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/2/f/82f5e2c2d7cb0270bdad1b442cbfbb659f7a8117_2_690x417.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/b/1/eb1322724bb95fbd23b8c104ab4ae8b1e207fe33_2_663x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/6/6/d669ee3d2744d17bde95a86ab2e1b7a8495dc574_2_690x279.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/9/d/e9df182df3c72e6199571a43d5cb2bf5e8888a15_2_677x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/1/8/f18633ca7ff7a076eec6c4b1db06278fb0d7e750.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/5/3/053fe5ef03276d823df98a85e567b2421ad6648d_2_690x451.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/e/8/ae82f78fa744659946b9f383e2e130b1af993e3b_2_665x500.jpeg",
       "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/8/1/28176d8ec4374710278c1fb2381e91c01449e6f7_2_680x500.jpeg"
     ],
     "videos": [
@@ -51,10 +52,12 @@
   },
   "source": {
     "url": "https://forum.trae.cn/t/topic/617082",
-    "collectedAt": "2026-12-24T01:54:20.239Z",
-    "method": "public-json-first-post"
+    "collectedAt": "2026-12-24T06:48:28.782Z",
+    "method": "public-html"
   },
   "problem": "招聘码、网申回执、聊天记录散在相册/邮箱/聊天框，同时跟进几家时找不到投的岗位与简历版本",
+  "audience": "正在秋招或找实习、同时跟进几份岗位的同学，以及还没决定投什么的人",
+  "interaction": "存投递岗位与简历版本；记一场面试分开留原话与新答案，卡住的题下次从首页接着练",
   "extraction": {
     "problem": {
       "confidence": "strong",
@@ -74,7 +77,5 @@
       "source": "public-json-first-post",
       "appliedAt": "2026-12-24T01:58:28.729Z"
     }
-  },
-  "audience": "正在秋招或找实习、同时跟进几份岗位的同学，以及还没决定投什么的人",
-  "interaction": "存投递岗位与简历版本；记一场面试分开留原话与新答案，卡住的题下次从首页接着练"
+  }
 }

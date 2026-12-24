@@ -49,12 +49,12 @@ const CHECK_STATES = new Set(["ok", "unverified", "unreachable", "timeout", "inv
 const STATION_SOURCES = new Set(["seed", "forum-index", "manual"]);
 const STATION_STATUSES = new Set(["indexed", "connected"]);
 
-// 发布口径红线（2026-12-23 全量快照）。只允许在 CLI 层校验，不得侵入 validateSnapshot。
+// 发布口径红线（2026-12-24 首次扩展至 100 站）。只允许在 CLI 层校验，不得侵入 validateSnapshot。
 export const RED_LINES = Object.freeze({
-  EDGE_COUNT: 147,
+  EDGE_COUNT: 246,
   MANUAL_REVIEW: 0,
   CONNECTED: 0,
-  STATION_COUNT: 59,
+  STATION_COUNT: 100,
   NOT_STATED_WORD: "未说明"
 });
 

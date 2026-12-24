@@ -1,7 +1,7 @@
 name: ci
 
-# 每次推送到 main / 提 PR 都跑：数据契约 + 档案体检 + 回归测试。
-# 不联网、不采集，任何人在本地 `npm test` 得到的结果应与这里一致。
+# 每次推送到 main / 提 PR 都跑：版本哈希门禁 + 回归测试 + 数据契约 + 档案体检 + 离线单文件打包与体积门禁。
+# 需要仓库中存在 package-lock.json 才能执行 npm ci。
 on:
   push:
     branches: [main]
@@ -26,11 +26,24 @@ jobs:
         with:
           node-version: "22"
 
-      - name: 数据契约校验
-        run: npm run validate
+      - name: 安装依赖（npm ci）
+        run: npm ci
 
-      - name: 档案体检（占位词 / 引文是否逐字命中原文）
-        run: npm run profiles:audit
+      - name: 检查静态资源版本哈希
+        run: node scripts/check-versions.mjs
 
       - name: 回归测试
         run: npm test
+
+      - name: 数据契约校验
+        run: node scripts/validate.mjs
+
+      - name: 档案体检（占位词 / 引文逐字命中）
+        run: npm run profiles:audit
+
+      - name: 打包离线单文件
+        run: npm run standalone
+
+      - name: 校验单文件体积不超过 1.5MB（1572864 字节）
+        run: >-
+          node -e "const fs=require('node:fs');const n=fs.statSync('dist/see-standalone.html').size;if(n>1572864){console.error('dist/see-standalone.html 体积 '+n+' 字节，超过上限 1572864 字节（1.5MB）');process.exit(1);}console.log('dist/see-standalone.html 体积校验通过：'+n+' 字节（上限 1572864 字节）');"

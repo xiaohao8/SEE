@@ -64,7 +64,7 @@ export function parseProfileHtml({ station, topic = {}, html, collectedAt, previ
   const normalizedText = text || station.summary || "";
   const contentHash = hashContent(normalizedText + JSON.stringify(media));
   const changed = previous?.contentHash !== contentHash;
-  return {
+  const profile = {
     schemaVersion: PROFILE_SCHEMA_VERSION,
     topicId: station.topicId,
     sourceUrl: station.url,
@@ -92,6 +92,11 @@ export function parseProfileHtml({ station, topic = {}, html, collectedAt, previ
       method: "public-html"
     }
   };
+  for (const key of ["problem", "audience", "interaction", "technology", "barrier", "boundary"]) {
+    if (typeof previous?.[key] === "string" && previous[key].trim()) profile[key] = previous[key];
+  }
+  if (previous?.extraction && typeof previous.extraction === "object") profile.extraction = previous.extraction;
+  return profile;
 }
 
 export function failedProfile({ station, collectedAt, previous = null, reason }) {

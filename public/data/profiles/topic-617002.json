@@ -2,46 +2,47 @@
   "schemaVersion": 1,
   "topicId": 617002,
   "sourceUrl": "https://forum.trae.cn/t/topic/617002",
-  "sourceUpdatedAt": "2026-12-23T09:36:04.168Z",
-  "collectedAt": "2026-12-24T01:54:20.239Z",
-  "contentHash": "3a9c582c60608538653342a1931e957348b95f9e2cec4e575804e1283286a9ce",
-  "previousVersion": null,
+  "sourceUpdatedAt": null,
+  "collectedAt": "2026-12-24T06:48:28.782Z",
+  "contentHash": "a864ddf0ab1f092b87bc846d72f8120991dd6e95929195e4136cc524ecf40b0d",
+  "previousVersion": "2026-12-24T01:54:20.239Z",
   "collectionStatus": "ok",
-  "author": "u1945501871116400",
+  "author": null,
   "mediaStatus": {
-    "images": 21,
+    "images": 23,
     "videos": 1,
     "experienceLinks": 2,
-    "sourceLinks": 24
+    "sourceLinks": 34
   },
   "content": {
-    "text": "1.个人介绍 学校+专业：安徽理工大学 机械电子工程 个人学习方向：嵌入式软件开发，linux操作系统 项目背景：灵感起源于我经常在实验室呆到闭门，每到晚上10点实验室老师会来实验室巡查是否还有学生没回寝，由于受限于监控死角的存在，老师必须亲自来确认是否无人在锁实验室大门。 所以我在想是否可以运用无线感知设备实现人数监控，避免了监控死角问题。传统的无线感知体征设备有热成像仪，高精度雷达等，但是对于单位空间内的人体检测受限于检测不便，部署困难，亦或是设备价格高昂无法实现大量采购。之后我了解到可以将wifi信号转化为体征信号，通过阅读csi相关文献了解转化信号原理，想到运用csi技术是可以实现对复杂区域体征检测从而也能帮助救援活动的开展，所以我开发了这套4×ESP32-S3 感知节点 + Jetson Nano 边缘计算的救援系统。 2. 产品简介 余息微网是一套「WiFi 穿墙生命体征感知与救援指挥系统」——用 4 个 ESP32-S3 节点 + Jetson Nano 网关 + Web 大屏组成软硬一体产品，让普通 WiFi 信号隔墙检出呼吸、心率与人数，解决灾害现场\"视线受阻、生命体征无法快速确认\"的核心难题， 无需摄像头、无需穿戴设备 。 面向谁 ：核心用户：应急救援力量 （消防、地震搜救队）——废墟掩埋、浓烟火场、夜间等视线受阻现场，进场即用、秒级出体征 典型场景 ：1、地震废墟搜救（穿透 ≤40cm、覆盖 30㎡、生成救援优先级队列）； 2、火灾救援（上电自组网、先确认人数与体征再规划路线）；3、校园夜间巡查（部署教室、态势页面实时查看教室人数）；4、养老监护（跌倒告警 <1s、连续监护、无摄像头保护隐私） 功能 ：原理简介 image 1920×1080 298 KB 硬件系统总体架构 image 1920×1080 255 KB 层级 功能 感知层（4×ESP32-S3） 2.4GHz WiFi-CSI 采集、32B 体征包协议、上电自组网零配置、四角阵列覆盖 30㎡ 边缘层（Jetson Nano） 呼吸/心率估计、跌倒检测（<1s）、人数统计、区域定位（四角 CSI 指纹→区域概率） 平台层（FastAPI） 多节点分时调度（TDM）、数据汇聚、优先级队列、告警推送 呈现层（Web 大屏） 实时体征/人数/区域态势 3. 体验地址：使用浏览器打开 https://37qj86kjyw94kh91r91.traesite.cn （前端页面体验） image 2559×1344 362 KB 真机页面数据传输以及打开方式已在GitHub上说明，根据步骤打开即可 GitHub - Kvoz830/yuxi-micronet: 余息微网 - 基于 WiFi-CSI 的穿墙生命体征感知救援系统 · GitHub 4. 演示视频 实物展示 3fed239da3ad53d7958fd4d8a1e934c1 1302×652 28.8 KB 4*esp32节点 af8e096d78fb682c5f22912c0701283c_720 1280×720 104 KB jetson nano a2991dd10cbd834b25470012d5b324b9_720 1141×932 127 KB 实际场景演示视频 5. TRAE 实践过程 1、交叉认证实现 4082934889853818:024de17123e940509328a3cd23262be2_6b01becaf4331e296af7b4af.6b0696d9905db7a57f2a62c3.6b0696d9905db7a57f2a62c2:TRAE CN.3.4.38.no_sid.no_ppe.T(2026/11/25 16:05:45) image 1332×1059 93.6 KB 2、针对体征层未做逐节点比对的问题改进 4082934889853818:68f8271bc8304fe3bffffec1d28ed22e_6b01becaf4331e296af7b4af.6b06973c905db7a57f2a62d3.6b06973c905db7a57f2a62d2:TRAE CN.3.4.38.no_sid.no_ppe.T(2026/11/25 16:07:24) image 1363×1348 121 KB image 1272×1371 85 KB 3、localization对齐 4082934889853818:a98fb72f41374d0e8e5f70f84617212e_6b01becaf4331e296af7b4af.6b08027d14c66388e982b77b.6b08027d14c66388e982b77a:TRAE CN.3.4.38.no_sid.no_ppe.T(2026/11/26 17:57:17) image 1303×970 76.8 KB 总结：在开发项目时遇到的最大的困难应该就是测定空房基线了，为了得到真正可靠的数据基线辗转了很多次实验场地确保基线干净无污染，以及空间去重的算法，起初效果把并不理想，是因为设定的方案是6节点测定，但是经过多轮检测下来，经常出现多节点重合问题，也就导致了一个人同时被两个节点检测到误判了人数测定。经过多轮方法迭代最后才确定了四节点空间测量法，在保证节点少的同时减小了误判的可能，去重的方法最后确定用多帧投票仲裁体征存在的可能。所以得到一个心得就是一个项目的实现少不了好的灵感但不可或缺的是实验失败后依然坚持的恒心",
-    "excerpt": "1.个人介绍 学校+专业：安徽理工大学 机械电子工程 个人学习方向：嵌入式软件开发，linux操作系统 项目背景：灵感起源于我经常在实验室呆到闭门，每到晚上10点实验室老师会来实验室巡查是否还有学生没回寝，由于受限于监控死角的存在，老师必须亲自来确认是否无人在锁实验室大门。 所以我在想是否可以运用无线感知设备实现人数监控，避免了监控死角问题。传统的无线感知体征设备有热成像仪，高精度雷达等，但是对于单位空间内的人体检测受限于检测不便，部署困难，亦或是设备价格高昂无法实现大量采购。之后我了解到可以将wifi信号转化为体征信号，通过阅读csi相关文献了解转化信号原理，想到运用csi技术是可以实现对复杂区域体征检测从而也能帮助救援活动的开…",
-    "title": "AI硬件 | 余息微网： 让WIFI 成为看得见的呼救信号",
-    "postUrl": "https://forum.trae.cn/t/topic/617002"
+    "text": "TRAE 官方中文社区 AI硬件 | 余息微网： 让WIFI 成为看得见的呼救信号 TRAE 大学生创造力大赛专区 AI硬件 , 社会公益2 u1945501871116400 2026 年12 月 23 日 09:36 1 1.个人介绍 学校+专业：安徽理工大学 机械电子工程 个人学习方向：嵌入式软件开发，linux操作系统 项目背景：灵感起源于我经常在实验室呆到闭门，每到晚上10点实验室老师会来实验室巡查是否还有学生没回寝，由于受限于监控死角的存在，老师必须亲自来确认是否无人在锁实验室大门。 所以我在想是否可以运用无线感知设备实现人数监控，避免了监控死角问题。传统的无线感知体征设备有热成像仪，高精度雷达等，但是对于单位空间内的人体检测受限于检测不便，部署困难，亦或是设备价格高昂无法实现大量采购。之后我了解到可以将wifi信号转化为体征信号，通过阅读csi相关文献了解转化信号原理，想到运用csi技术是可以实现对复杂区域体征检测从而也能帮助救援活动的开展，所以我开发了这套4×ESP32-S3 感知节点 + Jetson Nano 边缘计算的救援系统。 2. 产品简介 余息微网是一套「WiFi 穿墙生命体征感知与救援指挥系统」——用 4 个 ESP32-S3 节点 + Jetson Nano 网关 + Web 大屏组成软硬一体产品，让普通 WiFi 信号隔墙检出呼吸、心率与人数，解决灾害现场\"视线受阻、生命体征无法快速确认\"的核心难题， 无需摄像头、无需穿戴设备 。 面向谁 ：核心用户：应急救援力量 （消防、地震搜救队）——废墟掩埋、浓烟火场、夜间等视线受阻现场，进场即用、秒级出体征 典型场景 ：1、地震废墟搜救（穿透 ≤40cm、覆盖 30㎡、生成救援优先级队列）； 2、火灾救援（上电自组网、先确认人数与体征再规划路线）；3、校园夜间巡查（部署教室、态势页面实时查看教室人数）；4、养老监护（跌倒告警 <1s、连续监护、无摄像头保护隐私） 功能 ：原理简介 image 1920×1080 298 KB 硬件系统总体架构 image 1920×1080 255 KB 层级 功能 感知层（4×ESP32-S3） 2.4GHz WiFi-CSI 采集、32B 体征包协议、上电自组网零配置、四角阵列覆盖 30㎡ 边缘层（Jetson Nano） 呼吸/心率估计、跌倒检测（<1s）、人数统计、区域定位（四角 CSI 指纹→区域概率） 平台层（FastAPI） 多节点分时调度（TDM）、数据汇聚、优先级队列、告警推送 呈现层（Web 大屏） 实时体征/人数/区域态势 3. 体验地址：使用浏览器打开 https://37qj86kjyw94kh91r91.traesite.cn （前端页面体验） image 2559×1344 362 KB 真机页面数据传输以及打开方式已在GitHub上说明，根据步骤打开即可 GitHub - Kvoz830/yuxi-micronet: 余息微网 - 基于 WiFi-CSI 的穿墙生命体征感知救援系统 · GitHub 4. 演示视频 实物展示 3fed239da3ad53d7958fd4d8a1e934c1 1302×652 28.8 KB 4*esp32节点 af8e096d78fb682c5f22912c0701283c_720 1280×720 104 KB jetson nano a2991dd10cbd834b25470012d5b324b9_720 1141×932 127 KB 实际场景演示视频 5. TRAE 实践过程 1、交叉认证实现 4082934889853818:024de17123e940509328a3cd23262be2_6b01becaf4331e296af7b4af.6b0696d9905db7a57f2a62c3.6b0696d9905db7a57f2a62c2:TRAE CN.3.4.38.no_sid.no_ppe.T(2026/11/25 16:05:45) image 1332×1059 93.6 KB 2、针对体征层未做逐节点比对的问题改进 4082934889853818:68f8271bc8304fe3bffffec1d28ed22e_6b01becaf4331e296af7b4af.6b06973c905db7a57f2a62d3.6b06973c905db7a57f2a62d2:TRAE CN.3.4.38.no_sid.no_ppe.T(2026/11/25 16:07:24) image 1363×1348 121 KB image 1272×1371 85 KB 3、localization对齐 4082934889853818:a98fb72f41374d0e8e5f70f84617212e_6b01becaf4331e296af7b4af.6b08027d14c66388e982b77b.6b08027d14c66388e982b77a:TRAE CN.3.4.38.no_sid.no_ppe.T(2026/11/26 17:57:17) image 1303×970 76.8 KB 总结：在开发项目时遇到的最大的困难应该就是测定空房基线了，为了得到真正可靠的数据基线辗转了很多次实验场地确保基线干净无污染，以及空间去重的算法，起初效果把并不理想，是因为设定的方案是6节点测定，但是经过多轮检测下来，经常出现多节点重合问题，也就导致了一个人同时被两个节点检测到误判了人数测定。经过多轮方法迭代最后才确定了四节点空间测量法，在保证节点少的同时减小了误判的可能，去重的方法最后确定用多帧投票仲裁体征存在的可能。所以得到一个心得就是一个项目的实现少不了好的灵感但不可或缺的是实验失败后依然坚持的恒心 2 个赞 首页 类别 准则 由 Discourse 提供技术支持，启用 JavaScript 以获得最佳体验",
+    "excerpt": "TRAE 官方中文社区 AI硬件 | 余息微网： 让WIFI 成为看得见的呼救信号 TRAE 大学生创造力大赛专区 AI硬件 , 社会公益2 u1945501871116400 2026 年12 月 23 日 09:36 1 1.个人介绍 学校+专业：安徽理工大学 机械电子工程 个人学习方向：嵌入式软件开发，linux操作系统 项目背景：灵感起源于我经常在实验室呆到闭门，每到晚上10点实验室老师会来实验室巡查是否还有学生没回寝，由于受限于监控死角的存在，老师必须亲自来确认是否无人在锁实验室大门。 所以我在想是否可以运用无线感知设备实现人数监控，避免了监控死角问题。传统的无线感知体征设备有热成像仪，高精度雷达等，但是对于单位空间内的…",
+    "title": "AI硬件 | 余息微网： 让WIFI 成为看得见的呼救信号"
   },
   "media": {
     "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/1X/d9765b8b97a534fd27692b53d6a606609b015051_2_32x32.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/1X/d9765b8b97a534fd27692b53d6a606609b015051_2_180x180.png",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/7/b/67ba62fec3a9ccc154565db4befa33e246a2fc6f.png",
-      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/7/b/67ba62fec3a9ccc154565db4befa33e246a2fc6f_2_690x388.png",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/a/3/6a365c4213e006096bb9271bde90e0156f5b96cb.png",
-      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/a/3/6a365c4213e006096bb9271bde90e0156f5b96cb_2_690x388.png",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/f/d/afd032f8df030039c01c0f5992abfb8a8db20af9.png",
-      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/f/d/afd032f8df030039c01c0f5992abfb8a8db20af9_2_690x362.png",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/1/8/c18294f092f51ced72b690feb8698d44a0fb4b88.jpeg",
-      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/1/8/c18294f092f51ced72b690feb8698d44a0fb4b88_2_690x345.jpeg",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/8/b/c8b5af3aec52f94e73e083a24079d6e8a0527c58.jpeg",
-      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/8/b/c8b5af3aec52f94e73e083a24079d6e8a0527c58_2_690x388.jpeg",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/0/8/a0884b7cfdcbb60534fe276dc40601990ef57451.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/8/c/48c91d55cf140054eebe334d8cf356a6fd1f68d4.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/8/6/b8645bfaa517a51bcfcc79899e6aa36633fe819d.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/0/b/10bd2628fb295a8ac69b710b73656ae80112b66c.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/f/7/df71bf047ad9126e72f3508d2d5d29b9c696b61f.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/7/b/67ba62fec3a9ccc154565db4befa33e246a2fc6f_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/a/3/6a365c4213e006096bb9271bde90e0156f5b96cb_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/f/d/afd032f8df030039c01c0f5992abfb8a8db20af9_2_690x362.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/1/8/c18294f092f51ced72b690feb8698d44a0fb4b88_2_690x345.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/8/b/c8b5af3aec52f94e73e083a24079d6e8a0527c58_2_690x388.jpeg",
       "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/0/8/a0884b7cfdcbb60534fe276dc40601990ef57451_2_612x499.jpeg",
       "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/d/0/7d0b39c2efe2ab7e180bf4024e63b8da933eb7e9.png",
-      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/8/c/48c91d55cf140054eebe334d8cf356a6fd1f68d4.png",
       "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/8/c/48c91d55cf140054eebe334d8cf356a6fd1f68d4_2_628x500.png",
-      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/8/6/b8645bfaa517a51bcfcc79899e6aa36633fe819d.png",
       "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/8/6/b8645bfaa517a51bcfcc79899e6aa36633fe819d_2_505x500.png",
-      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/0/b/10bd2628fb295a8ac69b710b73656ae80112b66c.png",
       "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/0/b/10bd2628fb295a8ac69b710b73656ae80112b66c_2_463x500.png",
-      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/f/7/df71bf047ad9126e72f3508d2d5d29b9c696b61f.png",
       "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/f/7/df71bf047ad9126e72f3508d2d5d29b9c696b61f_2_671x499.png"
     ],
     "videos": [
@@ -54,10 +55,15 @@
   },
   "source": {
     "url": "https://forum.trae.cn/t/topic/617002",
-    "collectedAt": "2026-12-24T01:54:20.239Z",
-    "method": "public-json-first-post"
+    "collectedAt": "2026-12-24T06:48:28.782Z",
+    "method": "public-html"
   },
   "problem": "视线受阻的灾害现场生命体征无法快速确认，监控死角需老师亲自巡查",
+  "audience": "应急救援力量（消防、地震搜救队）",
+  "interaction": "感知节点上电自组网采集体征，浏览器打开 Web 大屏查看实时体征、人数与区域态势及救援优先级队列",
+  "technology": "4×ESP32-S3 感知节点 + Jetson Nano 边缘计算，FastAPI 平台层 + Web 大屏，WiFi-CSI 采集",
+  "barrier": "软硬一体，需 4 个 ESP32-S3 感知节点 + Jetson Nano 网关等硬件",
+  "boundary": "废墟搜救穿透 ≤40cm、覆盖 30㎡、生成救援优先级队列",
   "extraction": {
     "problem": {
       "confidence": "strong",
@@ -82,9 +88,18 @@
       "evidence": "4×ESP32-S3 感知节点 + Jetson Nano 边缘计算的救援系统",
       "source": "public-json-first-post",
       "appliedAt": "2026-12-24T01:58:15.726Z"
+    },
+    "barrier": {
+      "confidence": "strong",
+      "evidence": "用 4 个 ESP32-S3 节点 + Jetson Nano 网关 + Web 大屏组成软硬一体产品",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T05:03:46.437Z"
+    },
+    "boundary": {
+      "confidence": "medium",
+      "evidence": "地震废墟搜救（穿透 ≤40cm、覆盖 30㎡、生成救援优先级队列）",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T05:03:46.437Z"
     }
-  },
-  "audience": "应急救援力量（消防、地震搜救队）",
-  "interaction": "感知节点上电自组网采集体征，浏览器打开 Web 大屏查看实时体征、人数与区域态势及救援优先级队列",
-  "technology": "4×ESP32-S3 感知节点 + Jetson Nano 边缘计算，FastAPI 平台层 + Web 大屏，WiFi-CSI 采集"
+  }
 }

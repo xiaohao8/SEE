@@ -66,11 +66,12 @@ export async function runCollect({
   let snapshot;
   let forumTopics = [];
   let pagesFetched = 0;
+  const effectiveMaxPages = Number.isInteger(config?.maxPages) && config.maxPages > 0 ? config.maxPages : maxPages;
   try {
     const result = await fetchForumTopics({
       fetchImpl,
       categoryUrl: config.categoryUrl,
-      maxPages,
+      maxPages: effectiveMaxPages,
       timeoutMs
     });
     forumTopics = result.topics;

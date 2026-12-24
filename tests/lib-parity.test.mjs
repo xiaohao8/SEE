@@ -8,10 +8,27 @@ const LIB_DIR = fileURLToPath(new URL("../public/lib", import.meta.url));
 
 // lib 模块导出契约：新增导出或新增模块时，本清单必须先显式更新。
 const EXPECTED_EXPORTS = Object.freeze({
-  "compare.js": ["MAX_COMPARE_STATIONS", "MIN_COMPARE_STATIONS", "buildComparison"],
+  "blindbox.js": [
+    "blindboxPool",
+    "blindboxProgress",
+    "blindboxSummary",
+    "pickNextBlindbox"
+  ],
   "gate.js": ["FALLBACK_URL", "decideJump", "isSafeHttpUrl", "parseSafeHttpUrl"],
   "graph-stats.js": ["computeGraphStats"],
   "highlight.js": ["highlightNeighborhood"],
+  "intake.js": [
+    "buildExport",
+    "commitSubmissions",
+    "loadSubmissions",
+    "mergeIntake",
+    "normalizeTags",
+    "parseBatchText",
+    "safeHttpUrl",
+    "saveSubmissions",
+    "toStation",
+    "validateEntry"
+  ],
   "map-interact.js": [
     "adjacentEdgeIds",
     "buildAdjacency",
@@ -21,6 +38,14 @@ const EXPECTED_EXPORTS = Object.freeze({
     "tabTopicIds"
   ],
   "map-layout.js": ["layoutIslands"],
+  "map-scene.js": [
+    "MAP_VIEWS",
+    "buildMapScene",
+    "computeMapHighlight",
+    "computeSearchHitIds",
+    "normalizeMapInput",
+    "resolveMapKeyAction"
+  ],
   "route.js": ["buildRouteExport", "parseRoute", "routeLabel"],
   "search.js": [
     "MAX_SUGGESTIONS",
@@ -30,6 +55,19 @@ const EXPECTED_EXPORTS = Object.freeze({
     "parseSearchQuery",
     "searchStations",
     "suggestTitles"
+  ],
+  "visit-counter.js": [
+    "VISIT_COUNTER_KINDS",
+    "VISIT_WARMTH_TIERS",
+    "emptyVisitCounterStore",
+    "normalizeVisitApiUrl",
+    "normalizeVisitCounterStore",
+    "recordVisitEvent",
+    "summarizeVisitBenefits",
+    "visitBenefitFor",
+    "visitCountFor",
+    "visitWarmthLevel",
+    "withVisitCountEntry"
   ]
 });
 

@@ -2,32 +2,34 @@
   "schemaVersion": 1,
   "topicId": 616996,
   "sourceUrl": "https://forum.trae.cn/t/topic/616996",
-  "sourceUpdatedAt": "2026-12-23T09:35:48.249Z",
-  "collectedAt": "2026-12-24T01:54:20.239Z",
-  "contentHash": "b2911cf7c179dad1d896216d60a0a97585a63891c3a9d5ca9a6d9f03cc1ec6b0",
-  "previousVersion": null,
+  "sourceUpdatedAt": null,
+  "collectedAt": "2026-12-24T06:48:28.782Z",
+  "contentHash": "829c45890f07068759d0aac311985f93a9e4ab833dd0bc5f5352959bd2bad8e9",
+  "previousVersion": "2026-12-24T01:54:20.239Z",
   "collectionStatus": "ok",
-  "author": "u969109545952380",
+  "author": null,
   "mediaStatus": {
-    "images": 0,
+    "images": 2,
     "videos": 0,
     "experienceLinks": 0,
-    "sourceLinks": 0
+    "sourceLinks": 9
   },
   "content": {
-    "text": "（话题已被作者删除）",
-    "excerpt": "（话题已被作者删除）",
-    "title": "社会公益2｜第一年・陪你走过人生变故后的第一年",
-    "postUrl": "https://forum.trae.cn/t/topic/616996"
+    "text": "TRAE 官方中文社区 社会公益2｜第一年・陪你走过人生变故后的第一年 TRAE 大学生创造力大赛专区 社会公益2 u969109545952380 2026 年12 月 23 日 09:35 1 （话题已被作者删除） 2 个赞 首页 类别 准则 由 Discourse 提供技术支持，启用 JavaScript 以获得最佳体验",
+    "excerpt": "TRAE 官方中文社区 社会公益2｜第一年・陪你走过人生变故后的第一年 TRAE 大学生创造力大赛专区 社会公益2 u969109545952380 2026 年12 月 23 日 09:35 1 （话题已被作者删除） 2 个赞 首页 类别 准则 由 Discourse 提供技术支持，启用 JavaScript 以获得最佳体验",
+    "title": "社会公益2｜第一年・陪你走过人生变故后的第一年"
   },
   "media": {
-    "images": [],
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/1X/d9765b8b97a534fd27692b53d6a606609b015051_2_32x32.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/1X/d9765b8b97a534fd27692b53d6a606609b015051_2_180x180.png"
+    ],
     "videos": [],
     "experienceLinks": []
   },
   "source": {
     "url": "https://forum.trae.cn/t/topic/616996",
-    "collectedAt": "2026-12-24T01:54:20.239Z",
-    "method": "public-json-first-post"
+    "collectedAt": "2026-12-24T06:48:28.782Z",
+    "method": "public-html"
   }
 }

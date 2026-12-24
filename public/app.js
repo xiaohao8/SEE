@@ -1,6 +1,7 @@
 import { decideJump } from "./lib/gate.js";
-import { pickNextBlindbox, blindboxProgress, blindboxSummary } from "./lib/blindbox.js";
-import { buildComparison } from "./lib/compare.js";
+import { pickNextBlindbox, blindboxPool, blindboxProgress, blindboxSummary } from "./lib/blindbox.js";
+import { VISIT_COUNTER_KINDS, normalizeVisitApiUrl, normalizeVisitCounterStore, recordVisitEvent, summarizeVisitBenefits, visitBenefitFor, visitCountFor, visitWarmthLevel, withVisitCountEntry } from "./lib/visit-counter.js";
+
 import { highlightNeighborhood } from "./lib/highlight.js";
 import { buildRouteExport, parseRoute, routeLabel } from "./lib/route.js";
 import { layoutIslands } from "./lib/map-layout.js";
@@ -17,11 +18,20 @@ import {
 
 const SEA_COLORS = ["track-campus", "track-tech", "track-social", "track-art"];
 const FALLBACK = "https://forum.trae.cn/c/45-category/45";
-const GITHUB_WORKS_URL = "https://raw.githubusercontent.com/xiaohao8/SEE/main/public/data/github-works.json";
+const GITHUB_WORKS_URL = "./data/github-works.json";
 const visitedKey = "see-passport-v1";
 function loadVisited() {
   try {
     const parsed = JSON.parse(localStorage.getItem(visitedKey) || "[]");
+    return new Set(Array.isArray(parsed) ? parsed.filter((value) => Number.isSafeInteger(value) && value > 0) : []);
+  } catch {
+    return new Set();
+  }
+}
+const claimedKey = "see-claimed-v1";
+function loadClaimed() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(claimedKey) || "[]");
     return new Set(Array.isArray(parsed) ? parsed.filter((value) => Number.isSafeInteger(value) && value > 0) : []);
   } catch {
     return new Set();
@@ -40,12 +50,11 @@ const state = {
   mode: "loop",
   mapView: "orbit",
   mapEntranceView: "",
-  compareSelection: [],
-  compareFilter: { q: "", source: "all", track: "all", check: "all", edges: "all", experience: "all" },
-  compareSort: "seq",
-  compareProfileLoading: false,
+  searchQuery: "",
   visited: loadVisited(),
+  claimed: loadClaimed(),
   blindboxDrawn: [],
+  blindboxDrawing: false,
   blindboxCurrent: null
 };
 // 抽签只切焦点、不弹观察舱时用的一次性开关
@@ -129,6 +138,8 @@ let ticketDrawerTrigger = null;
 function openTicketDrawer() {
   const drawer = $("#ticket-drawer");
   if (!drawer) return;
+  const stationToVisit = currentStation();
+  if (stationToVisit) { markVisited(stationToVisit); recordStationVisit(stationToVisit.topicId, VISIT_COUNTER_KINDS.VIEW, "drawer"); }
   if (!document.body.classList.contains("ticket-drawer-open")) {
     const active = document.activeElement;
     const currentId = currentStation()?.topicId;
@@ -245,7 +256,7 @@ const TERMS = {
   indexed: { label: "公开收录 / indexed", text: "作品出现在公开原帖里，已收进这份索引。每条都能回到原帖复核。" },
   printed: { label: "已登图", text: "已经画进 SEE 群岛。" },
   linkOk: { label: "巡检可达 / linkOk", text: "最近一次巡检时，原帖地址能正常打开（HTTP 200）；这不代表作品本身一定还能用。" },
-  connected: { label: "公开互链 / connected", text: "有公开证据的创作者互链。当前数量为 0 表示尚未核实，不代表现实中不存在。" },
+  connected: { label: "公开互链 / connected", text: "有公开证据的创作者互链。0 表示公开页面上没有找到可核实的互链，不代表现实中不存在。" },
   similar: { label: "文本相近线索", text: "作品原帖有相近用词，只表示文本相似，不代表合作或推荐。" },
   heterogeneous: { label: "不同主题作品", text: "按公开内容发现主题不同的作品，不代表作品之间存在关系。" },
   diff: { label: "变化报告 / diff", text: "两次快照之间公开字段或证据的变化。只说明公开信息变了，不判断作品功能。" },
@@ -277,16 +288,6 @@ function titlePrefixBucket(title) {
   return "";
 }
 
-function candidateEdgeCount(station) {
-  const ids = station?.similarity?.relatedTopicIds;
-  return Array.isArray(ids) ? ids.length : 0;
-}
-
-function experienceState(station) {
-  if (!station?.profileLoaded) return "unknown";
-  if (station?.profile?.collectionStatus !== "ok") return "unknown";
-  return profileExperienceLinks(station).length ? "has" : "none";
-}
 
 function truncateText(value, max = 64) {
   const text = String(value ?? "");
@@ -463,27 +464,40 @@ function decodeWork(value) {
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 
-async function shareWork(station) {
-  if (!station) { showToast("当前没有可分享的作品。"); return; }
-  const work = {
-    title: station.title,
-    url: station.url,
-    summary: station.summary || "",
-    tags: Array.isArray(station.tags) ? station.tags : [],
-    author: station.author || "",
-    demoUrl: station.demoUrl || station.experienceUrl || ""
-  };
+function stationPageUrl(station) {
   const link = new URL(window.location.href);
-  link.searchParams.delete("from");
-  link.searchParams.delete("route");
-  link.searchParams.set("work", encodeWork(work));
+  link.search = "";
+  link.hash = "";
+  link.searchParams.set("from", station.id);
+  return link.href;
+}
+
+async function copyStationPage(station = currentStation()) {
+  if (!station) { showToast("当前没有可分享的作品。"); return; }
+  const link = stationPageUrl(station);
   try {
-    await navigator.clipboard.writeText(link.href);
-    showToast("作品分享链接已复制。");
+    await navigator.clipboard.writeText(link);
+    showToast("作品详情页链接已复制。");
   } catch {
-    try { window.prompt("复制作品分享链接", link.href); }
-    catch { showToast(link.href); }
+    try { window.prompt("复制作品详情页链接", link); }
+    catch { showToast(link); }
   }
+}
+
+async function shareWork(station) {
+  await copyStationPage(station);
+}
+
+function openRequestedStation() {
+  const from = new URLSearchParams(window.location.search).get("from");
+  if (!from) return false;
+  document.body.classList.add("detail-page");
+  const station = state.stations.find((item) => item.id === from || String(item.topicId) === from);
+  if (!station) return false;
+  if (document.body.classList.contains("ticket-drawer-open") && currentStation()?.id === station.id) return true;
+  document.title = `${station.title} · SEE`;
+  selectStation(station.topicId);
+  return true;
 }
 
 function topicToStation(topic, index) {
@@ -579,9 +593,11 @@ function renderWorksAfterMerge() {
   safeRender("githubMap", renderMap);
   safeRender("githubDiscovery", renderDiscovery);
   safeRender("githubIntake", renderIntake);
+
   safeRender("githubTicket", renderTicket);
   safeRender("githubHealth", () => renderHealth(window.__seeSnapshot));
   safeRender("githubData", () => renderDataScreen(window.__seeSnapshot, window.SEE_INLINE_DIFF || null));
+  openRequestedStation();
 }
 
 async function loadGithubWorks(manual = false) {
@@ -639,7 +655,7 @@ async function loadGithubWorks(manual = false) {
 
 async function refreshLiveWorks(manual = false) {
   const status = $("#live-status");
-  const buttons = [$("#refresh-live"), $("#intake-sync")].filter(Boolean);
+  const buttons = [$("#intake-sync")].filter(Boolean);
   buttons.forEach((button) => { button.disabled = true; });
   try {
     const live = await collectLiveWorks();
@@ -655,6 +671,7 @@ async function refreshLiveWorks(manual = false) {
     safeRender("liveMap", renderMap);
     safeRender("liveDiscovery", renderDiscovery);
     safeRender("liveIntake", renderIntake);
+
     safeRender("liveTicket", renderTicket);
     safeRender("liveHealth", () => renderHealth(window.__seeSnapshot));
     safeRender("liveData", () => renderDataScreen(window.__seeSnapshot, window.SEE_INLINE_DIFF || null));
@@ -682,6 +699,57 @@ function markVisited(station) {
   if (!station) return;
   state.visited.add(station.topicId);
   saveVisited();
+}
+
+function refreshClaimedMapMarks() {
+  document.querySelectorAll("#line-map .mini-station").forEach((node) => {
+    node.classList.toggle("claimed", state.claimed.has(Number(node.dataset.topicId)));
+  });
+}
+
+function saveClaimed() {
+  try { localStorage.setItem(claimedKey, JSON.stringify([...state.claimed])); } catch { /* 隐私模式下仍允许继续浏览 */ }
+}
+
+// 认领瞬间的一次性反馈：岛上的灯亮一下，连到自己的那条线闪一下。
+function playClaimFx(topicId) {
+  const map = $("#line-map");
+  if (!map) return;
+  const node = map.querySelector(`.mini-station[data-topic-id="${topicId}"]`);
+  if (node) {
+    node.classList.remove("claim-flash");
+    void node.offsetWidth;
+    node.classList.add("claim-flash");
+    const clear = () => node.classList.remove("claim-flash");
+    node.addEventListener("animationend", clear, { once: true });
+    window.setTimeout(clear, 1200);
+  }
+  map.querySelectorAll(`.orbit-edge[data-from="${topicId}"], .orbit-edge[data-to="${topicId}"], .relation-link[data-from="${topicId}"], .relation-link[data-to="${topicId}"]`).forEach((edge) => {
+    edge.classList.remove("edge-flash");
+    void edge.offsetWidth;
+    edge.classList.add("edge-flash");
+    const clear = () => edge.classList.remove("edge-flash");
+    edge.addEventListener("animationend", clear, { once: true });
+    window.setTimeout(clear, 1200);
+  });
+}
+
+function toggleClaim(station) {
+  if (!station) return;
+  const id = station.topicId;
+  const already = state.claimed.has(id);
+  const shortTitle = String(station.title || "").slice(0, 18);
+  if (already) {
+    state.claimed.delete(id);
+    showToast(`已取消「作者自述」认领：${shortTitle}`);
+  } else {
+    state.claimed.add(id);
+    showToast(`已点亮「作者自述」徽章：${shortTitle}`);
+    playClaimFx(id);
+  }
+  saveClaimed();
+  refreshClaimedMapMarks();
+  renderTicket();
 }
 
 function checkText(station) {
@@ -770,7 +838,7 @@ function renderTicketRelations(station) {
     edges
       .map(
         (edge, index) =>
-          `<li class="${index >= 3 ? "ticket-rel-extra" : ""}"><button type="button" data-rel-compare="${edge.other.topicId}"><b>NO. ${String(edge.other.seq).padStart(2, "0")}</b><span>${escapeHtml(compactTitle(edge.other.title, 20))}</span><em>${escapeHtml(edge.terms.slice(0, 4).join(" · ") || "词表未记录")}</em></button></li>`
+          `<li class="${index >= 3 ? "ticket-rel-extra" : ""}"><button type="button" data-rel-jump="${edge.other.topicId}"><b>NO. ${String(edge.other.seq).padStart(2, "0")}</b><span>${escapeHtml(compactTitle(edge.other.title, 20))}</span><em>${escapeHtml(edge.terms.slice(0, 4).join(" · ") || "词表未记录")}</em></button></li>`
       )
       .join("") +
     `</ul><small>这些作品的公开文本有相近用词。</small>`;
@@ -831,9 +899,17 @@ function renderTicket() {
     const u = station?.url || "";
     directLink.href = /^https?:\/\//i.test(u) ? u : FALLBACK;
   }
+  const claimBtn = $("#ticket-claim-button");
+  if (claimBtn) {
+    const claimed = state.claimed.has(station.topicId);
+    claimBtn.textContent = claimed ? "已认领 · 作者自述" : "我是作者";
+    claimBtn.classList.toggle("is-claimed", claimed);
+    claimBtn.setAttribute("aria-pressed", String(claimed));
+  }
   $("#action-hint").textContent = demo
     ? "打开公开体验入口；也可查看原帖来源。"
     : "当前作品暂无公开体验入口，可查看原帖来源。";
+  renderVisitTicketBenefit(station.topicId);
 }
 
 function renderProfileMedia(station) {
@@ -927,7 +1003,7 @@ function renderRelationMap() {
   const islandButtons = scene.nodes.map((node) => {
     const selected = node.selected;
     const label = labelHtml(node.label, node.labelExtraClass, node.labelTitle);
-    return `<button class="mini-station ${selected ? "current" : ""} ${node.visited ? "visited" : ""} ${node.tipPlace}" data-topic-id="${node.topicId}" style="--node-x:${node.leftPctText}%;--node-y:${node.topPctText}%;--hit-size:32px;--dot-size:${node.dotPx}px;--dot-core:${node.tone.core};--dot-glow:${node.tone.glow};--reveal-delay:${node.delayMs}ms" aria-label="${escapeHtml(node.ariaLabel)}" aria-pressed="${selected}" aria-current="${selected ? "true" : "false"}" type="button"><i class="node-dot" aria-hidden="true"></i>${label}</button>`;
+    return `<button class="mini-station ${selected ? "current" : ""} ${node.visited ? "visited" : ""} ${node.tipPlace}" data-topic-id="${node.topicId}" style="--node-x:${node.leftPctText}%;--node-y:${node.topPctText}%;--hit-size:32px;--dot-size:${node.dotPx}px;--dot-core:${node.tone.core};--dot-glow:${node.tone.glow};--reveal-delay:${node.delayMs}ms" aria-label="${escapeHtml(node.ariaLabel)}" aria-pressed="${selected}" aria-current="${selected ? "true" : "false"}" type="button"><i class="node-dot" aria-hidden="true"></i>${label}<span class="node-author-badge" aria-hidden="true">作者自述</span></button>`;
   });
 
   const relationTotal = scene.stats.relationTotal;
@@ -995,7 +1071,9 @@ function renderRelationMap() {
   // 静止态保持整张群岛可见：默认选中的站只用 .current 描边标出，不触发邻域聚焦。
   light(-1, false);
   applySearchHitHighlight();
+  refreshClaimedMapMarks();
   queueMapEntrance(map, "relation");
+  syncVisitLights();
   };
   mountMapBatches(
     map,
@@ -1029,7 +1107,7 @@ function renderOrbitMap(container, stations, options = {}) {
     const label = node.labelVisible ? labelHtml(node.label, node.labelExtraClass, node.labelTitle) : "";
     const buttonStyle = "--node-x:" + node.leftPctText + "%;--node-y:" + node.topPctText + "%;--hit-size:32px;--dot-size:" + node.dotPx + "px;--dot-core:" + node.tone.core + ";--dot-glow:" + node.tone.glow + ";--reveal-delay:" + node.delayMs + "ms";
     const badge = node.isDemo ? "<span class=\"node-demo-badge\">0 号示范</span>" : "";
-    return "<button class=\"" + classes + "\" type=\"button\" data-topic-id=\"" + node.topicId + "\" style=\"" + buttonStyle + "\" aria-label=\"" + escapeHtml(node.ariaLabel) + "\" aria-pressed=\"" + selected + "\" aria-current=\"" + (selected ? "true" : "false") + "\"><i class=\"node-dot\" aria-hidden=\"true\"></i>" + label + nodeListCopy(node.station) + badge + "</button>";
+    return "<button class=\"" + classes + "\" type=\"button\" data-topic-id=\"" + node.topicId + "\" style=\"" + buttonStyle + "\" aria-label=\"" + escapeHtml(node.ariaLabel) + "\" aria-pressed=\"" + selected + "\" aria-current=\"" + (selected ? "true" : "false") + "\"><i class=\"node-dot\" aria-hidden=\"true\"></i>" + label + nodeListCopy(node.station) + badge + "<span class=\"node-author-badge\" aria-hidden=\"true\">作者自述</span>" + "</button>";
   }).join("");
   const edgeHtml = scene.edges.map((edge) =>
     `<path class="orbit-edge tier-${edge.tier}" pathLength="1" data-lane="orbit" data-norm="${edge.normAttr}" data-score="${edge.scoreAttr}" data-terms="${escapeHtml(edge.termsText)}" data-from="${edge.fromTopicId}" data-to="${edge.toTopicId}" d="${edge.d}" style="${edge.styleText}"></path>`
@@ -1057,7 +1135,9 @@ function renderOrbitMap(container, stations, options = {}) {
   });
   if (selectedId != null) focusEdges(selectedId);
   applySearchHitHighlight();
+  refreshClaimedMapMarks();
   queueMapEntrance(container, "orbit");
+  syncVisitLights();
 }
 
 function renderMap() {
@@ -1117,6 +1197,24 @@ function renderRoute() {
   list.innerHTML = state.route.map((id) => `<li>${escapeHtml(map.get(id)?.title || `站点 ${id}`)}</li>`).join("");
 }
 
+function stationSourceCounts(stations) {
+  return stations.reduce((counts, station) => {
+    const key = station?.origin === "github-issue" || station?.origin === "self"
+      ? station.origin
+      : station?.source === "seed" ? "seed" : "forum-index";
+    counts[key] = (counts[key] || 0) + 1;
+    return counts;
+  }, {});
+}
+
+const STATION_SOURCE_LABELS = {
+  seed: "示范站",
+  "forum-index": "公开赛区快照",
+  "github-issue": "GitHub 投稿",
+  "self-submitted": "本机自荐",
+  self: "本机自荐"
+};
+
 function renderHealth(snapshot) {
   const total = state.stations.length;
   const officialMissing = state.stations.filter((station) => !station.officialTrack).length;
@@ -1132,20 +1230,8 @@ function renderHealth(snapshot) {
   const officialNote = officialMissing >= total
     ? `本次快照 ${total} 站的官方赛道字段都为空，因此不画官方赛道分布，也不替它们补分类。`
     : `本次快照有 ${officialMissing}/${total} 站的官方赛道字段为空，不画这些站的官方赛道分布，也不替它们补分类。`;
-  const sourceLabels = {
-    seed: "示范站",
-    "forum-index": "公开赛区快照",
-    "github-issue": "GitHub 投稿",
-    "self-submitted": "本机自荐",
-    self: "本机自荐"
-  };
-  const sourceCounts = state.stations.reduce((counts, station) => {
-    const key = station.origin === "github-issue" || station.origin === "self"
-      ? station.origin
-      : station.source === "seed" ? "seed" : "forum-index";
-    counts[key] = (counts[key] || 0) + 1;
-    return counts;
-  }, {});
+  const sourceLabels = STATION_SOURCE_LABELS;
+  const sourceCounts = stationSourceCounts(state.stations);
   const maxSource = Math.max(1, ...Object.values(sourceCounts));
   const sourceRows = Object.entries(sourceCounts).map(([key, count]) => `<div class="bar-row" title="数据来源：${escapeHtml(sourceLabels[key] || key)} ${count} 站"><span class="bar-label">${escapeHtml(sourceLabels[key] || key)}</span><div class="bar-track"><div class="bar-fill ${key === "github-issue" ? "yellow" : key === "self-submitted" || key === "self" ? "red" : key === "seed" ? "green" : "blue"}" style="width:${Math.max(3, count / maxSource * 100)}%"></div></div><span class="bar-value">${count}</span></div>`).join("");
   $("#track-bars").innerHTML = `<div class="bars-caption">数据来源分布</div>${sourceRows}<div class="bars-caption">官方赛道字段</div><p class="bars-note">${officialNote}</p><div class="bars-caption" title="仅按标题关键词观察，非官方赛道归类，可能有个别误判">标题关键词观察（非官方，可能有误判）</div>${prefixRows}${unknownRow}`;
@@ -1201,6 +1287,7 @@ function renderDataScreen(snapshot, diff) {
     return `<div class="data-kpi${warn ? " warn" : ""}"><h3>${escapeHtml(title)}<button class="data-info" type="button" aria-expanded="false" aria-label="口径说明：${escapeHtml(term.label)}" title="${escapeHtml(term.label)}：${escapeHtml(term.text)}" data-glossary="${glossKey}">i</button></h3><strong>${value}</strong><small>${note}</small><div class="data-glossary" role="note">${escapeHtml(term.text)}</div></div>`;
   };
   const githubIssueStations = state.stations.filter((station) => station.origin === "github-issue").length;
+  const sourceCounts = stationSourceCounts(state.stations);
   host.innerHTML = [
     card("公开作品 / indexed", String(indexed), `总站数 ${total}；公开赛区快照 ${sourceCounts["forum-index"] || 0} 站`, "indexed"),
     card("巡检可达 / linkOk", `${linkOk} / ${total}`, `巡检异常 ${linkBad} 站；可达只说明原帖能打开`, "linkOk"),
@@ -1232,7 +1319,6 @@ function selectStation(topicId) {
   loadProfile(selectedStation).then(() => {
     if (currentStation()?.topicId === selectedStation.topicId) renderTicket();
   });
-  markVisited(state.stations[index]);
   // 只就地更新选中态，不整图拆光重挂，保证连续点岛秒响应
   document.querySelectorAll("#line-map .mini-station").forEach((node) => {
     const active = Number(node.dataset.topicId) === topicId;
@@ -1264,7 +1350,7 @@ function jumpToStation() {
     return;
   }
   window.open(demo, "_blank", "noopener,noreferrer");
-  markVisited(station);
+  recordStationVisit(station.topicId, VISIT_COUNTER_KINDS.OUTBOUND, "experience");
   showToast("已打开原帖公开体验入口；SEE 未独立巡检此外链。");
 }
 
@@ -1273,8 +1359,8 @@ function jumpToSource() {
   if (!station?.url) return;
   const decision = decideJump(station.url, station.check, FALLBACK);
   if (decision.action === "open") {
-    markVisited(station);
     window.open(decision.url, "_blank", "noopener,noreferrer");
+    recordStationVisit(station.topicId, VISIT_COUNTER_KINDS.OUTBOUND, "source");
     showToast("原帖证据已打开。");
   } else {
     showToast(decision.message);
@@ -1368,8 +1454,6 @@ function applyIntake(entries) {
     { name: "renderIntake", fn: renderIntake },
     { name: "renderMap", fn: renderMap },
     { name: "renderDiscovery", fn: renderDiscovery },
-    { name: "renderComparePicker", fn: renderComparePicker },
-    { name: "renderCompareResult", fn: renderCompareResult },
     { name: "renderTicket", fn: renderTicket }
   ]);
   showToast(`已收录 ${added.length} 条，已在群岛里。`);
@@ -1381,14 +1465,12 @@ function removeIntake(topicId) {
   state.intake = (state.intake || []).filter((item) => Number(item.topicId) !== id);
   saveSubmissions(window.localStorage, state.intake);
   state.stations = state.stations.filter((station) => Number(station.topicId) !== id);
-  if (state.compareSelection.includes(id)) state.compareSelection = state.compareSelection.filter((item) => item !== id);
+
   if (currentStation() && Number(currentStation().topicId) === id) state.currentIndex = 0;
   renderAll([
     { name: "renderIntake", fn: renderIntake },
     { name: "renderMap", fn: renderMap },
     { name: "renderDiscovery", fn: renderDiscovery },
-    { name: "renderComparePicker", fn: renderComparePicker },
-    { name: "renderCompareResult", fn: renderCompareResult },
     { name: "renderTicket", fn: renderTicket }
   ]);
   showToast("已从本机群岛移除。");
@@ -1549,87 +1631,6 @@ function exportTicket() {
   const link = document.createElement("a"); link.download = `see-ticket-${station.topicId}.png`; link.href = canvas.toDataURL("image/png"); link.click(); showToast("复古车票分享图已导出。");
 }
 
-function selectedStations() {
-  const byId = stationById();
-  return state.compareSelection.map((id) => byId.get(id)).filter(Boolean);
-}
-
-const COMPARE_PAYLOAD_FIELDS = [
-  ["解决的问题", "problem"],
-  ["面向对象", "audience"],
-  ["交互形态", "interaction"],
-  ["使用门槛", "barrier"],
-  ["技术与部署", "technology"],
-  ["功能边界", "boundary"],
-  ["赛道字段（原帖采集）", "track"],
-  ["收录状态", "status"],
-  ["可达性巡检", "check"],
-  ["原帖发布时间", "publishedAt"],
-  ["公开体验入口", "experience"],
-  ["原始证据", "source"]
-];
-
-const COMPARE_RENDER_FIELDS = [
-  ["解决的问题", "problem"],
-  ["面向对象", "audience"],
-  ["交互形态", "interaction"],
-  ["使用门槛", "barrier"],
-  ["技术与部署", "technology"],
-  ["功能边界", "boundary"],
-  ["官方赛道字段", "officialTrack"],
-  ["标题关键词观察（非官方）", "titleTrack"],
-  ["收录状态", "status"],
-  ["可达性巡检", "check"],
-  ["原帖发布时间", "publishedAt"],
-  ["公开体验入口", "experience"],
-  ["原始证据", "source"]
-];
-
-function buildCompareRows(stations, fields) {
-  const result = buildComparison(
-    stations,
-    fields.map(([label, key]) => ({
-      label,
-      key,
-      getValue: (station) => compareValue(station, key)
-    }))
-  );
-  return result.ok ? result.rows : [];
-}
-
-function compareValue(station, key) {
-  if (key === "title") return station.title || "";
-  if (key === "track") return station.track || "";
-  if (key === "officialTrack") return station.officialTrack || "";
-  if (key === "titleTrack") return titlePrefixBucket(station.title) ? `${titlePrefixBucket(station.title)}（标题观察，非官方）` : "";
-  if (key === "status") return archiveStatus(station);
-  if (key === "check") return checkText(station);
-  if (key === "publishedAt") return station.publishedAt ? formatDate(station.publishedAt) : "";
-  if (key === "experience") return safeExternalUrl(experienceUrl(station)) || "";
-  if (key === "source") return safeExternalUrl(station.url) || "";
-  const raw = profileFor(station)[key];
-  return raw && raw !== NOT_STATED ? raw : "";
-}
-
-function comparePayload(stations = selectedStations()) {
-  const summaryFields = COMPARE_PAYLOAD_FIELDS.slice(0, 9);
-  const rows = buildCompareRows(stations, summaryFields);
-  const presentLabels = new Set(rows.map((row) => row.label));
-  return {
-    schemaVersion: 1,
-    kind: "see-comparison-ticket",
-    generatedAt: new Date().toISOString(),
-    snapshotGeneratedAt: window.__seeSnapshot?.generatedAt || null,
-    topicIds: stations.map((station) => station.topicId),
-    stations: stations.map((station) => ({ seq: station.seq, topicId: station.topicId, title: station.title, sourceUrl: safeExternalUrl(station.url), experienceUrl: experienceUrl(station), profile: profileFor(station), status: archiveStatus(station), check: station.check || null })),
-    comparison: {
-      same: rows.filter((row) => row.state === "same").map((row) => ({ label: row.label, value: row.values[0] })),
-      different: rows.filter((row) => row.state === "diff").map((row) => ({ label: row.label, values: row.values })),
-      omitted: summaryFields.map(([label]) => label).filter((label) => !presentLabels.has(label))
-    },
-    disclaimer: "结论只描述两边都有值的字段；字段留空的不参与比较。"
-  };
-}
 
 function computePublicDiff(summary, entries) {
   const result = {
@@ -1747,150 +1748,7 @@ function renderDiff(diff) {
   renderDiffEntries(diff, publicDiff);
 }
 
-function compareFilteredStations() {
-  const filter = state.compareFilter;
-  const query = filter.q.trim().toLowerCase();
-  const list = state.stations.filter((station) => {
-    if (filter.source !== "all") {
-      const actual = station.origin === "github-issue"
-        ? "github-issue"
-        : station.origin === "self" ? "self" : station.source === "seed" ? "seed" : "forum-index";
-      if (actual !== filter.source) return false;
-    }
-    if (filter.track !== "all" && titlePrefixBucket(station.title) !== filter.track) return false;
-    if (filter.check !== "all" && (station.check?.state || "unverified") !== filter.check) return false;
-    const edges = candidateEdgeCount(station);
-    if (filter.edges === "has" && edges <= 0) return false;
-    if (filter.edges === "none" && edges > 0) return false;
-    if (filter.experience !== "all" && experienceState(station) !== filter.experience) return false;
-    if (query) {
-      const haystack = `${station.title || ""} ${station.summary || ""}`.toLowerCase();
-      if (!haystack.includes(query)) return false;
-    }
-    return true;
-  });
-  return sortCompareStations(list);
-}
 
-function sortCompareStations(list) {
-  const result = [...list];
-  const collator = new Intl.Collator("zh-Hans-CN", { sensitivity: "base", numeric: true });
-  switch (state.compareSort) {
-    case "title":
-      result.sort((a, b) => collator.compare(a.title || "", b.title || ""));
-      break;
-    case "published":
-      result.sort((a, b) => (Date.parse(b.publishedAt || "") || -Infinity) - (Date.parse(a.publishedAt || "") || -Infinity));
-      break;
-    case "edges":
-      result.sort((a, b) => candidateEdgeCount(b) - candidateEdgeCount(a));
-      break;
-    default:
-      result.sort((a, b) => a.seq - b.seq);
-  }
-  return result;
-}
-
-// 选中站点按需预载档案：没有档案时对照只剩状态类三行，
-// 看着像「没内容」，实际是根本没去取。选中即取，取不到就留空行不显示。
-async function ensureSelectedProfiles() {
-  const queue = selectedStations().filter(
-    (station) => station && !station.profileLoaded && !station.profileMissing && station.profilePath
-  );
-  if (!queue.length) return;
-  await Promise.all(queue.map((station) => loadProfile(station).catch(() => {})));
-  renderCompareResult();
-  renderCompareTools();
-}
-
-async function ensureCompareProfiles() {
-  const queue = state.stations.filter((station) => !station.profileLoaded && !station.profileMissing && station.profilePath);
-  if (!queue.length) return;
-  state.compareProfileLoading = true;
-  renderCompareTools();
-  const pending = [...queue];
-  const workers = Array.from({ length: 6 }, async () => {
-    while (pending.length) {
-      const station = pending.shift();
-      try {
-        await loadProfile(station);
-      } catch { /* 单站失败按未判定处理，不伪造无入口 */ }
-    }
-  });
-  await Promise.all(workers);
-  state.compareProfileLoading = false;
-  renderCompare();
-}
-
-function buildOptionHtml(options, current) {
-  return options.map(([value, label]) => `<option value="${escapeHtml(value)}"${value === current ? " selected" : ""}>${escapeHtml(label)}</option>`).join("");
-}
-
-function buildFilterSelect(name, label, options, current) {
-  return `<label>${escapeHtml(label)}<select data-compare-filter="${escapeHtml(name)}" aria-label="${escapeHtml(label)}筛选">${buildOptionHtml(options, current)}</select></label>`;
-}
-
-function buildSortSelect(options, current) {
-  return `<label>排序<select id="compare-sort" aria-label="对照排序">${buildOptionHtml(options, current)}</select></label>`;
-}
-
-function buildCompareToolbarHtml() {
-  const filter = state.compareFilter;
-  const checkOptions = [["all", "全部"], ["ok", "可达"], ["unverified", "未巡检"], ["unreachable", "不可达"], ["timeout", "超时"], ["invalid", "无效"]];
-  const sourceOptions = [
-    ["all", "全部"],
-    ["forum-index", "公开赛区快照"],
-    ["github-issue", "GitHub 投稿"],
-    ["self", "本机自荐"],
-    ["seed", "示范站"]
-  ];
-  return `<div class="compare-toolbar"><input id="compare-search" class="compare-search" type="search" placeholder="搜索标题 / 摘要…" value="${escapeHtml(filter.q)}" autocomplete="off" aria-label="搜索要对照的作品"><div class="compare-selects">${buildFilterSelect("source", "数据来源", sourceOptions, filter.source)}${buildFilterSelect("track", "标题关键词（非官方）", [["all", "全部"], ...TITLE_TRACK_KEYS.map((key) => [key, key])], filter.track)}${buildFilterSelect("check", "巡检", checkOptions, filter.check)}${buildFilterSelect("edges", "候选边", [["all", "全部"], ["has", "有候选边"], ["none", "无候选边"]], filter.edges)}${buildFilterSelect("experience", "体验入口", [["all", "全部"], ["has", "有体验入口"], ["none", "无体验入口"]], filter.experience)}${buildSortSelect([["seq", "站序（默认）"], ["title", "标题（中文）"], ["published", "发布时间新→旧"], ["edges", "候选边多→少"]], state.compareSort)}</div><div class="compare-tool-meta"><span id="compare-filter-count"></span><span id="compare-exp-note"></span><span id="compare-selection-warn" class="compare-warn"></span></div></div>`;
-}
-
-function renderCompareTools(rebuild = false) {
-  const host = $("#compare-tools");
-  if (!host) return;
-  if (rebuild || !host.querySelector(".compare-toolbar")) host.innerHTML = buildCompareToolbarHtml();
-  const filtered = compareFilteredStations();
-  const countNode = $("#compare-filter-count");
-  if (countNode) countNode.textContent = `符合筛选 ${filtered.length} / ${state.stations.length} 站`;
-  const experienceNode = $("#compare-exp-note");
-  if (experienceNode) {
-    const loaded = state.stations.filter((station) => station.profileLoaded).length;
-    const total = state.stations.length;
-    experienceNode.textContent = state.compareProfileLoading
-      ? `正在读取档案…（${loaded}/${total}）`
-      : loaded >= total
-        ? `全部 ${total} 站的档案都已整理，体验入口按原帖公开链接判定。`
-        : `档案 ${loaded}/${total} 站已整理，其余只展示标题与原帖链接，不猜体验入口。`;
-  }
-  const warnNode = $("#compare-selection-warn");
-  if (warnNode) {
-    const filteredIds = new Set(filtered.map((station) => station.topicId));
-    const hidden = state.compareSelection.filter((id) => !filteredIds.has(id)).length;
-    warnNode.innerHTML = hidden
-      ? `已选 ${hidden} 站不在当前筛选，仍保留参与对照 <button type="button" class="link-button" data-compare-action="drop-hidden">移除这些已选</button>`
-      : "";
-  }
-}
-
-function renderComparePicker() {
-  const picker = $("#compare-picker");
-  if (!picker) return;
-  const filtered = compareFilteredStations();
-  const selected = new Set(state.compareSelection);
-  if (!filtered.length) {
-    picker.innerHTML = emptyState(EMPTY.filter);
-    applySearchHitHighlight();
-    return;
-  }
-  picker.innerHTML = filtered.map((station) => {
-    const experience = experienceState(station);
-    const experienceLabel = experience === "has" ? "有体验入口" : experience === "none" ? "无体验入口" : "体验未判定";
-    return `<label class="compare-option"><input type="checkbox" data-compare-id="${station.topicId}"${selected.has(station.topicId) ? " checked" : ""}><span><strong>${escapeHtml(station.title)}</strong><small>${["NO. " + String(station.seq).padStart(2, "0"), titlePrefixBucket(station.title), checkText(station), `候选边 ${candidateEdgeCount(station)}`, experienceLabel].filter(Boolean).join(" · ")}</small></span></label>`;
-  }).join("");
-  applySearchHitHighlight();
-}
 
 // 搜索命中：用 highlight.js 的邻域结果把命中的岛屿及一跳邻居标出来。
 function applySearchHitHighlight() {
@@ -1906,62 +1764,8 @@ function applySearchHitHighlight() {
     fromTopicId: Number(link.dataset.from),
     toTopicId: Number(link.dataset.to)
   }));
-  const highlighted = new Set(computeSearchHitIds(stations, state.compareFilter.q, linkEdges));
+  const highlighted = new Set(computeSearchHitIds(stations, state.searchQuery, linkEdges));
   nodes.forEach((node) => node.classList.toggle("search-hit", highlighted.has(Number(node.dataset.topicId))));
-}
-
-function compareCell(value, key, station) {
-  if (!value) return "<td></td>";
-  const shown = escapeHtml(truncateText(value, 70));
-  if ((key === "source" || key === "experience") && safeExternalUrl(value)) {
-    return `<td><a href="${FALLBACK}" data-see-topic-id="${station.topicId}" data-see-target="${escapeHtml(value)}" title="${escapeHtml(value)}">${shown}</a></td>`;
-  }
-  return `<td title="${escapeHtml(value)}">${shown}</td>`;
-}
-
-function renderCompareResult() {
-  const stations = selectedStations();
-  const countNode = $("#compare-count");
-  if (countNode) countNode.textContent = stations.length ? `已选 ${stations.length} / 3 站` : "选择 2～3 站";
-  const output = $("#compare-output");
-  if (!output) return;
-  if (stations.length < 2) {
-    output.innerHTML = '<p class="empty-state">请选择至少 2 站，生成并排对照。</p>';
-    $("#compare-meta").textContent = "";
-    return;
-  }
-  const rows = buildCompareRows(stations, COMPARE_RENDER_FIELDS);
-  // 只保留每张票都有值的字段；缺失字段整行不出现，不写占位。
-  if (!rows.length) {
-    output.innerHTML = `<p class="empty-state">这 ${stations.length} 站目前没有共同可对照的公开字段。换一组作品，或直接打开原帖查看。</p>`;
-    $("#compare-meta").textContent = `基于快照 ${window.__seeSnapshot?.generatedAt ? formatDate(window.__seeSnapshot.generatedAt) : "—"} 生成；已选 ${stations.length} 站。`;
-    return;
-  }
-  const keyByLabel = new Map(COMPARE_RENDER_FIELDS);
-  const headerCells = stations
-    .map((station) => `<th><span>NO. ${String(station.seq).padStart(2, "0")}</span>${escapeHtml(station.title)}</th>`)
-    .join("");
-  const bodyRows = rows
-    .map((row) => `<tr><th>${row.label}</th>${row.values.map((value, index) => compareCell(value, keyByLabel.get(row.label), stations[index])).join("")}</tr>`)
-    .join("");
-  const table = `<div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>观察维度</th>${headerCells}</tr></thead><tbody>${bodyRows}</tbody></table></div>`;
-  const basis = '<p class="compare-basis">对照口径：只列出这几站都有的公开字段，缺的字段不出现，也不替原帖补写；同标题关键词不等于同类作品。</p>';
-  const sameRows = rows.filter((row) => row.state === "same");
-  const diffRows = rows.filter((row) => row.state === "diff");
-  const same = sameRows.map((row) => `<b>${row.label}</b>：${escapeHtml(truncateText(row.values[0], 80))}`).join("；");
-  const different = diffRows.map((row) => `<b>${row.label}</b>：${row.values.map((value, index) => `NO.${String(stations[index].seq).padStart(2, "0")}=${escapeHtml(truncateText(value, 60))}`).join(" / ")}`).join("；");
-  const findings = [
-    same ? `<div><span>相同点</span><p>${same}</p></div>` : "",
-    different ? `<div><span>差异点</span><p>${different}</p></div>` : ""
-  ].join("");
-  output.innerHTML = `${basis}${table}${findings ? `<div class="compare-findings">${findings}</div>` : ""}`;
-  $("#compare-meta").textContent = `基于快照 ${window.__seeSnapshot?.generatedAt ? formatDate(window.__seeSnapshot.generatedAt) : "—"} 生成；共 ${state.stations.length} 站，已选 ${stations.length} 站；结论仅描述可观察字段，不代表质量排名。`;
-}
-
-function renderCompare() {
-  renderCompareTools();
-  renderComparePicker();
-  renderCompareResult();
 }
 
 function downloadJson(filename, value) {
@@ -1987,19 +1791,6 @@ function renderAll(views) {
   }
 }
 
-function exportCompare() {
-  const stations = selectedStations();
-  if (stations.length < 2) { showToast("请先选择至少 2 站。"); return; }
-  downloadJson(`see-compare-${stations.map((station) => station.topicId).join("-")}.json`, comparePayload(stations));
-  showToast("对照 JSON 已导出。");
-}
-
-function printCompare() {
-  if (selectedStations().length < 2) { showToast("请先选择至少 2 站。"); return; }
-  document.body.classList.add("print-compare");
-  window.print();
-  setTimeout(() => document.body.classList.remove("print-compare"), 500);
-}
 
 /* —— 开盲盒：页内抽签、本轮不重复、抽到的直接进观察舱 —— */
 const BLINDBOX_STORE_KEY = "see-blindbox-drawn";
@@ -2025,36 +1816,65 @@ function saveBlindboxDrawn() {
   } catch { /* 隐私模式下也能继续抽，只是不记忆 */ }
 }
 
+/* 揭晓彩带：6 片小色带用 CSS 变量驱动落点/延迟/颜色，一次性飘落 */
+const CONFETTI_TINTS = ["#e8c07a", "#f0d29a", "#8ab4e8", "#e8a0b4", "#b7e8a0"];
+
+function blindboxConfettiHtml() {
+  const rand = (min, max) => min + Math.random() * (max - min);
+  return Array.from({ length: 6 }, (_, index) => {
+    const style = [
+      `--dx:${Math.round((index - 2.5) * rand(28, 44))}px`,
+      `--dy:${Math.round(rand(120, 190))}px`,
+      `--spin:${Math.round(rand(-720, 720))}deg`,
+      `--delay:${rand(0.25, 0.55).toFixed(2)}s`,
+      `--dur:${rand(0.9, 1.4).toFixed(2)}s`,
+      `--tint:${CONFETTI_TINTS[index % CONFETTI_TINTS.length]}`
+    ].join(";");
+    return `<i class="blindbox-confetti" style="${style}"></i>`;
+  }).join("");
+}
+
 function renderBlindbox() {
   const host = $("#blindbox-result");
   const progress = $("#blindbox-progress");
   const total = blindboxCandidates().length;
-  if (progress) progress.textContent = blindboxProgress(state.blindboxDrawn.length, total);
-  const ticketBtn = $("#blindbox-ticket");
+  if (progress) {
+    progress.textContent = blindboxProgress(state.blindboxDrawn.length, total);
+    // 数字变化弹一下：先移除再强制 reflow，保证连抽时动画能重启
+    progress.classList.remove("is-bump");
+    void progress.offsetWidth;
+    progress.classList.add("is-bump");
+  }
   const sourceLink = $("#blindbox-source");
   const picked = state.blindboxCurrent;
   if (!host) return;
   if (!picked) {
     host.innerHTML = '<p class="blindbox-placeholder">还没开盒——按下面「开一盒」，让随机替你挑一件。</p>';
-    if (ticketBtn) ticketBtn.disabled = true;
     if (sourceLink) { sourceLink.hidden = true; sourceLink.removeAttribute("href"); }
     return;
   }
   const url = safeExternalUrl(picked.url);
   host.innerHTML = `
-    <article class="blindbox-card">
-      <div class="blindbox-card-top">
-        <span class="blindbox-seq">NO. ${String(picked.seq).padStart(2, "0")}</span>
-        <span class="blindbox-track">${escapeHtml(titlePrefixBucket(picked.title) || "标题未标赛道")}</span>
+    <div class="blindbox-reveal">
+      <article class="blindbox-card is-revealed">
+        <div class="blindbox-card-top">
+          <span class="blindbox-seq">NO. ${String(picked.seq).padStart(2, "0")}</span>
+          <span class="blindbox-track">${escapeHtml(titlePrefixBucket(picked.title) || "标题未标赛道")}</span>
+        </div>
+        <h3 class="blindbox-card-title">${escapeHtml(picked.title || `站点 ${picked.topicId}`)}</h3>
+        <p class="blindbox-card-summary">${escapeHtml(blindboxSummary(picked))}</p>
+        <div class="blindbox-card-meta">
+          <span>巡检：${escapeHtml(checkText(picked))}</span>
+          <span>在 SEE 被看见 ${visitCountFor(activeVisitStore(), picked.topicId).view} 次</span>
+          <span>${url ? "原帖可直达" : "原帖缺地址，只能在本页看"}</span>
+        </div>
+      </article>
+      <div class="blindbox-fx" aria-hidden="true">
+        <span class="blindbox-lid-fly"></span>
+        ${blindboxConfettiHtml()}
       </div>
-      <h3 class="blindbox-card-title">${escapeHtml(picked.title || `站点 ${picked.topicId}`)}</h3>
-      <p class="blindbox-card-summary">${escapeHtml(blindboxSummary(picked))}</p>
-      <div class="blindbox-card-meta">
-        <span>巡检：${escapeHtml(checkText(picked))}</span>
-        <span>${url ? "原帖可直达" : "原帖缺地址，只能在本页看"}</span>
-      </div>
-    </article>`;
-  if (ticketBtn) ticketBtn.disabled = false;
+    </div>`;
+
   if (sourceLink) {
     if (url) {
       sourceLink.href = url;
@@ -2066,30 +1886,65 @@ function renderBlindbox() {
   }
 }
 
+/* 开盒动画：摇盒 ~0.7s 后揭晓，期间防连点；「重开一轮」可随时取消 */
+let blindboxDrawTimer = null;
+
+function setBlindboxDrawButton(disabled) {
+  const drawBtn = $("#blindbox-draw");
+  if (!drawBtn) return;
+  drawBtn.disabled = disabled;
+  if (disabled) drawBtn.setAttribute("aria-busy", "true");
+  else drawBtn.removeAttribute("aria-busy");
+}
+
+function renderBlindboxDrawing() {
+  setBlindboxDrawButton(true);
+  const host = $("#blindbox-result");
+  if (!host) return;
+  host.innerHTML = `
+    <div class="blindbox-drawing" role="status">
+      <span class="blindbox-gift" aria-hidden="true"><span class="blindbox-gift-lid"></span><span class="blindbox-gift-body"></span></span>
+      <span class="blindbox-drawing-text">正在抽签——盒子里摇一摇…</span>
+    </div>`;
+}
+
 function drawBlindBox() {
-  const { picked, drawn, restarted, total } = pickNextBlindbox(state.stations, state.blindboxDrawn);
-  if (!picked) {
+  if (state.blindboxDrawing) return;
+  if (!blindboxPool(state.stations).length) {
     showToast("快照还没就绪，等页面读完再开盒。");
     return;
   }
-  state.blindboxDrawn = drawn;
-  state.blindboxCurrent = picked;
-  saveBlindboxDrawn();
-  renderBlindbox();
-  // 盲盒只把地图焦点和车票切到这一件，不抢着弹观察舱；想看详情再按「在观察舱里看」
-  suppressDrawerOnce = true;
-  selectStation(picked.topicId);
-  markVisited(picked);
-  const panel = $("#blindbox-panel");
-  if (panel && typeof panel.scrollIntoView === "function") {
-    const rect = panel.getBoundingClientRect();
-    const offscreen = rect.top < 0 || rect.bottom > window.innerHeight;
-    if (offscreen) panel.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
-  if (restarted) showToast(`这一轮 ${total} 件都抽过了，已经重新洗牌。`);
+  state.blindboxDrawing = true;
+  renderBlindboxDrawing();
+  blindboxDrawTimer = window.setTimeout(() => {
+    blindboxDrawTimer = null;
+    state.blindboxDrawing = false;
+    setBlindboxDrawButton(false);
+    const { picked, drawn, restarted, total } = pickNextBlindbox(state.stations, state.blindboxDrawn);
+    if (!picked) {
+      // 极端情况下池子变了（如数据刷新）——恢复可交互状态，不卡在摇盒占位
+      renderBlindbox();
+      return;
+    }
+    state.blindboxDrawn = drawn;
+    state.blindboxCurrent = picked;
+    saveBlindboxDrawn();
+    recordStationVisit(picked.topicId, VISIT_COUNTER_KINDS.VIEW, "blindbox");
+    renderBlindbox();
+    // 盲盒只把地图焦点和车票切到这一件，不抢着弹观察舱；想看详情再按「在观察舱里看」
+    suppressDrawerOnce = true;
+    selectStation(picked.topicId);
+    if (restarted) showToast(`这一轮 ${total} 件都抽过了，已经重新洗牌。`);
+  }, 700);
 }
 
 function resetBlindBox() {
+  if (blindboxDrawTimer) {
+    window.clearTimeout(blindboxDrawTimer);
+    blindboxDrawTimer = null;
+  }
+  state.blindboxDrawing = false;
+  setBlindboxDrawButton(false);
   state.blindboxDrawn = [];
   state.blindboxCurrent = null;
   saveBlindboxDrawn();
@@ -2124,10 +1979,194 @@ function openBlindBoxDirectUrl() {
   if (!url) return;
   // 必须在点击事件的同步调用栈里 window.open，避免被浏览器弹窗拦截
   window.open(url, "_blank", "noopener,noreferrer");
-  markVisited(picked);
   showToast("盲盒直达原帖：" + String(picked.title || "").slice(0, 20));
 }
+/* —— 站长「被看见」计数与群岛灯火：不排大小、不刺眼闪，盲盒等概率给小作品公平机会 —— */
+const VISIT_STORE_KEY = "see-visit-counter-v1";
+const VISIT_LIGHTS_KEY = "see-visit-lights-v1";
+const visitTracker = {
+  apiBase: resolveVisitCounterApiBase(),
+  localStore: loadLocalVisitStore(),
+  sharedStore: null,
+  sharedHealthy: false,
+  lightsEnabled: loadVisitLightsEnabled(),
+  recentHits: new Map(),
+  loadedShared: false
+};
+
+function resolveVisitCounterApiBase() {
+  try {
+    const param = new URLSearchParams(window.location.search).get("visitApi");
+    const fromParam = normalizeVisitApiUrl(param || "");
+    if (fromParam) return fromParam;
+  } catch { /* 忽略异常参数 */ }
+  const fromGlobal = normalizeVisitApiUrl(typeof window.SEE_VISIT_API === "string" ? window.SEE_VISIT_API : "");
+  if (fromGlobal) return fromGlobal;
+  const meta = document.querySelector('meta[name="see-visit-api"]');
+  return normalizeVisitApiUrl(meta ? meta.getAttribute("content") || "" : "");
+}
+
+function loadLocalVisitStore() {
+  try { return normalizeVisitCounterStore(JSON.parse(window.localStorage.getItem(VISIT_STORE_KEY) || "null")); }
+  catch { return normalizeVisitCounterStore(null); }
+}
+
+function saveLocalVisitStore() {
+  try { window.localStorage.setItem(VISIT_STORE_KEY, JSON.stringify(visitTracker.localStore)); } catch { /* 隐私模式仍可继续 */ }
+}
+
+function loadVisitLightsEnabled() {
+  try { return window.localStorage.getItem(VISIT_LIGHTS_KEY) !== "0"; } catch { return true; }
+}
+
+function activeVisitStore() {
+  return visitTracker.apiBase && visitTracker.sharedHealthy && visitTracker.sharedStore ? visitTracker.sharedStore : visitTracker.localStore;
+}
+
+function renderVisitTicketBenefit(topicId) {
+  const benefit = visitBenefitFor(activeVisitStore(), topicId);
+  const headline = $("#ticket-visit-headline");
+  const note = $("#ticket-visit-note");
+  if (headline) headline.textContent = benefit.headline;
+  if (note) note.textContent = benefit.note;
+}
+
+function renderVisitBenefitBar() {
+  const store = activeVisitStore();
+  const ids = state.stations.map((s) => Number(s.topicId)).filter((n) => Number.isSafeInteger(n) && n > 0);
+  const summary = summarizeVisitBenefits(store, ids);
+  const viewsEl = $("#visit-stat-views");
+  const outEl = $("#visit-stat-outbound");
+  const coveredEl = $("#visit-stat-covered");
+  if (viewsEl) viewsEl.textContent = String(summary.totalViews);
+  if (outEl) outEl.textContent = String(summary.totalOutbounds);
+  if (coveredEl) coveredEl.textContent = `${summary.seenWorks} / ${summary.totalWorks || ids.length}`;
+  const badge = $("#visit-mode-badge");
+  if (badge) {
+    const shared = Boolean(visitTracker.apiBase && visitTracker.sharedHealthy);
+    badge.dataset.mode = shared ? "shared" : "local";
+    badge.textContent = shared ? "共享计数 · 全站汇总" : (visitTracker.apiBase ? "接口暂离线 · 暂记本机" : "本机计数");
+    badge.title = shared ? "数字来自共享计数服务，接入同一接口的访客共同累计。" : "数字只记录在这台设备的浏览器里，不冒充全站流量。";
+  }
+  const toggle = $("#visit-light-toggle");
+  if (toggle) toggle.checked = visitTracker.lightsEnabled;
+  syncVisitLights();
+  if (currentStation()) renderVisitTicketBenefit(currentStation().topicId);
+}
+
+function syncVisitLights() {
+  const store = activeVisitStore();
+  document.querySelectorAll("#line-map .mini-station").forEach((node) => {
+    const id = Number(node.dataset.topicId);
+    const info = visitCountFor(store, id);
+    const warm = visitWarmthLevel(info.view);
+    node.dataset.visitViews = String(info.view);
+    node.dataset.visitOutbound = String(info.outbound);
+    for (let t = 0; t <= 4; t += 1) node.classList.remove(`visit-warm-${t}`);
+    node.classList.toggle("visit-warm-on", visitTracker.lightsEnabled);
+    if (visitTracker.lightsEnabled) node.classList.add(warm.className);
+    node.style.setProperty("--visit-warmth", visitTracker.lightsEnabled ? String(warm.warmth) : "0");
+  });
+}
+
+function pulseVisitIsland(topicId) {
+  const node = document.querySelector(`#line-map .mini-station[data-topic-id="${topicId}"]`);
+  if (!node) return;
+  node.classList.remove("visit-just-seen");
+  void node.offsetWidth;
+  node.classList.add("visit-just-seen");
+  window.setTimeout(() => node.classList.remove("visit-just-seen"), 2600);
+}
+
+function postVisitToSharedApi(topicId, kind) {
+  if (!visitTracker.apiBase) return;
+  try {
+    window.fetch(`${visitTracker.apiBase}/api/visits`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ topicId, kind }),
+      keepalive: true
+    }).then((res) => (res.ok ? res.json() : null)).then((data) => {
+      if (!data || data.ok === false) {
+        visitTracker.sharedHealthy = false;
+        renderVisitBenefitBar();
+        return;
+      }
+      visitTracker.sharedHealthy = true;
+      const base = visitTracker.sharedStore || normalizeVisitCounterStore(null);
+      visitTracker.sharedStore = withVisitCountEntry(base, topicId, { view: data.view, outbound: data.outbound });
+      renderVisitBenefitBar();
+    }).catch(() => {
+      visitTracker.sharedHealthy = false;
+      renderVisitBenefitBar();
+    });
+  } catch { /* 接口异常不影响本地浏览 */ }
+}
+
+function loadSharedVisitCounts() {
+  if (!visitTracker.apiBase || visitTracker.loadedShared) return;
+  visitTracker.loadedShared = true;
+  try {
+    window.fetch(`${visitTracker.apiBase}/api/visits`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.ok !== false) {
+          visitTracker.sharedStore = normalizeVisitCounterStore(data);
+          visitTracker.sharedHealthy = true;
+        } else {
+          visitTracker.sharedHealthy = false;
+        }
+        renderVisitBenefitBar();
+      })
+      .catch(() => { visitTracker.sharedHealthy = false; renderVisitBenefitBar(); });
+  } catch { /* 保持本机计数 */ }
+}
+
+function recordStationVisit(topicId, kind) {
+  const id = Number(topicId);
+  if (!Number.isSafeInteger(id) || id <= 0) return;
+  if (kind !== VISIT_COUNTER_KINDS.VIEW && kind !== VISIT_COUNTER_KINDS.OUTBOUND) return;
+  const now = Date.now();
+  const dedupeKey = `${kind}:${id}`;
+  const last = visitTracker.recentHits.get(dedupeKey) || 0;
+  if (now - last < 4000) return;
+  visitTracker.recentHits.set(dedupeKey, now);
+  const stamp = new Date(now).toISOString();
+  visitTracker.localStore = recordVisitEvent(visitTracker.localStore, id, kind, stamp);
+  saveLocalVisitStore();
+  if (visitTracker.apiBase) {
+    if (visitTracker.sharedHealthy && visitTracker.sharedStore) {
+      visitTracker.sharedStore = recordVisitEvent(visitTracker.sharedStore, id, kind, stamp);
+    }
+    postVisitToSharedApi(id, kind);
+  }
+  renderVisitBenefitBar();
+  if (kind === VISIT_COUNTER_KINDS.VIEW) pulseVisitIsland(id);
+}
+
 function bindEvents() {
+  document.querySelectorAll("[data-map-view]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const view = button.dataset.mapView;
+      if ((view !== "orbit" && view !== "relation") || state.mapView === view) return;
+      state.mapView = view;
+      document.querySelectorAll("[data-map-view]").forEach((item) => {
+        const selected = item.dataset.mapView === view;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-selected", String(selected));
+      });
+      renderMap();
+      $("#line-map")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    const relJump = event.target.closest?.("[data-rel-jump]");
+    if (relJump) {
+      const id = Number(relJump.dataset.relJump);
+      if (Number.isSafeInteger(id)) selectStation(id);
+    }
+  });
   const handleNodeKey = (event) => {
     if (!(event.target instanceof Element)) return;
     const node = event.target.closest(".mini-station");
@@ -2149,6 +2188,7 @@ function bindEvents() {
       const target = safeExternalUrl(mediaLink.dataset.seeMediaTarget);
       if (!target) { showToast("该媒体链接不是安全 HTTP(S) URL。"); return; }
       window.open(target, "_blank", "noopener,noreferrer");
+      recordStationVisit(Number(mediaLink.dataset.seeTopicId), VISIT_COUNTER_KINDS.OUTBOUND, "media");
       showToast("已打开原帖媒体/公开体验链接；SEE 未独立巡检此目标。");
       return;
     }
@@ -2158,6 +2198,7 @@ function bindEvents() {
     const station = stationById().get(Number(link.dataset.seeTopicId)) || currentStation();
     const rawTarget = link.dataset.seeMediaTarget || link.dataset.seeTarget;
     const decision = decideJump(rawTarget, station?.check, FALLBACK);
+    recordStationVisit(Number(link.dataset.seeTopicId), VISIT_COUNTER_KINDS.OUTBOUND, "source-link");
     if (decision.action === "open") window.open(decision.url, "_blank", "noopener,noreferrer");
     else window.location.href = decision.url;
   });
@@ -2186,12 +2227,15 @@ function bindEvents() {
   });
   $("#ride-button")?.addEventListener("click", jumpToStation);
   $("#ticket-source-button")?.addEventListener("click", jumpToSource);
-  $("#source-button-side")?.addEventListener("click", jumpToSource);
+  $("#ticket-page-button")?.addEventListener("click", () => { copyStationPage(); });
+  $("#ticket-claim-button")?.addEventListener("click", () => toggleClaim(currentStation()));
   $("#refresh-github")?.addEventListener("click", () => { loadGithubWorks(true); });
   $("#blindbox-reset")?.addEventListener("click", resetBlindBox);
-  $("#blindbox-ticket")?.addEventListener("click", () => {
-    if (!state.blindboxCurrent) return;
-    selectStation(state.blindboxCurrent.topicId);
+  $("#blindbox-source")?.addEventListener("click", () => { if (state.blindboxCurrent) recordStationVisit(state.blindboxCurrent.topicId, VISIT_COUNTER_KINDS.OUTBOUND, "blindbox-source"); });
+  $("#visit-light-toggle")?.addEventListener("change", (event) => {
+    visitTracker.lightsEnabled = Boolean(event.target.checked);
+    try { window.localStorage.setItem(VISIT_LIGHTS_KEY, visitTracker.lightsEnabled ? "1" : "0"); } catch { /* 忽略存储失败 */ }
+    syncVisitLights();
   });
   setupIntake();
   setupTerms();
@@ -2264,19 +2308,20 @@ async function boot() {
 
   // 群岛先出；当前站档案再按需补，避免首屏被档案请求挡住。
   safeRender("renderMap", renderMap);
+  safeRender("renderVisitBenefitBar", renderVisitBenefitBar);
+  loadSharedVisitCounts();
   safeRender("renderPassport", renderPassport);
   safeRender("renderDiscovery", renderDiscovery);
+
   state.blindboxDrawn = loadBlindboxDrawn();
   safeRender("renderBlindbox", renderBlindbox);
-  await loadProfile(currentStation());
   safeRender("renderTicket", renderTicket);
-  safeRender("markVisited", () => markVisited(currentStation()));
   safeRender("snapshotStatus", () => {
     const checkedTimes = state.stations.map((station) => station.lastCheckedAt).filter(Boolean).map((value) => new Date(value).getTime()).filter(Number.isFinite);
     const latestChecked = checkedTimes.length ? new Date(Math.max(...checkedTimes)).toISOString() : null;
     $("#snapshot-status").textContent = offlineSnapshot
       ? `离线快照 · ${snapshot.stats.total} 站 · 生成于 ${formatDate(snapshot.generatedAt)}`
-      : snapshot.degraded ? `沿用上一版快照：${snapshot.degradedReason}` : `${snapshot.stats.total} 站公开快照 · connected ${snapshot.stats.connected}（尚未核验）`;
+      : snapshot.degraded ? `沿用上一版快照：${snapshot.degradedReason}` : `${snapshot.stats.total} 站公开快照 · 已核实互链 ${snapshot.stats.connected}`;
     $("#snapshot-generated").textContent = formatDate(snapshot.generatedAt);
     $("#snapshot-scope").textContent = `公开赛区前 ${snapshot.source?.pagesFetched || 0} 页 · ${snapshot.stats?.total || 0} 站`;
     const patrolEntry = state.history?.entries?.at(-1);
@@ -2287,13 +2332,14 @@ async function boot() {
       ? `本次采集失败，当前沿用上一版正式索引：${snapshot.degradedReason}`
       : `这是 ${snapshot.stats.total} 站的公开快照，页面不会在浏览时临时抓取论坛${preview?.stations?.length ? `；另有 ${preview.stations.length} 站处于预览状态，未计入本次快照` : ""}。`;
   });
+  openRequestedStation();
   renderAll([
     { name: "renderIntake", fn: renderIntake },
     { name: "mountTermMarks", fn: mountTermMarks },
     { name: "renderTermsPanel", fn: renderTermsPanel }
   ]);
-  const scheduleLiveRefresh = window.requestIdleCallback || ((callback) => window.setTimeout(callback, 1200));
-  scheduleLiveRefresh(() => { refreshLiveWorks(false); });
+  const liveStatus = $("#live-status");
+  if (liveStatus) liveStatus.textContent = "点击“刷新公开作品”读取论坛公开主题";
   const scheduleGithubRefresh = window.requestIdleCallback || ((callback) => window.setTimeout(callback, 0));
   scheduleGithubRefresh(() => { loadGithubWorks(false); });
 

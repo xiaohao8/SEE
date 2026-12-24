@@ -31,17 +31,20 @@ function u16(value) { const buffer = Buffer.alloc(2); buffer.writeUInt16LE(value
 function u32(value) { const buffer = Buffer.alloc(4); buffer.writeUInt32LE(value >>> 0); return buffer; }
 function zipLocalHeader(name, data, stamp) {
   const nameBuffer = Buffer.from(name, "utf8");
+  // Local File Header 固定 30 字节：sig + version/flags/method/time/date + crc/sizes + name/extra。
+  // 之前多写了一个 u16(0)，导致 time/date/CRC/size 和文件名整体偏移 2 字节。
   return Buffer.concat([
     Buffer.from([0x50, 0x4b, 0x03, 0x04]),
-    u16(20), u16(0), u16(0), u16(0), u16(stamp.time), u16(stamp.date),
+    u16(20), u16(0), u16(0), u16(stamp.time), u16(stamp.date),
     u32(crc32(data)), u32(data.length), u32(data.length), u16(nameBuffer.length), u16(0), nameBuffer, data,
   ]);
 }
 function zipCentralHeader(name, data, stamp, offset) {
   const nameBuffer = Buffer.from(name, "utf8");
+  // Central Directory Header 固定 46 字节；relative offset 必须指向同名 Local Header 起点。
   return Buffer.concat([
     Buffer.from([0x50, 0x4b, 0x01, 0x02]),
-    u16(20), u16(20), u16(0), u16(0), u16(0), u16(stamp.time), u16(stamp.date),
+    u16(20), u16(20), u16(0), u16(0), u16(stamp.time), u16(stamp.date),
     u32(crc32(data)), u32(data.length), u32(data.length), u16(nameBuffer.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset), nameBuffer,
   ]);
 }

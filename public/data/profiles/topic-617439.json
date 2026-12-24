@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617439,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617439",
+  "sourceUpdatedAt": "2026-12-24T03:43:53.912Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "9d4406e1d5bb67d94d1c21f64bdaaf75571e4fc45733fbc43eb8a34d4a497992",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u3251678114754763",
+  "mediaStatus": {
+    "images": 25,
+    "videos": 1,
+    "experienceLinks": 0,
+    "sourceLinks": 26
+  },
+  "content": {
+    "text": "一、为什么要做一台看得见内部过程的计算机 在《计算机组成原理》和《操作系统》课上，我们很少有机会在实机上反复改变硬件配置、做对照实验。即使能在电脑上运行程序，屏幕上往往也只留下一个结果。 一个字符出现在屏幕上之前，CPU 执行了哪条指令？操作系统做了什么？数据经过了哪些部件？ 想亲眼看到这整个过程，很难。 为此，我做了「教学式计算机模拟器」。我用代码模拟了处理器、内存和外设，并在这套硬件模型上运行教学操作系统和应用程序。 这台模拟器最核心的设计，是把程序执行时的软件行为和硬件状态，放在一张可以交互、暂停和回看的整机图上。 点击某个字符对应的串口记录，就能回到它被写出的那一刻。此时点开处理器能查寄存器，切到软件视角能找到正在执行的代码。两幅画面指向同一时刻。 我是北京大学人工智能专业的研一学生，也是这台模拟器的第一个用户。我希望学这两门课的同学能带着一个问题走进机器，再拿着自己观察到的证据回答它。 二、把课本里的问题变成实验 打开浏览器，先看到一台可以旋转、可以点开的计算机。处理器、内存、磁盘、串口和显示器都能观察。小端 MIPS32 处理器运行教学内核和 11 个 C 示例，界面上的数值来自模拟器的执行记录。 01-整机首屏 1440×810 158 KB 同一个字符，能不能找到它出现的那一刻？ 运行「两路缓存冲突」，显示器上会出现 cache=88 。这里有两个 c。打开串口输出，点第一个 c，显示器上只有一个字母。再点第二个，屏幕上已经有了 cac 。 两次写入执行的是同一条指令，写出的也都是字节 0x63 。只看源码，很难区分你看到的是哪一次执行。回到各自的执行序号，再点开 CPU，就能对着当时的寄存器和代码逐步检查。 03-串口回看 1440×810 195 KB 04-处理器剖面 1440×810 237 KB 内存和磁盘中的数据是在哪一步改变的？ 点内存条，可以查看当前时刻的物理内存。再运行「文件写入与重读」，回到“写盘完成”那一步，点开磁盘的第 5 号扇区。和上一步逐字节对比，可以看见 8 个字节发生了变化。切到软件视角，继续追踪这次写入对应的内核代码。 07-写盘LBA5 1440×810 102 KB 不同配置的计算机对照实验 让两台计算机运行相同的程序，缓存总容量不变，缓存行变长，程序就会跑得更快吗？ 在「配置对照实验」中选择「等容量调整缓存行大小」。两台机器都使用 256 字节的两路组相联缓存，运行同一份“两路缓存冲突”程序。 观察项 A 机 B 机 缓存行大小 16 字节 32 字节 组数 8 4 缓存未命中次数 2,768 1,479 模拟周期数 144,689 144,689 程序输出 cache=88 cache=88 B 机少了 1,289 次缓存未命中，但两台机器的模拟周期数相同。在这个教学模型中，不能把少一次未命中直接折算成节省了多少时间。学生可以进入 B 机的处理器剖面核对缓存记录，再回到原机，继续看刚才停下的那一步。 05-双机对照结果 1440×810 93.8 KB 展开查看程序运行结果与 B 机缓存现场 02-运行到退出 1440×810 191 KB 06-B机缓存现场 1440×810 222 KB 三、体验方式 下载下方的 index.html ，用桌面浏览器打开即可离线实验，无需注册或安装。建议先用默认案例运行一次，再打开串口输出，试着找出两个 c 各自出现的时刻。 index.html (2.3 MB) 四、演示视频 全片约 1 分 55 秒。先看一个程序怎样在整机上运行，再切换软硬件视角。约 00:51 进入不同配置的计算机对照实验，最后回看磁盘写入，比较 PIO 和 DMA。 五、TRAE 实践过程 从空目录开始，先约定模块可替换的边界，再写 MIPS32 的 C 实现和客机内核，把整机编成 Wasm，最后做浏览器里的观察界面。每一步都先确认能被单独复现，再接到下一层。中间遇到真实故障：乘加指令结果不对、回看历史时字节读错、窄屏下文字遮挡。处理时先补能复现的失败回归，看它跑红，修完再跑绿；项目 Hook 只做快检，完整回归另外跑。代码与工程改动由 TRAE 执行；需求拆分、操作和独立复核有外部 AI 辅助，这是实际的分工。 01 从空目录确认需求 01-需求和空目录 1248×1305 229 KB 02 保存与恢复整机状态 02-整机状态恢复 1248×1102 276 KB Session ID 3251678114754763:a5c23853cf9d4797969514b26aae4ec6_6b2b7f6eb941c784207e1475.6b2b9d99b941c784207e3cc1.6b2b9d99b941c784207e3cc0:TRAE CN.3.4.38.no_sid.no_ppe.T(2026/12/23 02:08:25) 03 用 C 程序复现乘加指令错误 03-真实C指令修复 1248×1103 250 KB Session ID 3251678114754763:c4cd1e0ae8b442e2ad23e8c13520ddc3_6b2b7c5ab941c784207e11eb.6b2b89cab941c784207e2337.6b2b89cab941c784207e2336:TRAE CN.3.4.38.no_sid.no_ppe.T(2026/12/23 00:43:54) 04 验证 A/B 现场切换与返回 04-对照现场回归 854×827 110 KB Session ID 3251678114754763:877d3c6b77864c08ac5524bed5e41cc0_6b2bad27ed11dd5aaa5a4aba.6b2bb150ed11dd5aaa5a52c9.6b2bb150ed11dd5aaa5a52c8:TRAE CN.3.4.38.no_sid.no_ppe.T(2026/12/23 03:32:32) 05 核对内存字节来源与窄屏交互 05-内存探查与窄屏 854×949 113 KB Session ID 3251678114754763:cea3cfea79b24ceebd4b62c037ea9840_6b2b8818b941c784207e2154.6b2bc10eed11dd5aaa5a6392.6b2bc10eed11dd5aaa5a6391:TRAE CN.3.4.38.no_sid.no_ppe.T(2026/12/23 04:39:42)",
+    "excerpt": "一、为什么要做一台看得见内部过程的计算机 在《计算机组成原理》和《操作系统》课上，我们很少有机会在实机上反复改变硬件配置、做对照实验。即使能在电脑上运行程序，屏幕上往往也只留下一个结果。 一个字符出现在屏幕上之前，CPU 执行了哪条指令？操作系统做了什么？数据经过了哪些部件？ 想亲眼看到这整个过程，很难。 为此，我做了「教学式计算机模拟器」。我用代码模拟了处理器、内存和外设，并在这套硬件模型上运行教学操作系统和应用程序。 这台模拟器最核心的设计，是把程序执行时的软件行为和硬件状态，放在一张可以交互、暂停和回看的整机图上。 点击某个字符对应的串口记录，就能回到它被写出的那一刻。此时点开处理器能查寄存器，切到软件视角能找到正在执行的代…",
+    "title": "【学习科研】教学式计算机模拟器",
+    "postUrl": "https://forum.trae.cn/t/topic/617439"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/d/c/edcb63867dbfb0a127429c439ed5226061cc0ff8.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/d/c/edcb63867dbfb0a127429c439ed5226061cc0ff8_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/a/e/2aea69218f9301bb5d9658f1515f1549da8192de.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/a/e/2aea69218f9301bb5d9658f1515f1549da8192de_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/9/8/298657e03c78046d6690a28dd09a48654c46db44.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/9/8/298657e03c78046d6690a28dd09a48654c46db44_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/0/8/5084028d7d6d33982b7e4fa487afba5ea0962834.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/0/8/5084028d7d6d33982b7e4fa487afba5ea0962834_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/d/c/edc6134b7fddbdaffd205355dfe809bde46df882.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/d/c/edc6134b7fddbdaffd205355dfe809bde46df882_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/e/1/3e1e3b053b17bb8db0a08c92f2f964d79f89debb.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/e/1/3e1e3b053b17bb8db0a08c92f2f964d79f89debb_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/f/7/9f777b06929d1b50f64d0da8763ad71caa3e06a1.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/f/7/9f777b06929d1b50f64d0da8763ad71caa3e06a1_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/7/6/576774d71248ebcddbd528746d71325595d1a1b5.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/8/5/185623992e4299ff5ef6d188fd688222eed82899.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/8/5/185623992e4299ff5ef6d188fd688222eed82899_2_478x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/6/8/4687f6016121017cd422fb185d9908cf2250f11a.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/6/8/4687f6016121017cd422fb185d9908cf2250f11a_2_566x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/0/4/1041067e899d37cfa8bf2bdbd5a8171a77e48b34.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/0/4/1041067e899d37cfa8bf2bdbd5a8171a77e48b34_2_565x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/7/9/379e8e04c556d65f2f029f6021f15e9a0d033fea.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/7/9/379e8e04c556d65f2f029f6021f15e9a0d033fea_2_516x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/f/5/3f55978550fabaac6606d5a4646d609952bcaa6b.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/f/5/3f55978550fabaac6606d5a4646d609952bcaa6b_2_449x500.png"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/9/4/59492536daae0d4c67b9c293058245fe83eea20c.mp4"
+    ],
+    "experienceLinks": []
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617439",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

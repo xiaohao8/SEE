@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617463,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617463",
+  "sourceUpdatedAt": "2026-12-24T03:59:11.333Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "0b905f1111963abcd5b4c634dde82c22fba3a3d0bcacc760fbc546d4e4616982",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u1734349125858457",
+  "mediaStatus": {
+    "images": 32,
+    "videos": 0,
+    "experienceLinks": 1,
+    "sourceLinks": 33
+  },
+  "content": {
+    "text": "一、个人介绍 大家好，我是 应用物理学 专业的计算机小白，软件工程零经验，目前正在学习C++和Python为将来转行打好基础 ，我的参赛方向是 「 学习科研」 。 创作这个作品，灵感和动力来自于学校的大创课题——关于 α 粒子散射的相关实验研究。由于普通大学生条件有限，且为了推进大创进度，我精心打磨了这件作品。 做好这件作品，不只是为了参加Trae的比赛，更是想要尝试打通在AI的赋能的下普通人利用发达的生产工具高效完成目标任务的路径，在首次接触 α 粒子散射 的相关课题时，我就意识到一个可视化的仿真研究平台是帮助我快速入门的极其重要的工具。我曾问过我的导师，他说目前并没有相关的研究平台，这也再次坚定了我的决心。 为了确保实验数据的严谨性，我在导师的帮助下查阅了相关资料、收集了大量数据，并与GPT等AI工具进行了 多次、长时间 的对话，基本能够保证数据的真实性和可靠性。在页面优化部分，我与多个AI进行了大量沟通，目前仍在持续优化，如果有任何建议和意见欢迎在下方留言讨论 欢迎大家点击体验 https://37q17iao3t27c4kff5t.traesite.cn 二、产品简介 是什么 「α 探针 · 散射实验平台」是一个网页端的 可验收虚拟核物理实验室 ：把看不见的原子核散射过程，做成能调参、能验证、能存档、能出报告的交互实验。核心不只是“画一条漂亮轨迹”，而是 让解析解和自写数值解在同一屏上互相对表 。 面向谁 高中 / 大学物理学习者：把“卢瑟福散射”从一条公式变成一个能动手的实验。 物理教师：课堂演示 Z、E_k、b 三个参数如何改变散射角。 物理竞赛 / 大创课题：需要可复现参数快照与数据记录的场景。 功能清单与使用路径 具体功能 image 2544×1336 272 KB 实验台（2D 主视图） 调靶核电荷数 Z（1–92）、入射动能 E_k、瞄准距离 b（有符号），实时绘制双曲线轨迹；同屏给出 分析解与自写 RK4 数值解 两条结果与二者相对误差；读数面板给出散射角 θ、最近距离 r_min、偏心率 e；轨迹动画按真实物理时间分配（近核慢、远场快）。 image 1920×1008 163 KB 3D 圆锥台 单 b 圆锥 + Δb 双层圆锥（0–200 fm 可调，按 10 fm 切片、按 |b−b中心| 映射可见光谱）+ 探针半球 + 荧光落点；θ–b、角分布、dσ/dΩ（双对数）、σ(>θ)/Ω（归一化）四图联动；支持拖拽绕转、滚轮缩放、双击复位。 image 1920×1008 185 KB 参数扫描 固定 Z/E_k 扫 b，或固定 b 扫 Z，批量输出序列与图表。 image 1920×1008 176 KB 统计台 蒙特卡洛角分布、分层面均匀抽样、4σ 与 KS 双判据、多种子聚合，用来回答“小角度样本量够不够”这类真实实验问题。 image 1920×1008 219 KB 实验记录 → 报告全流程 一键保存参数快照与结果摘要，保存后物理载荷不可变（修改走“另存为新记录”），可把一条或多条记录汇总成报告并浏览器打印 / 导出。 image 1920×1008 119 KB 引导任务 “预测—实验—证据—判定—解释—报告”六步任务卡，把“先猜再验”的科研习惯固化成流程。 image 1920×1008 238 KB 平台使用说明 内置 12 步图文引导 + 60 秒真实录屏，新用户不用看文档也能上手。 image 1920×1008 207 KB image 1920×1008 189 KB 可用性细节 4 套背景色主题（默认白色，另有深色科研仪器风），所有仿真画布线条与标注跟随主题；320px–1280px 全视口无横向溢出；打印报告自动切浅色纸面。 物理核心与界面严格分离，配了 1200 项数值闸门测试 ；默认黄金基线下步数 645、散射角 75.6319°、系统偏差 1.0953%。另有高精度渐近能量档，实测散射角 76.3821°、系统偏差 0.1143%。改动物理代码必须先让这些闸门全绿。 配图建议 ：实验台主界面（含双轨互证读数）、3D 圆锥台四图联动、报告打印预览、统计台判据结果、引导说明页。 三、体验地址（已「一键部署」，公开可访问） 37q17iao3t27c4kff5t.traesite.cn α 探针 · 散射实验平台 α 探针 · 散射实验平台：可验证的卢瑟福散射实验室，解析解与自写 RK4 双轨互证。 打开后为 离线访客模式 ：所有计算在浏览器本地完成，实验记录 / 报告保存在你自己的浏览器本地存储里，刷新不丢；不上传、不联网请求后端。 说明：离线访客版为纯前端单文件形态，因此“分享链接 / 用户管理 / 导出物云端存档”等依赖服务端的能力会被明确提示为“离线不支持”，核心仿真、记录与报告打印全部可用。 建议体验路径 进「实验台」→ 把 b 从大到小拖，观察 θ 变大、r_min 变小 → 看两条曲线与相对误差。 点「保存实验」→ 切到「记录」→ 选两条记录生成报告 → 点打印预览。 进「3D 圆锥台」→ 打开 Δb 双层圆锥 → 看四图联动。 进「统计台」→ 跑一次，看 4σ 与 KS 判据结论。 四、TRAE 实践过程 开发流程 需求对齐与领域建模：先敲定“瞄准距离 / 特征长度 a / 最近距离 r_min / 散射角 θ”等术语的唯一含义与单位，写成术语表，避免后面全盘返工。 物理核心先行：把卢瑟福闭式解与自写 RK4 分离实现，再用闸门测试把默认基线的黄金值钉住（步数、散射角、系统偏差）。 三层架构落地：物理核心包 → 契约类型包 → 应用层，依赖严格单向，界面只消费读数不做物理。 界面迭代：2D 实验台 → 参数扫描 → 3D 圆锥台与四图联动 → 统计台 → 记录与报告闭环。 打磨与验收：主题背景色跟随仿真画布、响应式无横向溢出、打印报告浅色纸面、使用说明图文与录屏。 发布：用 TRAE 插件市场「一键部署」，产出公开可访问的体验链接。 关键任务 Session ID 在实际任务中，我将整个工作流程分成了约五个部分对话（需求对话、框架设计、功能设计、测试优化、一键部署） image 630×542 21.5 KB 1734349125858457:121d353b153847f0a30d6aa43562e0fd_6b220a2d4df9c9f6b813f86f.6b220a2d4df9c9f6b813f871.6b220a2d4df9c9f6b813f870:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/16 11:49:01) —— 本次部署任务所在会话 2. image 2560×1504 474 KB 1734349125858457:3031c23a0bd34243840978a99f9c5195_6b0a7017fb199bedf76c579d.6b0a7017fb199bedf76c579f.6b0a7017fb199bedf76c579e:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/11/28 14:09:27) 1734349125858457:ec7e958fa9f748fab6a659f232212848_6b0a7017fb199bedf76c579d.6b0a90b8fb199bedf76c57ce.6b0a90b8fb199bedf76c57cd:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/11/28 16:28:40) 1734349125858457:86d30764cd44452e94f538a9b374a464_6b0a7017fb199bedf76c579d.6b0a98a2fb199bedf76c5817.6b0a98a2fb199bedf76c5816:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/11/28 17:02:26) —— 上述三个对话是整个平台搭建文档设计的相关部分 image 2560×1504 484 KB 1734349125858457:163a6752e1d24535a625cc8d74e900d2_6b0bc101d605d43077ef62f1.6b0bc101d605d43077ef62f3.6b0bc101d605d43077ef62f2:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/11/29 14:06:57) 1734349125858457:a2a0fce3faf3471a9181d11626dab863_6b0bc101d605d43077ef62f1.6b0bd589d605d43077ef6356.6b0bd589d605d43077ef6355:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/11/29 15:34:34) 1734349125858457:3a92f8b812b74f1384bed32af332c124_6b0bc101d605d43077ef62f1.6b0bdd7fd605d43077ef6487.6b0bdd7fd605d43077ef6486:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/11/29 16:08:31) （由于我是分步进行项目建设，这里只给出第一步对话） —— 上述两个对话是具体方案和设计的一些交流过程 image 2560×1504 442 KB 1734349125858457:bcf1d9aacc4d4243a864f486bd6121d1_6b0d6f2df36216db8396a800.6b0d6f2df36216db8396a802.6b0d6f2df36216db8396a801:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/11/30 20:42:21) —— 这个对话及后续是初版测试 image 1920×1128 192 KB 1734349125858457:3042617d44c64456bc623c4ac8c19967_6b1f6c456f3a01eb15ee34b7.6b1f6c456f3a01eb15ee34b9.6b1f6c456f3a01eb15ee34b8:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/14 12:10:45) 1734349125858457:26ecef6f5d7949ad8c18dd02a118e45a_6b1f6c456f3a01eb15ee34b7.6b1ff1a06f3a01eb15ee3ca8.6b1ff1a06f3a01eb15ee3ca7:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/14 21:39:44) 1734349125858457:8bde04deecfd453fbe275bd1ecbe2e6f_6b2633b365e3ff15122c7ff9.6b2633b365e3ff15122c7ffb.6b2633b365e3ff15122c7ffa:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/19 15:35:15) —— 上述对话是对页面设计和具体功能的优化过程（部分截取） image 2560×1504 301 KB 1734349125858457:121d353b153847f0a30d6aa43562e0fd_6b220a2d4df9c9f6b813f86f.6b220a2d4df9c9f6b813f871.6b220a2d4df9c9f6b813f870:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/16 11:49:01) —— 这是“一键部署”的对话 坑和感悟 图形重绘用 ResizeObserver 同步触发会产生控制台告警，改成下一帧异步执行才干净。 轨迹“画得好看”和“算得准”是两件事：远场延长档只负责让轨迹看得见，绝不能参与读数计算，否则会污染基线。 3D 场景没有引入 WebGL，用 Canvas 2D 透视相机 + 拖拽绕转就到够用的程度，反而更稳、更轻。 打住，撇去上面没有用的AI总结，说点真实的： 这次接触trae后不禁感慨生产力发展之快，普通人也能在较短时间内创作一款突发奇想的软件，但在实际创作后我也发现，要想提供理想的页面呈现和交互体验需要数倍于写下原有想法的精力和时间，更需要你不断地去学习和了解新事物、新技能。我想当前计算机行业更加需要持续学习能力了。 写在最后 创作不易，目前作品在持续优化中，涉及到一些专业领域犯蠢的请多见谅。由于该平台主要体现物理专业知识，一些交互和表现体验可能不及预期，希望大家包涵，期待大家将自己的体验感受和宝贵建议写下来，作者将持续关注并完善！",
+    "excerpt": "一、个人介绍 大家好，我是 应用物理学 专业的计算机小白，软件工程零经验，目前正在学习C++和Python为将来转行打好基础 ，我的参赛方向是 「 学习科研」 。 创作这个作品，灵感和动力来自于学校的大创课题——关于 α 粒子散射的相关实验研究。由于普通大学生条件有限，且为了推进大创进度，我精心打磨了这件作品。 做好这件作品，不只是为了参加Trae的比赛，更是想要尝试打通在AI的赋能的下普通人利用发达的生产工具高效完成目标任务的路径，在首次接触 α 粒子散射 的相关课题时，我就意识到一个可视化的仿真研究平台是帮助我快速入门的极其重要的工具。我曾问过我的导师，他说目前并没有相关的研究平台，这也再次坚定了我的决心。 为了确保实验数据的…",
+    "title": "学习科研｜α 探针 · 卢瑟福散射实验平台",
+    "postUrl": "https://forum.trae.cn/t/topic/617463"
+  },
+  "media": {
+    "images": [
+      "https://forum.trae.cn/images/emoji/twitter/wink.png?v=15",
+      "https://forum.trae.cn/images/emoji/twitter/slightly_smiling_face.png?v=15",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/2/0/520d4df1f510b5d9a2673828ce41edb156e2b54b.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/2/0/520d4df1f510b5d9a2673828ce41edb156e2b54b_2_690x362.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/8/3/e83c5f35412eb03fb146b75cb533fe44b4b3763b.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/8/3/e83c5f35412eb03fb146b75cb533fe44b4b3763b_2_690x362.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/7/c/f7ca31be38f21e0e23dc8fac29631207c5094f67.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/7/c/f7ca31be38f21e0e23dc8fac29631207c5094f67_2_690x362.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/f/5/9f5f48ecf08390e7192cdb794e86364060dada15.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/f/5/9f5f48ecf08390e7192cdb794e86364060dada15_2_690x362.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/b/3/7b3db21c578be0f712e493e496534472551cdbdb.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/b/3/7b3db21c578be0f712e493e496534472551cdbdb_2_690x362.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/b/4/cb435d13c939e15a0665570d6d3f71132607c6f1.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/b/4/cb435d13c939e15a0665570d6d3f71132607c6f1_2_690x362.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/e/4/9e4703f6c2f37efb37d77b11e526952b3e84b60f.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/e/4/9e4703f6c2f37efb37d77b11e526952b3e84b60f_2_690x362.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/b/1/5b169b1fc139ad56df5f8e792261f4c5934d8b82.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/b/1/5b169b1fc139ad56df5f8e792261f4c5934d8b82_2_690x362.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/7/8/178fdced6b388db93ecb873e345faad2a8dea718.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/7/8/178fdced6b388db93ecb873e345faad2a8dea718_2_690x362.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/4/2/842a85e039360f0197c67daa26d80dfd4cc45c24.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/c/7/5c7a4579e205f440c6d2e78071e44d077d0d1d22.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/c/7/5c7a4579e205f440c6d2e78071e44d077d0d1d22_2_690x405.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/c/5/cc545dba2b68df1a287cb6ae71c636166c2da346.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/c/5/cc545dba2b68df1a287cb6ae71c636166c2da346_2_690x405.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/8/4/d842a8f86e9b9730c75d34277757f451ffea0d6b.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/8/4/d842a8f86e9b9730c75d34277757f451ffea0d6b_2_690x405.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/7/a/c7a1ba7452bdaa6cba87c5ad50625eb29eecff13.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/7/a/c7a1ba7452bdaa6cba87c5ad50625eb29eecff13_2_690x405.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/5/3/c532c5bf84f0eaefe82e204e2dbc8bb589d44904.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/5/3/c532c5bf84f0eaefe82e204e2dbc8bb589d44904_2_690x405.png",
+      "https://forum.trae.cn/images/emoji/twitter/raised_back_of_hand.png?v=15"
+    ],
+    "videos": [],
+    "experienceLinks": [
+      "https://37q17iao3t27c4kff5t.traesite.cn"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617463",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

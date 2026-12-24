@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617436,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617436",
+  "sourceUpdatedAt": "2026-12-24T03:29:09.950Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "379150e33cdb4c911a1761ef5ce6dff97061cb5223039f6a07267debe2c024fe",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u2118099024745836",
+  "mediaStatus": {
+    "images": 22,
+    "videos": 1,
+    "experienceLinks": 1,
+    "sourceLinks": 24
+  },
+  "content": {
+    "text": "个人介绍 我是河北师范大学软件工程专业的一个大学生 这次的作品是根据我自己高中摸鱼的时候写的小说为基础进行制作的，用游戏的方式让我写的小说更直观的展现出来。所以这个游戏的文本量还是有点多的。 产品简介 这个游戏的玩法主要是用卡牌的形式进行对战，你需要消耗能量点去进行抽卡。你可以获得技能卡和效果卡，技能卡统一都是消耗两个能量点去使用，效果卡则是根据不同效果导致需要的能量点不同。技能卡是角色自带的卡牌，而每个角色都有一张必杀卡。但是必杀卡的使用是有条件的，必须要使童心值降低到一定额度后，而且童心点越低必杀卡的伤害越高。但是童心过低会使得随机一个角色对全场进行无差别攻击。大概就是失控的状态吧。 07-战斗行动槽 1920×1017 421 KB 战斗方面还有一个机制，就是骰子拼点。每次战斗都会触发拼点，点数大的一方本次战斗伤害会提升，点数小的伤害会削减。但有的效果牌使用会跳过拼点直接强制胜利，所以合理使用效果牌也是一种乐趣。 08-骰子拼点 2548×1360 183 KB 这是大厅界面，如图所示可以看到有五个功能，分别是主线，编队，商城，牌组和小矮人。商城功能需要通关第十二章才能解锁，而第十二章也是唯一一个没有战斗的关卡，主要为了给大家补充设定和引出下文用。商城里面只售卖六张效果卡，但这六张卡十分强大，包括强制拼点胜利和给对面挂上已有的所有的debuff。而小矮人界面则类似于收藏室，在一些章节关卡通关后会送一个小矮人，通关第十二关会凑齐所有小矮人，是一个收藏类的道具。而牌组的作用就是让大家可以直观的看到都有哪些boss，哪些小怪，哪些npc。以及所有效果卡和技能卡都在牌组里面展示 02-大厅 1920×1017 262 KB 这里是主线。一共有十四关，每一关的boss机制都不一样。每一关都是不同的童话故事，第一关是白雪公主，第二关是小红帽，第三关是睡美人，第四关是魔镜，第五关是卖火柴的小女孩，第六关是灰姑娘，第七关是丑小鸭，第八关是海的女儿，第九关是野兽与美女和青蛙王子，同时第九关里还有吸血鬼可以打，用来刷金币，第十关是长发公主，第十一关是匹诺曹，第十二关商城关是皇帝的新衣，第十三关是士兵与打火匣，第十四关是魔鬼的三根金发。 03-章节地图 1920×1017 275 KB 章节不同，内置关卡也不同，能够获得新角色的章节和最后两个章节都是内置两个小关。其他章节则是内置一小关。每关战斗结束后可以从随机三张效果卡里抽取一张，这就是效果卡的主要获得方式，特殊效果卡需要去商店购买 04-小关地图 1920×1017 442 KB 下面要讲的可以说是重点了。由于这个游戏是根据我写的小说改编的，所以在剧情上我肯定会比较上心。每一关我都写了关前剧情和关后剧情，那些只有一个内置关卡的章节剧情反而更长一些，因为要用一关去把故事讲明白。我没有使用ai进行写作，全程都是手打。一共写了21578个字，希望各位玩家可以玩的开心。 05-关前剧情 1920×1017 473 KB 这是编队界面。一共有八个可玩角色，不过开局各位只有一个白雪，其他角色需要章节的推动然后才能获得，在这里可以点击角色卡面看他们的技能效果。 06-编队 1920×1017 238 KB 而这里就是主界面，点击下方的进入森林就可以开始你们的冒险之旅了![01-标题页|690x365](upload://1byAaQEYLBkDZiUPG0bUidDDyXf.jpeg) 体验地址 ： https://37q7jr6c92sss280uyx.traesite.cn 演示视频 TRAE 实践过程 01-策划与玩法设计文档 1280×800 93.6 KB 04-云端存档后端 1280×800 100 KB 03-剧情库代码 1280×800 109 KB 02-战斗核心代码 1280×800 99.7 KB 6b0beb8f0baafc3069c0186b 6b126267d3bec7a5774ce878 6b24e4f7eee0627e713285cb TRAE开发过程.html (712.2 KB) 多的不说少的不唠，dark fairytale咱们这就开造！",
+    "excerpt": "个人介绍 我是河北师范大学软件工程专业的一个大学生 这次的作品是根据我自己高中摸鱼的时候写的小说为基础进行制作的，用游戏的方式让我写的小说更直观的展现出来。所以这个游戏的文本量还是有点多的。 产品简介 这个游戏的玩法主要是用卡牌的形式进行对战，你需要消耗能量点去进行抽卡。你可以获得技能卡和效果卡，技能卡统一都是消耗两个能量点去使用，效果卡则是根据不同效果导致需要的能量点不同。技能卡是角色自带的卡牌，而每个角色都有一张必杀卡。但是必杀卡的使用是有条件的，必须要使童心值降低到一定额度后，而且童心点越低必杀卡的伤害越高。但是童心过低会使得随机一个角色对全场进行无差别攻击。大概就是失控的状态吧。 07-战斗行动槽 1920×1017 42…",
+    "title": "dark fairytale 对经典童话故事的奇奇怪怪改编",
+    "postUrl": "https://forum.trae.cn/t/topic/617436"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/0/3/a03bb453f5b4b51753324bb53b4416b071fd6052.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/0/3/a03bb453f5b4b51753324bb53b4416b071fd6052_2_690x365.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/c/e/5cedcf8a2433d33897ae0b4944b93a92a65aa645.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/c/e/5cedcf8a2433d33897ae0b4944b93a92a65aa645_2_690x368.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/5/a/15a734d3cee5160812dd27bb5bbe6c4f99e754e5.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/5/a/15a734d3cee5160812dd27bb5bbe6c4f99e754e5_2_690x365.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/9/7/097df7c8765ec98435cd1f7a1a23ce702ed908b4.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/9/7/097df7c8765ec98435cd1f7a1a23ce702ed908b4_2_690x365.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/a/9/1a93a62678d62897d2d32681e2074ccb570a2974.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/a/9/1a93a62678d62897d2d32681e2074ccb570a2974_2_690x365.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/6/7/8676581718be2dd168793d013c86a9d6ab379d0e.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/6/7/8676581718be2dd168793d013c86a9d6ab379d0e_2_690x365.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/d/0/cd0034ca208cd152066765150248ef2c3810d6db.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/d/0/cd0034ca208cd152066765150248ef2c3810d6db_2_690x365.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/e/9/2e926cdc53d9eea2ccb031b8a19712d377ffda6e.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/e/9/2e926cdc53d9eea2ccb031b8a19712d377ffda6e_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/b/2/1b28bbdd994a54aa48fc812a1a67f2133065f41a.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/b/2/1b28bbdd994a54aa48fc812a1a67f2133065f41a_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/9/0/89083e9a9f1917e58fefb63e2f60eb669b235228.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/9/0/89083e9a9f1917e58fefb63e2f60eb669b235228_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/a/5/fa52cbdad04afd137ea83bdbde606607762a5a89.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/a/5/fa52cbdad04afd137ea83bdbde606607762a5a89_2_690x431.png"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/3/b/73bef65d59beab95fd260f96416c2e21c4656f8d.mp4"
+    ],
+    "experienceLinks": [
+      "https://37q7jr6c92sss280uyx.traesite.cn"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617436",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

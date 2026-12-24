@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-24T06:48:27.151Z",
+  "sourceCategoryUrl": "https://forum.trae.cn/c/45-category/45",
+  "previousTotal": 59,
+  "targetTotal": 100,
+  "pagesFetched": 4,
+  "added": [
+    {
+      "topicId": 617508,
+      "title": "老师，这一步我没跟上！我用 TRAE 做了大学生 AI 学习工作台「学委」来解决学生的痛点！",
+      "url": "https://forum.trae.cn/t/topic/617508",
+      "publishedAt": "2026-12-24T06:27:06.820Z"
+    },
+    {
+      "topicId": 617500,
+      "title": "社会公益2｜随身应急卡 SOS ID：把万一折进钱包",
+      "url": "https://forum.trae.cn/t/topic/617500",
+      "publishedAt": "2026-12-24T05:32:24.052Z"
+    },
+    {
+      "topicId": 617499,
+      "title": "校园生活｜宿舍小管家 DormMate：值日有人接，公摊算得清",
+      "url": "https://forum.trae.cn/t/topic/617499",
+      "publishedAt": "2026-12-24T05:30:31.010Z"
+    },
+    {
+      "topicId": 617498,
+      "title": "学习科研｜参考文献卡 RefCard：把 GB/T 7714 规则放进抽屉",
+      "url": "https://forum.trae.cn/t/topic/617498",
+      "publishedAt": "2026-12-24T05:18:20.488Z"
+    },
+    {
+      "topicId": 617497,
+      "title": "校园生活｜灵感试玩台——说一句话，让想法长成能玩的作品",
+      "url": "https://forum.trae.cn/t/topic/617497",
+      "publishedAt": "2026-12-24T05:14:13.676Z"
+    },
+    {
+      "topicId": 617496,
+      "title": "学习科研｜Ebbinghaus Bloom：把背单词的 8 天，种成一朵花",
+      "url": "https://forum.trae.cn/t/topic/617496",
+      "publishedAt": "2026-12-24T05:14:11.750Z"
+    },
+    {
+      "topicId": 617494,
+      "title": "《寸进》：每天只推进一小步，把目标、日记和情绪串成闭环",
+      "url": "https://forum.trae.cn/t/topic/617494",
+      "publishedAt": "2026-12-24T05:05:43.399Z"
+    },
+    {
+      "topicId": 617492,
+      "title": "赛博老中医|当传统中医遇上 Vibe Coding！《赛博老中医》以望闻问切四诊为核心框架，由中医药专业学生借助 TRAE 搭建。将抽象的中医理论转化为可交互的线上体验，搭配穴位跟练模块，兼顾科普与实操练习。不用复杂配置，打开网页就能体验数字化中医四诊，探索传统文化数字化创新的可能性。",
+      "url": "https://forum.trae.cn/t/topic/617492",
+      "publishedAt": "2026-12-24T05:05:39.661Z"
+    },
+    {
+      "topicId": 617491,
+      "title": "【AI硬件】第三块屏：别让旧手机旧平板在抽屉吃灰，放在哪儿就能变成哪儿的屏",
+      "url": "https://forum.trae.cn/t/topic/617491",
+      "publishedAt": "2026-12-24T05:05:37.876Z"
+    },
+    {
+      "topicId": 617489,
+      "title": "人间烟火巷：帮助游客和大学生找到特色美食！",
+      "url": "https://forum.trae.cn/t/topic/617489",
+      "publishedAt": "2026-12-24T05:05:33.734Z"
+    },
+    {
+      "topicId": 617488,
+      "title": "【学习科研】SceneMind · 让每一条视觉判断都可追溯的本地视觉问答系统",
+      "url": "https://forum.trae.cn/t/topic/617488",
+      "publishedAt": "2026-12-24T05:05:31.668Z"
+    },
+    {
+      "topicId": 617487,
+      "title": "学习科研赛道 + 申请作战室",
+      "url": "https://forum.trae.cn/t/topic/617487",
+      "publishedAt": "2026-12-24T05:05:29.894Z"
+    },
+    {
+      "topicId": 617485,
+      "title": "【校园生活】通知蒸馏：把群里的校园通知，蒸馏成今天要做的事",
+      "url": "https://forum.trae.cn/t/topic/617485",
+      "publishedAt": "2026-12-24T05:05:24.926Z"
+    },
+    {
+      "topicId": 617475,
+      "title": "学习科研｜指针小剧场：先猜后演",
+      "url": "https://forum.trae.cn/t/topic/617475",
+      "publishedAt": "2026-12-24T04:26:00.299Z"
+    },
+    {
+      "topicId": 617474,
+      "title": "【学习科研】FinStress 金融压力测试学习舱",
+      "url": "https://forum.trae.cn/t/topic/617474",
+      "publishedAt": "2026-12-24T04:25:56.207Z"
+    },
+    {
+      "topicId": 617473,
+      "title": "【学习科研】Orangecy：听歌才是记单词的最好方式！",
+      "url": "https://forum.trae.cn/t/topic/617473",
+      "publishedAt": "2026-12-24T04:25:54.629Z"
+    },
+    {
+      "topicId": 617472,
+      "title": "校园生活|智行通 · 智能火车票中转分析平台",
+      "url": "https://forum.trae.cn/t/topic/617472",
+      "publishedAt": "2026-12-24T04:25:53.255Z"
+    },
+    {
+      "topicId": 617470,
+      "title": "临床试验匹配公益项目",
+      "url": "https://forum.trae.cn/t/topic/617470",
+      "publishedAt": "2026-12-24T04:25:50.001Z"
+    },
+    {
+      "topicId": 617469,
+      "title": "【学习科研】机理工坊｜用 490 元给输送机提速，哪些零件可以留下？",
+      "url": "https://forum.trae.cn/t/topic/617469",
+      "publishedAt": "2026-12-24T04:25:47.382Z"
+    },
+    {
+      "topicId": 617466,
+      "title": "句子公式会说话",
+      "url": "https://forum.trae.cn/t/topic/617466",
+      "publishedAt": "2026-12-24T04:25:38.781Z"
+    },
+    {
+      "topicId": 617465,
+      "title": "校园生活|底色——在每次小纠结，给容易内耗的人一间私人小房间",
+      "url": "https://forum.trae.cn/t/topic/617465",
+      "publishedAt": "2026-12-24T04:25:36.306Z"
+    },
+    {
+      "topicId": 617463,
+      "title": "学习科研｜α 探针 · 卢瑟福散射实验平台",
+      "url": "https://forum.trae.cn/t/topic/617463",
+      "publishedAt": "2026-12-24T03:59:11.274Z"
+    },
+    {
+      "topicId": 617459,
+      "title": "校园心理树洞・情绪陪伴与匿名预警助手 —— 给不敢说出口的情绪一个匿名出口",
+      "url": "https://forum.trae.cn/t/topic/617459",
+      "publishedAt": "2026-12-24T03:58:59.562Z"
+    },
+    {
+      "topicId": 617458,
+      "title": "智序 MindFlow",
+      "url": "https://forum.trae.cn/t/topic/617458",
+      "publishedAt": "2026-12-24T03:58:56.690Z"
+    },
+    {
+      "topicId": 617456,
+      "title": "AgentTransfer：跨工具项目交接助手，换设备换工具都能接着开发。",
+      "url": "https://forum.trae.cn/t/topic/617456",
+      "publishedAt": "2026-12-24T03:58:53.103Z"
+    },
+    {
+      "topicId": 617455,
+      "title": "学习科研——造游学堂",
+      "url": "https://forum.trae.cn/t/topic/617455",
+      "publishedAt": "2026-12-24T03:58:51.389Z"
+    },
+    {
+      "topicId": 617453,
+      "title": "校园生活|宿舍归位——没人教怎么在宿舍安顿自己，于是我做了个空间与秩序助手",
+      "url": "https://forum.trae.cn/t/topic/617453",
+      "publishedAt": "2026-12-24T03:58:46.812Z"
+    },
+    {
+      "topicId": 617451,
+      "title": "校园生活 | 《遗忘之夏》—— 用一座会忘记你的岛，讲一段关于陪伴与放手的第一人称治愈游戏",
+      "url": "https://forum.trae.cn/t/topic/617451",
+      "publishedAt": "2026-12-24T03:45:25.965Z"
+    },
+    {
+      "topicId": 617450,
+      "title": "学习科研｜四级冲刺小助手 —— 一个 HTML 搞定的四级备考闭环",
+      "url": "https://forum.trae.cn/t/topic/617450",
+      "publishedAt": "2026-12-24T03:45:23.526Z"
+    },
+    {
+      "topicId": 617448,
+      "title": "学习科研｜MechVision 三向剖切实验室",
+      "url": "https://forum.trae.cn/t/topic/617448",
+      "publishedAt": "2026-12-24T03:42:34.652Z"
+    },
+    {
+      "topicId": 617447,
+      "title": "学习科研＋社会公益＋PhotoAI Studio 田野影像工作台",
+      "url": "https://forum.trae.cn/t/topic/617447",
+      "publishedAt": "2026-12-24T03:41:06.898Z"
+    },
+    {
+      "topicId": 617446,
+      "title": "学习科研｜PaperMD——论文转 Markdown，让 AI 阅读文献更省 Token",
+      "url": "https://forum.trae.cn/t/topic/617446",
+      "publishedAt": "2026-12-24T03:41:04.244Z"
+    },
+    {
+      "topicId": 617443,
+      "title": "学习科研｜FairSeat 公平席位：多一个名额，为什么我反而落选了？",
+      "url": "https://forum.trae.cn/t/topic/617443",
+      "publishedAt": "2026-12-24T03:29:27.360Z"
+    },
+    {
+      "topicId": 617442,
+      "title": "舍舍 SHE-SHE｜桌角那个替你收好今天的小东西 ：“收好今天”同时对应了心事邮局的“盖戳收好”，也对应自习舱的“收灯一格”，而且“小东西”比“AI 陪伴机器人”更有记忆点。",
+      "url": "https://forum.trae.cn/t/topic/617442",
+      "publishedAt": "2026-12-24T03:29:24.887Z"
+    },
+    {
+      "topicId": 617441,
+      "title": "花语人格·东方生辰花器造物馆",
+      "url": "https://forum.trae.cn/t/topic/617441",
+      "publishedAt": "2026-12-24T03:29:23.187Z"
+    },
+    {
+      "topicId": 617440,
+      "title": "学习科研｜小阶·可信解题：会读教材、会把计算验明白的工科学习助手",
+      "url": "https://forum.trae.cn/t/topic/617440",
+      "publishedAt": "2026-12-24T03:29:21.271Z"
+    },
+    {
+      "topicId": 617439,
+      "title": "【学习科研】教学式计算机模拟器",
+      "url": "https://forum.trae.cn/t/topic/617439",
+      "publishedAt": "2026-12-24T03:29:19.539Z"
+    },
+    {
+      "topicId": 617438,
+      "title": "校园生活：重要的事不会漏",
+      "url": "https://forum.trae.cn/t/topic/617438",
+      "publishedAt": "2026-12-24T03:29:16.828Z"
+    },
+    {
+      "topicId": 617437,
+      "title": "【校园生活】MoveRelay 搬搭子——校园搬运互助与智能调度平台",
+      "url": "https://forum.trae.cn/t/topic/617437",
+      "publishedAt": "2026-12-24T03:29:14.940Z"
+    },
+    {
+      "topicId": 617436,
+      "title": "dark fairytale 对经典童话故事的奇奇怪怪改编",
+      "url": "https://forum.trae.cn/t/topic/617436",
+      "publishedAt": "2026-12-24T03:29:09.917Z"
+    },
+    {
+      "topicId": 617434,
+      "title": "烬灯行者：八戒斩僵",
+      "url": "https://forum.trae.cn/t/topic/617434",
+      "publishedAt": "2026-12-24T03:24:01.518Z"
+    }
+  ]
+}

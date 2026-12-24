@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617488,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617488",
+  "sourceUpdatedAt": "2026-12-24T05:05:31.725Z",
+  "collectedAt": "2026-12-24T06:51:29.582Z",
+  "contentHash": "229882b1c13375a8af853d08eef1221141d9d2efd057fa52a1ca818b73e495eb",
+  "previousVersion": "2026-12-24T06:48:28.782Z",
+  "collectionStatus": "ok",
+  "author": "u3308902123844455",
+  "mediaStatus": {
+    "images": 13,
+    "videos": 1,
+    "experienceLinks": 0,
+    "sourceLinks": 14
+  },
+  "content": {
+    "text": "1. 个人介绍 学校+专业：同济大学 测绘工程 大家好，我是同济大学测绘工程专业的李彭辰。平时关注计算机视觉与多模态大模型，做这个作品的出发点很朴素：现在很多视觉问答系统只给答案，不说依据，用户分不清哪句是\"检测到的\"、哪句是\"猜出来的\"。在测绘与遥感的学习里，\"每个结论都要能追溯到观测依据\"是基本功，我想把这种习惯带进视觉问答。 我的第一个用户是我自己，以及一起做课程作业的同学：我们需要让模型描述一张图，但又必须知道它凭什么这么说。 这个作品从 2026 年 11 月起持续迭代，核心代码与文档在本地仓库中管理，全程用 AI 编程工具辅助完成；开发后期在 TRAE 中完成了后端测试核验、前端构建验证和提交材料整理三项关键工作（见第 5 节）。 2. 产品简介 是什么 ：SceneMind（图境）是一个本地部署的视觉问答系统：输入一张图片和问题，先做本地目标检测、几何场景图和结构化视觉上下文，再交给视觉语言模型回答，并逐条展示\"每个判断的依据是什么、哪些部分未被验证\"。形态：本地 Web 应用（FastAPI 后端 + React 前端）+ 单文件离线交互原型。 面向谁 ：需要\"可解释、可追溯\"视觉分析的场景——测绘/遥感课程作业、多模态模型评测、需要审计依据的图文分析场景；以及想直观理解\"视觉模型如何被证据约束\"的学生与开发者。 核心原则 ：证据优先（每条视觉断言必须绑定 Evidence）；失败关闭（无法验证时返回 unknown / unresolved ，不猜测通过）；请求隔离（证据注册表、分析 ID 均为请求级，不跨请求复用）。 功能清单与使用路径 ： 上传图片（VisionLab）→ 预处理统计（尺寸、亮度、对比度、边缘密度） 本地 YOLO 目标检测 → 置信度、边界框、推理耗时逐条列出 几何场景图（只含 left_of / above / near / overlaps / contains 五种几何关系，并反复标注\"几何关系不等于自然语言语义关系\"） 本地 RapidOCR 文本识别（标注为\"候选文本，未经核实\"） 结构化证据融合（fused / conflicted / unresolved / missing 分账） AI 助手提问 → 带证据的答案 + Claims 与逐条对齐校验（aligned / unknown 及原因） 场景对比（只给独立统计，不共享对象身份）、分析报告（可打印/另存 PDF，溯源信息随报告冻结）、历史（结构完整性 / 内容可用性 / 重放状态三个维度分开显示） 模型实验室与设置（明确标注哪些能力已接入、哪些未验证） 亮点 ：系统把\"诚实\"做进了产品结构——Mock 回答显示\"模拟（mock）“徽标；真实模型调用显示\"真实模型\"徽标 + 调用溯源（prompt 哈希、request/response 哈希、grant 授权记录）；OCR 标注\"未经核实”； evidence_complete=True 明确注明只表示\"已绑定证据处理完毕\"，不等于\"证据齐全或语义正确\"。 真实调用说明 ：原型中\"狗与长椅\"场景为 2026-12-23 的一次真实 VLM 调用回放（qwen3.8-omni-flash，经 HMAC 签名授权门禁调用 1 次，耗时 117.3 秒，4 条 claims 中 1 条 aligned、3 条 unknown）；其余两张图为 Mock 输出；全面真实模型验证尚未进行。 3. 体验地址 交互式 HTML 文件：见本帖附件 SceneMind-交互式原型.html （562 KB，单文件、零外部依赖、离线可打开）。双击或拖进 Chrome / Edge 即可体验，无需联网、无需启动后端。 原型包含 9 个页面：总览 / 视觉实验室 / 场景图 / AI 助手 / 场景对比 / 分析报告 / 历史 / 模型实验室 / 设置，内置 3 张真实图片（两只猫、书籍场景、狗与长椅）可切换体验。 完整后端版运行方式见附件 README.md （本地 scenemind-demo-start.ps1 一键启动，默认 Mock 模式、零外部调用）。 4. 演示视频 见本帖附件 SceneMind-演示视频.mp4 （4 分 31 秒，1440×900，含中文旁白与字幕）。内容为交互原型真实录屏：总览 → 预处理 → 目标检测 → 带文字场景 → 场景图 → 提问（真实模型单次调用回放）→ Claims 对齐校验与调用溯源 → Mock 对照 → 场景对比 → 分析报告 → 历史 → 模型实验室/设置 → 边界声明。 5. TRAE 实践过程 本项目在 TRAE 中完成了以下关键任务（原始对话均保留在 TRAE 客户端历史列表中，未删除）： 阶段 任务内容 Session ID 对应截图 1 后端测试运行与跳过项解释：执行 Evidence 契约、真实调用授权、History 兼容性专项测试（66 项全部通过）；全量后端测试 1194 项中 0 失败、29 项因 Windows 符号链接权限跳过（不计入 PASS），并逐类说明跳过原因 6b1cdd0d33eba94d3a56f4f9 见附件 01-会话1-后端测试-session1-backend-tests.png 2 前端构建验证：验证默认 PATH 下 npm 缺失导致命令提前失败（未进入编译阶段），补充将本机 Node 加入 PATH 后 npm run build 构建成功（退出码 0） 6b2bf4f8b84c7120634a62d6 见附件 02-会话2-前端构建-session2-frontend-build.png 3 提交材料整理：核对项目 Git 基线、Session ID 清单、截图清单与风险边界（R-01、R-11 保持 OPEN） 6b2bf5d3b84c7120634a632a 见附件 03-会话3-清单整理-session3-submission-readme.png 三张截图与详细说明打包在附件 SceneMind-TRAE会话证据包.zip 中（含 README.md 、 SessionID与截图清单.txt 、 附件-后端测试详细报告.md ）。 开发中的体会：把\"验证结果\"和\"风险状态\"分开记录很重要——测试全绿不等于风险关闭，跳过项要如实单列，不能计入通过。 6. 产品截图 （以下为交互式原型真实页面截图） proto-dashboard 1440×900 76 KB proto-vision-lab 1440×981 322 KB proto-assistant-real-p237 1440×4258 1.07 MB proto-scene-graph 1440×1345 359 KB proto-reports 1440×1355 85.3 KB proto-history 1440×900 63 KB 7. 诚实边界声明 检测、OCR、场景图为本地真实推理；VLM 仅\"狗与长椅\"场景为 1 次真实调用回放，其余为 Mock；全面真实模型验证尚未进行。 几何关系（ left_of 等）是检测框几何规则判定，不代表语义理解；高层语义关系（holding/wearing 等）未实现。 项目为本地部署，演示模式不发起任何外部网络请求；真实模型调用需逐次显式授权。 SceneMind-交互式原型.html (549.3 KB) SceneMind-TRAE会话证据包.zip (598.6 KB)",
+    "excerpt": "1. 个人介绍 学校+专业：同济大学 测绘工程 大家好，我是同济大学测绘工程专业的李彭辰。平时关注计算机视觉与多模态大模型，做这个作品的出发点很朴素：现在很多视觉问答系统只给答案，不说依据，用户分不清哪句是\"检测到的\"、哪句是\"猜出来的\"。在测绘与遥感的学习里，\"每个结论都要能追溯到观测依据\"是基本功，我想把这种习惯带进视觉问答。 我的第一个用户是我自己，以及一起做课程作业的同学：我们需要让模型描述一张图，但又必须知道它凭什么这么说。 这个作品从 2026 年 11 月起持续迭代，核心代码与文档在本地仓库中管理，全程用 AI 编程工具辅助完成；开发后期在 TRAE 中完成了后端测试核验、前端构建验证和提交材料整理三项关键工作（见第…",
+    "title": "【学习科研】SceneMind · 让每一条视觉判断都可追溯的本地视觉问答系统",
+    "postUrl": "https://forum.trae.cn/t/topic/617488"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/f/2/4f2e2cf061a0b1b8d70249c338d7ddb98232c9a6.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/f/2/4f2e2cf061a0b1b8d70249c338d7ddb98232c9a6_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/2/1/821cf7c43422f659743ad0e1702d2b270194b915.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/2/1/821cf7c43422f659743ad0e1702d2b270194b915_2_690x470.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/d/9/4d97034e85e81a99ca1afac603fa487827558143.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/d/9/4d97034e85e81a99ca1afac603fa487827558143_2_169x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/e/c/eec67db9e648e5bb245dad7818d2c66e50392cbf.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/e/c/eec67db9e648e5bb245dad7818d2c66e50392cbf_2_535x499.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/c/d/dcdfa4f8482fc497a1c0a3f51d355ff4065ab073.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/c/d/dcdfa4f8482fc497a1c0a3f51d355ff4065ab073_2_531x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/d/6/bd6c42393b6c34966eec5fc916c68bccb83c0304.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/d/6/bd6c42393b6c34966eec5fc916c68bccb83c0304_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/3/e/c3e2bf330c33ed253c1c7205e44f0a1200971c5b.jpeg"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/1/1/511b09992b7aec140b7f838171615cabb34654fc.mp4"
+    ],
+    "experienceLinks": []
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617488",
+    "collectedAt": "2026-12-24T06:51:29.582Z",
+    "method": "public-json-first-post"
+  }
+}

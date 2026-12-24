@@ -87,7 +87,8 @@ test("字段校验：占位词、省略号引文、对不上原文的引文一�
   assert.equal(checkField("problem", { value: "宿舍没电梯，搬宿舍来回跑", confidence: "strong", evidence: "这句话原文里没有" }, text).ok, false);
   assert.equal(checkField("problem", { value: "宿舍没电梯，搬宿舍来回跑", confidence: "strong", evidence: "我们宿舍没电梯" }, text).ok, true);
   assert.equal(checkField("problem", { value: "宿舍没电梯", confidence: "very-happy", evidence: "我们宿舍没电梯" }, text).ok, false);
-  assert.equal(checkField("barrier", { value: "需要联网", confidence: "strong", evidence: "我们宿舍没电梯" }, text).ok, false);
+  assert.equal(checkField("barrier", { value: "需要联网", confidence: "strong", evidence: "原文里根本没有这句" }, text).ok, false);
+  assert.equal(checkField("mood", { value: "有点焦虑", confidence: "strong", evidence: "我们宿舍没电梯" }, text).ok, false);
 });
 
 test("evidenceInText 忽略空白与全角差异，但不容忍改写", () => {
@@ -152,14 +153,14 @@ test("siteUrl 要么为空、要么是合法 http(s) 地址（不许写假地址
   assert.equal(raw, normalized, "siteUrl 应带尾斜杠，且与规范化结果一致");
 });
 
-test("档案缺口表与档案数据一致：236 格写入 220 格", async () => {
+test("档案缺口表与档案数据一致：354 格写入 296 格", async () => {
   const report = await buildGaps({ rootDir: root });
   assert.equal(report.stations, stations.length);
   assert.equal(report.total, stations.length * EXTRACTED_FIELD_KEYS.length);
-  assert.equal(report.written, 220, "写入格子数变了，先确认是重新抽取还是数据被误删");
+  assert.equal(report.written, 296, "写入格子数变了，先确认是重新抽取还是数据被误删");
   assert.equal(report.missing.length, report.total - report.written);
   const markdown = readFileSync(join(root, "docs/PROFILE_GAPS.md"), "utf8");
-  assert.match(markdown, /写入 220 格/, "docs/PROFILE_GAPS.md 没跟着数据更新，跑一次 npm run gaps");
+  assert.match(markdown, /写入 296 格/, "docs/PROFILE_GAPS.md 没跟着数据更新，跑一次 npm run gaps");
   assert.match(markdown, /616996/, "原帖已删除的站应出现在缺口表里");
 });
 
