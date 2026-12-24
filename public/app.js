@@ -41,7 +41,7 @@ const state = {
   mapView: "orbit",
   mapEntranceView: "",
   compareSelection: [],
-  compareFilter: { q: "", track: "all", check: "all", edges: "all", experience: "all" },
+  compareFilter: { q: "", source: "all", track: "all", check: "all", edges: "all", experience: "all" },
   compareSort: "seq",
   compareProfileLoading: false,
   visited: loadVisited(),
@@ -251,7 +251,8 @@ const TERMS = {
   diff: { label: "变化报告 / diff", text: "两次快照之间公开字段或证据的变化。只说明公开信息变了，不判断作品功能。" },
   passport: { label: "本机浏览记录", text: "只存在你这台设备的浏览器里，记录看过哪些作品，不会上传。" },
   correction: { label: "纠错 / 更新 / 移除请求", text: "在页面生成 JSON 供你留存；导出不等于已提交。" },
-  selfSubmit: { label: "自荐 / self-submitted", text: "这条是提交者自己填的，不是论坛快照抓的。来源地址由提交者提供，未经巡检。" }
+  selfSubmit: { label: "自荐 / self-submitted", text: "这条是提交者自己填的，不是论坛快照抓的。来源地址由提交者提供，未经巡检。" },
+  github: { label: "GitHub 投稿 / issues", text: "通过 GitHub Issue 提交并审核后进入公开索引；Issue 链接可回源核实。" }
 };
 
 const EMPTY = {
@@ -537,14 +538,17 @@ function updateSnapshotStats() {
 }
 
 function githubWorkToStation(work, index) {
-  const issueNumber = Number(work?.issue?.number ?? work?.number);
-  const title = String(work?.title || work?.issue?.title || "").trim();
-  const url = safeExternalUrl(work?.html_url || work?.issue?.html_url);
-  if (!Number.isSafeInteger(issueNumber) || issueNumber <= 0 || !title || !url) return null;
+  if (!work || typeof work !== "object" || work.valid === false) return null;
+  const issues = Array.isArray(work.issues) ? work.issues : [];
+  if (issues.some((issue) => ["DUPLICATE_ISSUE", "DUPLICATE_SOURCE_URL", "SNAPSHOT_URL_OVERLAP"].includes(issue?.code))) return null;
+  const issueNumber = Number(work.number ?? work.issue?.number);
+  const title = String(work.title || "").trim();
+  const issueUrl = safeExternalUrl(work.issueUrl || work.html_url);
+  const sourceUrl = safeExternalUrl(work.sourceUrl || work.url);
+  if (!Number.isSafeInteger(issueNumber) || issueNumber <= 0 || !title || !issueUrl || !sourceUrl) return null;
   const topicId = 900000000 + issueNumber;
-  const tags = Array.isArray(work.tags) ? work.tags.map((tag) => String(tag).trim()).filter(Boolean).slice(0, 8) : [];
+  const tags = Array.isArray(work.tags) ? work.tags.filter(Boolean).slice(0, 8) : [];
   return {
-    ...work,
     topicId,
     id: `github-issue-${issueNumber}`,
     seq: 100000 + index,
@@ -552,11 +556,12 @@ function githubWorkToStation(work, index) {
     summary: String(work.summary || "").trim(),
     author: String(work.author || "").trim(),
     tags,
-    url,
-    demoUrl: safeExternalUrl(work.demoUrl || work.experienceUrl) || "",
+    url: sourceUrl,
+    submissionUrl: issueUrl,
+    demoUrl: safeExternalUrl(work.demoUrl) || "",
     source: "github-issue",
     origin: "github-issue",
-    status: work.status || "indexed",
+    status: "indexed",
     indexStatus: "indexed",
     publishedAt: work.created_at || null,
     lastCheckedAt: work.updated_at || null,
@@ -588,14 +593,43 @@ async function loadGithubWorks(manual = false) {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (!Array.isArray(data?.works)) throw new Error("GitHub 索引格式无效");
-    const githubWorks = data.works.map(githubWorkToStation).filter(Boolean);
-    const githubIds = new Set(githubWorks.map((station) => station.topicId));
-    const existing = new Map(state.stations.map((station) => [station.topicId, station]));
-    const base = state.stations.filter((station) => station.source !== "github-issue" || githubIds.has(station.topicId));
-    const merged = [...base, ...githubWorks.map((station) => ({ ...existing.get(station.topicId), ...station }))];
+    const existingByUrl = new Map(
+      state.stations
+        .map((station) => [safeExternalUrl(station.url), station])
+        .filter(([url]) => Boolean(url))
+    );
+    const seenIds = new Set(state.stations.map((station) => Number(station.topicId)));
+    const seenUrls = new Set(existingByUrl.keys());
+    const githubStations = [];
+    let invalid = 0;
+    let duplicate = 0;
+    for (const raw of data.works) {
+      const station = githubWorkToStation(raw, githubStations.length);
+      if (!station) {
+        invalid += 1;
+        continue;
+      }
+      if (seenIds.has(station.topicId) || seenUrls.has(station.url)) {
+        duplicate += 1;
+        continue;
+      }
+      githubStations.push(station);
+      seenIds.add(station.topicId);
+      seenUrls.add(station.url);
+    }
+    const githubIds = new Set(githubStations.map((station) => station.topicId));
+    const base = state.stations.filter(
+      (station) => station.source !== "github-issue" || githubIds.has(Number(station.topicId))
+    );
+    const merged = [...base, ...githubStations];
     state.stations = mergeIntake(merged, state.intake || []).stations;
+    state.githubWorks = data;
     renderWorksAfterMerge();
-    if (status) status.textContent = `已从 GitHub 发现 ${githubWorks.length} 件作品`;
+    if (status) {
+      status.textContent = invalid || duplicate
+        ? `GitHub 有效投稿 ${githubStations.length} 件；无效 ${invalid} 件、重复 ${duplicate} 件未并入`
+        : `已从 GitHub 发现 ${githubStations.length} 件作品`;
+    }
   } catch {
     if (status) status.textContent = "GitHub 索引暂不可用，继续显示最近作品";
   } finally {
@@ -610,11 +644,12 @@ async function refreshLiveWorks(manual = false) {
   try {
     const live = await collectLiveWorks();
     const existing = stationById();
+    const previousGithubWorks = state.stations.filter((station) => station.source === "github-issue");
     const mergedLive = live.map((station) => {
       const previous = existing.get(station.topicId);
       return previous ? { ...station, ...previous, ...station, profile: previous.profile, profileLoaded: previous.profileLoaded, profilePath: previous.profilePath, track: previous.track, experience: previous.experience, experienceUrl: previous.experienceUrl, demoUrl: previous.demoUrl || station.demoUrl } : station;
     });
-    state.stations = mergeIntake(mergedLive, state.intake || []).stations;
+    state.stations = mergeIntake([...mergedLive, ...previousGithubWorks], state.intake || []).stations;
     if (state.currentIndex >= state.stations.length) state.currentIndex = 0;
     updateSnapshotStats();
     safeRender("liveMap", renderMap);
@@ -1091,11 +1126,29 @@ function renderHealth(snapshot) {
     prefixCounts.set(bucket, (prefixCounts.get(bucket) || 0) + 1);
   }
   const maxPrefix = Math.max(1, ...prefixCounts.values());
+  const unknownPrefix = prefixCounts.get("") || 0;
   const prefixRows = [...prefixCounts.entries()].filter(([label, count]) => label && count > 0).map(([label, count], index) => `<div class="bar-row" title="按标题关键词观察：${escapeHtml(label)} ${count} 站（非官方赛道字段）"><span class="bar-label">${escapeHtml(label)}</span><div class="bar-track"><div class="bar-fill ${["red", "blue", "green", "yellow"][index % 4]}" style="width:${Math.max(3, count / maxPrefix * 100)}%"></div></div><span class="bar-value">${count}</span></div>`).join("");
+  const unknownRow = unknownPrefix ? `<div class="bar-row" title="按标题关键词观察：未识别 ${unknownPrefix} 站（非官方赛道字段）"><span class="bar-label">未识别</span><div class="bar-track"><div class="bar-fill gray" style="width:${Math.max(3, unknownPrefix / maxPrefix * 100)}%"></div></div><span class="bar-value">${unknownPrefix}</span></div>` : "";
   const officialNote = officialMissing >= total
     ? `本次快照 ${total} 站的官方赛道字段都为空，因此不画官方赛道分布，也不替它们补分类。`
     : `本次快照有 ${officialMissing}/${total} 站的官方赛道字段为空，不画这些站的官方赛道分布，也不替它们补分类。`;
-  $("#track-bars").innerHTML = `<div class="bars-caption">官方赛道字段</div><p class="bars-note">${officialNote}</p><div class="bars-caption" title="仅按标题关键词观察，非官方赛道归类，可能有个别误判">标题关键词观察（非官方，可能有误判）</div>${prefixRows}`;
+  const sourceLabels = {
+    seed: "示范站",
+    "forum-index": "公开赛区快照",
+    "github-issue": "GitHub 投稿",
+    "self-submitted": "本机自荐",
+    self: "本机自荐"
+  };
+  const sourceCounts = state.stations.reduce((counts, station) => {
+    const key = station.origin === "github-issue" || station.origin === "self"
+      ? station.origin
+      : station.source === "seed" ? "seed" : "forum-index";
+    counts[key] = (counts[key] || 0) + 1;
+    return counts;
+  }, {});
+  const maxSource = Math.max(1, ...Object.values(sourceCounts));
+  const sourceRows = Object.entries(sourceCounts).map(([key, count]) => `<div class="bar-row" title="数据来源：${escapeHtml(sourceLabels[key] || key)} ${count} 站"><span class="bar-label">${escapeHtml(sourceLabels[key] || key)}</span><div class="bar-track"><div class="bar-fill ${key === "github-issue" ? "yellow" : key === "self-submitted" || key === "self" ? "red" : key === "seed" ? "green" : "blue"}" style="width:${Math.max(3, count / maxSource * 100)}%"></div></div><span class="bar-value">${count}</span></div>`).join("");
+  $("#track-bars").innerHTML = `<div class="bars-caption">数据来源分布</div>${sourceRows}<div class="bars-caption">官方赛道字段</div><p class="bars-note">${officialNote}</p><div class="bars-caption" title="仅按标题关键词观察，非官方赛道归类，可能有个别误判">标题关键词观察（非官方，可能有误判）</div>${prefixRows}${unknownRow}`;
   const labels = { ok: "可达", unverified: "未巡检", unreachable: "不可达", timeout: "巡检超时", invalid: "链接无效" };
   const states = ["ok", "unverified", "unreachable", "timeout", "invalid"].map((key) => ({ key, count: state.stations.filter((station) => (station.check?.state || "unverified") === key).length }));
   const maxCheck = Math.max(1, ...states.map((item) => item.count));
@@ -1147,11 +1200,13 @@ function renderDataScreen(snapshot, diff) {
     const term = TERMS[glossKey];
     return `<div class="data-kpi${warn ? " warn" : ""}"><h3>${escapeHtml(title)}<button class="data-info" type="button" aria-expanded="false" aria-label="口径说明：${escapeHtml(term.label)}" title="${escapeHtml(term.label)}：${escapeHtml(term.text)}" data-glossary="${glossKey}">i</button></h3><strong>${value}</strong><small>${note}</small><div class="data-glossary" role="note">${escapeHtml(term.text)}</div></div>`;
   };
+  const githubIssueStations = state.stations.filter((station) => station.origin === "github-issue").length;
   host.innerHTML = [
-    card("公开作品 / indexed", String(indexed), `总站数 ${total}，全部来自公开赛区帖`, "indexed"),
+    card("公开作品 / indexed", String(indexed), `总站数 ${total}；公开赛区快照 ${sourceCounts["forum-index"] || 0} 站`, "indexed"),
     card("巡检可达 / linkOk", `${linkOk} / ${total}`, `巡检异常 ${linkBad} 站；可达只说明原帖能打开`, "linkOk"),
     card("公开互链 / connected", String(connected), "仅显示已有公开证据的互链", "connected", true),
     card("相近文本线索 / edges", String(candidate), `人工核验 ${verified} 条；${directed} 条文本线索`, "similar"),
+    card("GitHub 投稿 / issues", String(githubIssueStations), `GitHub 索引 ${state.githubWorks?.works?.length || 0} 条；仅并入有效且去重后的投稿`, "github"),
     card("变化报告 / diff", diffValue, diffNote, "diff")
   ].join("");
   host.querySelectorAll(".data-info").forEach((button) => button.addEventListener("click", () => {
@@ -1696,6 +1751,12 @@ function compareFilteredStations() {
   const filter = state.compareFilter;
   const query = filter.q.trim().toLowerCase();
   const list = state.stations.filter((station) => {
+    if (filter.source !== "all") {
+      const actual = station.origin === "github-issue"
+        ? "github-issue"
+        : station.origin === "self" ? "self" : station.source === "seed" ? "seed" : "forum-index";
+      if (actual !== filter.source) return false;
+    }
     if (filter.track !== "all" && titlePrefixBucket(station.title) !== filter.track) return false;
     if (filter.check !== "all" && (station.check?.state || "unverified") !== filter.check) return false;
     const edges = candidateEdgeCount(station);
@@ -1776,7 +1837,14 @@ function buildSortSelect(options, current) {
 function buildCompareToolbarHtml() {
   const filter = state.compareFilter;
   const checkOptions = [["all", "全部"], ["ok", "可达"], ["unverified", "未巡检"], ["unreachable", "不可达"], ["timeout", "超时"], ["invalid", "无效"]];
-  return `<div class="compare-toolbar"><input id="compare-search" class="compare-search" type="search" placeholder="搜索标题 / 摘要…" value="${escapeHtml(filter.q)}" autocomplete="off" aria-label="搜索要对照的作品"><div class="compare-selects">${buildFilterSelect("track", "标题关键词（非官方）", [["all", "全部"], ...TITLE_TRACK_KEYS.map((key) => [key, key])], filter.track)}${buildFilterSelect("check", "巡检", checkOptions, filter.check)}${buildFilterSelect("edges", "候选边", [["all", "全部"], ["has", "有候选边"], ["none", "无候选边"]], filter.edges)}${buildFilterSelect("experience", "体验入口", [["all", "全部"], ["has", "有体验入口"], ["none", "无体验入口"]], filter.experience)}${buildSortSelect([["seq", "站序（默认）"], ["title", "标题（中文）"], ["published", "发布时间新→旧"], ["edges", "候选边多→少"]], state.compareSort)}</div><div class="compare-tool-meta"><span id="compare-filter-count"></span><span id="compare-exp-note"></span><span id="compare-selection-warn" class="compare-warn"></span></div></div>`;
+  const sourceOptions = [
+    ["all", "全部"],
+    ["forum-index", "公开赛区快照"],
+    ["github-issue", "GitHub 投稿"],
+    ["self", "本机自荐"],
+    ["seed", "示范站"]
+  ];
+  return `<div class="compare-toolbar"><input id="compare-search" class="compare-search" type="search" placeholder="搜索标题 / 摘要…" value="${escapeHtml(filter.q)}" autocomplete="off" aria-label="搜索要对照的作品"><div class="compare-selects">${buildFilterSelect("source", "数据来源", sourceOptions, filter.source)}${buildFilterSelect("track", "标题关键词（非官方）", [["all", "全部"], ...TITLE_TRACK_KEYS.map((key) => [key, key])], filter.track)}${buildFilterSelect("check", "巡检", checkOptions, filter.check)}${buildFilterSelect("edges", "候选边", [["all", "全部"], ["has", "有候选边"], ["none", "无候选边"]], filter.edges)}${buildFilterSelect("experience", "体验入口", [["all", "全部"], ["has", "有体验入口"], ["none", "无体验入口"]], filter.experience)}${buildSortSelect([["seq", "站序（默认）"], ["title", "标题（中文）"], ["published", "发布时间新→旧"], ["edges", "候选边多→少"]], state.compareSort)}</div><div class="compare-tool-meta"><span id="compare-filter-count"></span><span id="compare-exp-note"></span><span id="compare-selection-warn" class="compare-warn"></span></div></div>`;
 }
 
 function renderCompareTools(rebuild = false) {
