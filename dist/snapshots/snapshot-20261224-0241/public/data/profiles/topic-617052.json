@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617052,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617052",
+  "sourceUpdatedAt": "2026-12-23T11:14:41.816Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "be3d03368112c8d42ba4f231c4b781a38521fc8f1ae390ba3d0e917a420f55ae",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u1743142053488963",
+  "mediaStatus": {
+    "images": 18,
+    "videos": 0,
+    "experienceLinks": 2,
+    "sourceLinks": 20
+  },
+  "content": {
+    "text": "1. 个人介绍 我是一名数字经济专业的学生。学这个专业绕不开政策和宏观数据，但我发现身边同学获取这类信息主要靠商业平台热搜和短视频转述，标题夸张、口径经常失真，刷半天抓不住真正重要的变化。灵犀就是为了解决这个问题：回到一手源，用价值分排序，让人先看到可信、重要、可行动的信息。 2. 产品简介 别人刷热搜，灵犀读源头。 每天打开手机，政策、财经和行业动态扑面而来。真正稀缺的早已不是信息，而是可信的信息：标题越来越夸张，口径在一次次转述中失真，刷了半小时，依然不知道今天到底发生了什么、什么最重要、下一步该关注什么。 灵犀 LingXi 是一款以一手信源为核心的 AI 信息助手。它不做又一个信息瀑布，而想做每个人的 信息雷达 ：先回到源头，再判断价值，最后把复杂内容压缩成可以快速理解、随时核查的结论。灵犀的目标不是让人刷得更多，而是让人更快看到 可信、重要、可行动 的信息。 核心能力 一手源雷达：只让源头说话。 热点榜单优先直连中国政府网、国家统计局、中国人民银行、财政部、国家发展改革委、新华社、求是网等一手发布渠道，商业来源严格限量，并通过硬过滤挡住娱乐爆料和低价值内容。每条信息都保留来源标签，用户看到的不只是结论，还能知道它从哪里来。 六维价值引擎：不是按热度排，而是按价值排。 灵犀从相关性、可信度、影响面、持续性、可验证性和可行动性六个维度为信息评分，再分成重点池、观察池和丢弃池。热搜解决“什么最吵”，灵犀解决“什么最值得看”。 AI 解析分层：原文归原文，判断归判断。 点开任意一条信息，可以看到六维价值条形图、“为什么值得看”，以及与原文明确分开的 AI 解析：核心事实、关键要点、影响分析和后续跟踪。AI 不冒充原文，每一个判断都能回到一手来源核查。 视频理解：把长视频变成可检索的知识。 粘贴视频链接或分享文案后，灵犀可以提取链接、转写内容并生成结构化总结，给出核心结论、关键要点、章节时间戳和带时间标记的逐字稿。几十分钟的视频，不必从头拖进度条，重要原话也能随时回查。 可核查的对话 Agent：回答必须有依据。 用户可以直接追问“今日重点”“最新政策”“哪些值得优先看”。Agent 只基于榜单数据回答，每条结论都带信源标签和价值分，点击引用即可跳回详情；榜单之外没有依据时，它不会编造答案。 典型使用路径 早上打开灵犀，先看重点池，用几分钟掌握最重要的政策与数据变化；看到感兴趣的条目，点开详情核查原文和 AI 解析；遇到长视频，把链接丢进来拿结构化摘要；还想继续追问，就让对话 Agent 基于同一批可信信息继续回答。深色模式跟随系统并记住选择，白天夜晚都保持专注。 未来展望 接下来，灵犀将从“看懂一条信息”走向“看懂一个事件”：接入真实一手数据源，加入事件合并与多源交叉验证，让同一事件的不同来源互相印证；上线政策与数据日历，提前提醒 LPR、CPI、PMI、社融等关键发布时间；再结合个人关注主题，生成专属晨报、晚报和重要变化提醒。 更长远地，灵犀希望成为可信信息的证据链基础设施：每条结论都能追溯来源，每次判断都有价值依据，每一次追问都能回到原文。当 AI 生成内容越来越多，真正有价值的助手，不只是回答得更快，而是知道什么值得相信。 灵犀 LingXi：回到一手源，看可信、重要、可行动的信息。 3. 创作思路 很多同学获取政策与财经信息靠商业平台热搜和短视频转述，标题夸张、口径失真，越刷越焦虑却抓不住真正重要的变化。灵犀的思路是回到一手源：先用白名单信源和硬门槛挡住低价值内容，再用六维价值分排序，让用户先看到「可信、重要、可行动」的信息；视频则把几十分钟内容压缩成可核查的结构化摘要。目标不是让人刷得更多，而是更快做出判断。 4. 体验地址 灵犀 LingXi · 一手信源 AI 信息助手 5. 演示视频 https://v.douyin.com/tDgQvhjDajg/ 684c919ad0095f08724c419d115945cf 1920×1080 200 KB image 2266×1420 384 KB image 2244×1282 233 KB image 2168×1162 205 KB image 2738×1264 379 KB image 2726×1384 507 KB image 2744×1272 333 KB image 2762×1166 351 KB image 2702×1170 462 KB 关键sessionID：2143371860381882:no_trace_6b2a8530d176e25811a4db97.6b2a8530d176e25811a4db99.6b2a8530d176e25811a4db98:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/22 22:12:00) 2143371860381882:f3310baa571c4854867074e8c43c3893_6b2a8aacd176e25811a4dd70.6b2a8aacd176e25811a4dd75.6b2a8aacd176e25811a4dd74:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/22 22:35:24) 2143371860381882:2dda814e20fe4886be7f37957be1acdb_6b2a85a4d176e25811a4dbba.6b2a85a4d176e25811a4dbbf.6b2a85a4d176e25811a4dbbe:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/22 22:13:56) 2143371860381882:5591af379d5449b4b24531fd0fa02afb_6b2a85a4d176e25811a4dbba.6b2b80c0c73a85a7f6e619f6.6b2b80c0c73a85a7f6e619f5:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/23 16:05:20) 2143371860381882:ef4164c5fc154a2db0cd592dc07d4253_6b2a85a4d176e25811a4dbba.6b2b8f03c73a85a7f6e61bfe.6b2b8f03c73a85a7f6e61bfd:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/23 17:06:11) 也欢迎补充开发中的踩坑经历、解决方法和心得。",
+    "excerpt": "1. 个人介绍 我是一名数字经济专业的学生。学这个专业绕不开政策和宏观数据，但我发现身边同学获取这类信息主要靠商业平台热搜和短视频转述，标题夸张、口径经常失真，刷半天抓不住真正重要的变化。灵犀就是为了解决这个问题：回到一手源，用价值分排序，让人先看到可信、重要、可行动的信息。 2. 产品简介 别人刷热搜，灵犀读源头。 每天打开手机，政策、财经和行业动态扑面而来。真正稀缺的早已不是信息，而是可信的信息：标题越来越夸张，口径在一次次转述中失真，刷了半小时，依然不知道今天到底发生了什么、什么最重要、下一步该关注什么。 灵犀 LingXi 是一款以一手信源为核心的 AI 信息助手。它不做又一个信息瀑布，而想做每个人的 信息雷达 ：先回到源…",
+    "title": "学习科研：灵犀 LingXi：一手信源 AI 信息助手",
+    "postUrl": "https://forum.trae.cn/t/topic/617052"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/5/6/3562254cf36f01018b07e678ad1deab047895439.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/5/6/3562254cf36f01018b07e678ad1deab047895439_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/4/f/b4feccadc6f8720a2e8e0c3d5bbb1b3d0baf976a.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/4/f/b4feccadc6f8720a2e8e0c3d5bbb1b3d0baf976a_2_690x432.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/4/c/a4c0ce1062be4a1a5ce71a2af6b01db16cdb5b37.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/4/c/a4c0ce1062be4a1a5ce71a2af6b01db16cdb5b37_2_690x394.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/a/9/1a91982dbbc1826fcb6612065b3269ac17732b03.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/a/9/1a91982dbbc1826fcb6612065b3269ac17732b03_2_690x369.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/b/c/5bcfe3fef481f738646adc608351981df644b89b.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/b/c/5bcfe3fef481f738646adc608351981df644b89b_2_690x318.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/5/a/a5acaf8b45865aa23cec9a3d965142a68a5a6f07.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/5/a/a5acaf8b45865aa23cec9a3d965142a68a5a6f07_2_690x350.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/a/c/aac1f05019642928f80df52a6fdf5332c6f952d9.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/a/c/aac1f05019642928f80df52a6fdf5332c6f952d9_2_690x319.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/c/4/cc41b96d38f8449e8baf80d823bad26c00661b09.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/c/4/cc41b96d38f8449e8baf80d823bad26c00661b09_2_690x291.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/5/9/c594201e5f15445d91a8c62a2bb96de5eb1d0b0a.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/5/9/c594201e5f15445d91a8c62a2bb96de5eb1d0b0a_2_690x298.png"
+    ],
+    "videos": [],
+    "experienceLinks": [
+      "https://37rgx7kntg47qgzv59o.traesite.cn/",
+      "https://v.douyin.com/tDgQvhjDajg/"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617052",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "政策与宏观信息靠商业平台热搜和短视频转述，标题夸张、口径失真，刷半天抓不住重点",
+  "extraction": {
+    "problem": {
+      "confidence": "strong",
+      "evidence": "获取这类信息主要靠商业平台热搜和短视频转述，标题夸张、口径经常失真",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:19.522Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "粘贴视频链接或分享文案后，灵犀可以提取链接、转写内容并生成结构化总结",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:19.522Z"
+    }
+  },
+  "interaction": "先看重点池，点开详情核查原文与 AI 解析；粘贴视频链接拿结构化摘要，对话 Agent 基于榜单数据追问"
+}

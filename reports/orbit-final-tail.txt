@@ -1,0 +1,100 @@
+.network-panel .mini-station:hover span, .network-panel .mini-station:focus-visible span { opacity: 1; }
+.network-panel .mini-station.current { border-color: #fff; box-shadow: 0 0 0 5px rgba(121,96,214,.32), 0 0 34px rgba(121,96,214,.84), 0 0 64px rgba(98,214,232,.25); filter: brightness(1.23); }
+.network-panel .mini-station.hub { border-color: #f4d57a; box-shadow: 0 0 0 5px rgba(244,213,122,.18), 0 0 28px rgba(244,213,122,.55); }
+.network-panel .mini-station.hub:after { content: "0"; position: absolute; right: -7px; top: -8px; width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; background: #f4d57a; color: #11163c; font: 9px 'DM Mono'; }
+.network-panel .mini-station.visited { box-shadow: 0 0 0 3px rgba(121,96,214,.28), 0 0 20px rgba(121,96,214,.35); }
+.orbital-ring .station-dots .mini-station:nth-child(1) { --orbit-angle:0.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(2) { --orbit-angle:18.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(3) { --orbit-angle:36.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(4) { --orbit-angle:54.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(5) { --orbit-angle:72.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(6) { --orbit-angle:90.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(7) { --orbit-angle:108.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(8) { --orbit-angle:126.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(9) { --orbit-angle:144.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(10) { --orbit-angle:162.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(11) { --orbit-angle:180.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(12) { --orbit-angle:198.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(13) { --orbit-angle:216.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(14) { --orbit-angle:234.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(15) { --orbit-angle:252.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(16) { --orbit-angle:270.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(17) { --orbit-angle:288.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(18) { --orbit-angle:306.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(19) { --orbit-angle:324.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(20) { --orbit-angle:342.0000deg; --orbit-radius:150px; }
+.orbital-ring .station-dots .mini-station:nth-child(21) { --orbit-angle:0.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(22) { --orbit-angle:18.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(23) { --orbit-angle:36.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(24) { --orbit-angle:54.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(25) { --orbit-angle:72.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(26) { --orbit-angle:90.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(27) { --orbit-angle:108.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(28) { --orbit-angle:126.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(29) { --orbit-angle:144.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(30) { --orbit-angle:162.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(31) { --orbit-angle:180.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(32) { --orbit-angle:198.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(33) { --orbit-angle:216.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(34) { --orbit-angle:234.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(35) { --orbit-angle:252.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(36) { --orbit-angle:270.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(37) { --orbit-angle:288.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(38) { --orbit-angle:306.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(39) { --orbit-angle:324.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(40) { --orbit-angle:342.0000deg; --orbit-radius:245px; }
+.orbital-ring .station-dots .mini-station:nth-child(41) { --orbit-angle:0.0000deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(42) { --orbit-angle:18.9474deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(43) { --orbit-angle:37.8947deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(44) { --orbit-angle:56.8421deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(45) { --orbit-angle:75.7895deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(46) { --orbit-angle:94.7368deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(47) { --orbit-angle:113.6842deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(48) { --orbit-angle:132.6316deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(49) { --orbit-angle:151.5789deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(50) { --orbit-angle:170.5263deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(51) { --orbit-angle:189.4737deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(52) { --orbit-angle:208.4211deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(53) { --orbit-angle:227.3684deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(54) { --orbit-angle:246.3158deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(55) { --orbit-angle:265.2632deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(56) { --orbit-angle:284.2105deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(57) { --orbit-angle:303.1579deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(58) { --orbit-angle:322.1053deg; --orbit-radius:338px; }
+.orbital-ring .station-dots .mini-station:nth-child(59) { --orbit-angle:341.0526deg; --orbit-radius:338px; }
+.ride-grid { position: relative; z-index: 2; }
+.ticket-front, .ticket-back { background: linear-gradient(145deg, #101c45, #11163a); border-color: rgba(98,214,232,.38); box-shadow: 0 20px 60px rgba(0,0,0,.28); }
+.ticket-front:after, .ticket-back:after { color: rgba(98,214,232,.06); }
+.ticket-topline, .ticket-route small, .ticket-back small, .ticket-footer { color: var(--orbit-cyan); }
+.ticket-route h2, .ticket-back h3 { color: var(--orbit-ink); }
+.ticket-front p, .ticket-back p { color: var(--orbit-muted); }
+.ticket-footer, .archive-list, .archive-list div { border-color: rgba(105,137,226,.3); }
+.archive-list span { color: var(--orbit-muted); }
+.archive-list strong { color: var(--orbit-ink); }
+.primary-button { background: var(--orbit-cyan); border-color: var(--orbit-cyan); color: #07102d; }
+.primary-button:hover { background: #b9f4ff; }
+.mode-button.active { border-color: var(--orbit-cyan); background: rgba(98,214,232,.12); color: var(--orbit-cyan); }
+.discovery-panel, .compare-panel, .correction-panel { background: rgba(8,18,48,.82); }
+.discovery-card, .compare-option { background: rgba(17,31,76,.76); border-color: rgba(105,137,226,.32); }
+.discovery-card:hover, .discovery-card.active { border-color: var(--orbit-cyan); box-shadow: 0 0 24px rgba(98,214,232,.14); }
+.discovery-card h3, .compare-option strong { color: var(--orbit-ink); }
+.discovery-card p, .discovery-topline, .discovery-meta, .compare-option small, .compare-lede, .compare-meta { color: var(--orbit-muted); }
+.health-card { color: var(--orbit-muted); border-color: rgba(105,137,226,.3); }
+.bar-track { background: rgba(37,54,112,.72); }
+.pool-footer { color: var(--orbit-muted); }
+.pool-footer a { color: var(--orbit-cyan); }
+@keyframes orbital-dust { from { transform: translate3d(0,0,0) rotate(0deg); } to { transform: translate3d(2%, -1%, 0) rotate(2deg); } }
+@media (max-width: 800px) {
+  .network-panel { min-height: 0; }
+  .network-panel .line-map { min-height: 0; height: auto; overflow-x: auto; overflow-y: hidden; padding: 10px 0 24px; }
+  .network-panel .line-map:before, .network-panel .line-map:after, .orbit-core { display: none; }
+  .network-panel .line { min-height: 0; padding-top: 40px; }
+  .network-panel .line h3 { top: 8px; left: 0; transform: none; }
+  .network-panel .station-dots { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 12px; height: auto; min-width: 560px; }
+  .network-panel .mini-station { position: relative; inset: auto; width: 74px; height: 74px; min-width: 74px; min-height: 74px; transform: none; margin: auto; }
+  .network-panel .mini-station span { top: calc(100% + 5px); width: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .001ms !important; }
+}
+

@@ -1,0 +1,1 @@
+下一轮：投稿帖终稿校对。只写 docs/SUBMISSION_POST.md。五章齐全、体验地址待部署占位、截图清单、Session ID占位、诚实口径。立刻落地。

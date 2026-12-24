@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617040,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617040",
+  "sourceUpdatedAt": "2026-12-23T11:14:25.156Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "2e801945e92c28f031b69d832335111c36b9f9c2d97215af390d367dba68470d",
+  "previousVersion": "2026-12-23T14:46:43.262Z",
+  "collectionStatus": "ok",
+  "author": "u4018060400265003",
+  "mediaStatus": {
+    "images": 11,
+    "videos": 1,
+    "experienceLinks": 1,
+    "sourceLinks": 13
+  },
+  "content": {
+    "text": "1.个人介绍 学校+专业：汕头职业技术学院 开放补充：这是关与大学生每天吃什么的网页 2. 产品简介 是什么 ：纯前端网页 面向谁 ：大学生 功能 ：录入菜品 image 1348×1410 59.9 KB image 1417×1269 103 KB 推荐菜品 image 1582×1402 151 KB 转盘随机吃 image 1564×1306 139 KB 拍照功能（自己接api才能使用） image 1438×1330 73.7 KB 3. 体验地址： 37rhcaltpwy02dhrovt.traesite.cn 吃啥 · 菜品录入 4. 演示视频 5. TRAE 实践过程 4018060400265003:no_trace_6b2ba6e9abc6fd38231bed6f.6b2ba6e9abc6fd38231bed73.6b2ba6e9abc6fd38231bed72:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/23 18:48:09) 4018060400265003:no_trace_6b2ba6e9abc6fd38231bed6f.6b2ba6e9abc6fd38231bed75.6b2ba6e9abc6fd38231bed74:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/23 18:48:09) 4018060400265003:no_trace_6b2ba6e9abc6fd38231bed6f.6b2ba6e9abc6fd38231bed77.6b2ba6e9abc6fd38231bed76:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/23 18:48:09) 4018060400265003:no_trace_6b2ba6e9abc6fd38231bed6f.6b2ba6e9abc6fd38231bed7b.6b2ba6e9abc6fd38231bed7a:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/23 18:48:09) 4018060400265003:no_trace_6b2ba6e9abc6fd38231bed6f.6b2ba6e9abc6fd38231bed7d.6b2ba6e9abc6fd38231bed7c:TraeWork CN.3.4.43.no_sid.no_ppe.T(2026/12/23 18:48:09)",
+    "excerpt": "1.个人介绍 学校+专业：汕头职业技术学院 开放补充：这是关与大学生每天吃什么的网页 2. 产品简介 是什么 ：纯前端网页 面向谁 ：大学生 功能 ：录入菜品 image 1348×1410 59.9 KB image 1417×1269 103 KB 推荐菜品 image 1582×1402 151 KB 转盘随机吃 image 1564×1306 139 KB 拍照功能（自己接api才能使用） image 1438×1330 73.7 KB 3. 体验地址： 37rhcaltpwy02dhrovt.traesite.cn 吃啥 · 菜品录入 4. 演示视频 5. TRAE 实践过程 4018060400265003:no_tr…",
+    "title": "大学生今天吃什么",
+    "postUrl": "https://forum.trae.cn/t/topic/617040"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/2/8/2287dc82faff78828dbbcb17455a4be9192e519f.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/2/8/2287dc82faff78828dbbcb17455a4be9192e519f_2_478x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/a/3/3a37eb05372bb582f78509a70bc59ef1561dde62.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/a/3/3a37eb05372bb582f78509a70bc59ef1561dde62_2_558x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/d/c/bdcb7c91e3fc2a90902f9d54ce73bd19185b256c.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/d/c/bdcb7c91e3fc2a90902f9d54ce73bd19185b256c_2_564x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/2/e/32e1ca1f506154fab6e302c6497074b42f1bcf28.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/2/e/32e1ca1f506154fab6e302c6497074b42f1bcf28_2_598x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/3/8/c3825ec47bf9fa6de15d3ed0b56cc281485c5ab2.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/3/8/c3825ec47bf9fa6de15d3ed0b56cc281485c5ab2_2_540x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/b/d/6bdb6f010d5cec28a3c1d96ec72cc794ad1b37fe.jpeg"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/2/c/02c71810ed5b45f0ee7f122e42b42330a3647625.mp4"
+    ],
+    "experienceLinks": [
+      "https://37rhcaltpwy02dhrovt.traesite.cn"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617040",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "audience": "大学生",
+  "extraction": {
+    "audience": {
+      "confidence": "strong",
+      "evidence": "面向谁 ：大学生",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.850Z"
+    },
+    "interaction": {
+      "confidence": "weak",
+      "evidence": "转盘随机吃",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.850Z"
+    },
+    "technology": {
+      "confidence": "strong",
+      "evidence": "纯前端网页",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.850Z"
+    }
+  },
+  "interaction": "录入菜品、查看推荐菜品，也可转盘随机决定吃什么",
+  "technology": "纯前端网页；拍照功能需自行接入 API"
+}

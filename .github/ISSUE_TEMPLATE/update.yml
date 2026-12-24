@@ -1,0 +1,46 @@
+name: 更新作品或联系维护者
+description: 更新已收录作品的信息，或联系维护者处理公开索引事项
+title: "[更新] "
+labels:
+  - work-update
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交后由维护者审核。公开展示前会进入作品索引；此表单不会自动修改公开作品信息。
+        请不要提交密码、Token 或其他敏感信息。
+  - type: input
+    id: work-link
+    attributes:
+      label: 对应作品链接
+      description: 填写 SEE 中的作品原帖、GitHub Issue 或其他可核验公开链接
+      placeholder: https://...
+    validations:
+      required: true
+  - type: dropdown
+    id: request-type
+    attributes:
+      label: 请求类型
+      options:
+        - 更新作品信息
+        - 更正错误信息
+        - 联系维护者
+        - 请求移除作品
+    validations:
+      required: true
+  - type: textarea
+    id: request-details
+    attributes:
+      label: 说明
+      description: 说明希望更新、联系或处理的内容，并附上必要的公开证据
+      placeholder: 请描述需要处理的内容。
+    validations:
+      required: true
+  - type: input
+    id: contact-email
+    attributes:
+      label: 联系邮箱（可选）
+      description: 仅在你希望维护者通过邮箱回复时填写
+      placeholder: name@example.com
+    validations:
+      required: false

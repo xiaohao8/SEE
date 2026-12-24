@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "kind": "see-comparison-ticket",
+  "generatedAt": "2026-12-23T17:20:25.032Z",
+  "snapshotGeneratedAt": "2026-12-23T14:46:43.262Z",
+  "topicIds": [
+    616505,
+    617107
+  ],
+  "stations": [
+    {
+      "seq": 0,
+      "topicId": 616505,
+      "title": "社会公益|安家 · 基于AIGC与Three.js及3D建模的居家适老化设计改造工具",
+      "sourceUrl": "https://forum.trae.cn/t/topic/616505",
+      "experienceUrl": "https://37qnj8tqv3rhru9qgel.traesite.cn/",
+      "profile": {
+        "problem": "未说明",
+        "audience": "未说明",
+        "interaction": "未说明",
+        "barrier": "未说明",
+        "technology": "未说明",
+        "boundary": "未说明"
+      },
+      "status": "已登图 · 单向公开收录",
+      "check": {
+        "state": "ok",
+        "httpStatus": 200,
+        "reason": null
+      }
+    },
+    {
+      "seq": 1,
+      "topicId": 617107,
+      "title": "《60!》游戏开发项目",
+      "sourceUrl": "https://forum.trae.cn/t/topic/617107",
+      "experienceUrl": null,
+      "profile": {
+        "problem": "未说明",
+        "audience": "未说明",
+        "interaction": "未说明",
+        "barrier": "未说明",
+        "technology": "未说明",
+        "boundary": "未说明"
+      },
+      "status": "已登图 · 单向公开收录",
+      "check": {
+        "state": "ok",
+        "httpStatus": 200,
+        "reason": null
+      }
+    }
+  ],
+  "comparison": {
+    "same": [
+      {
+        "label": "赛道",
+        "value": "校园生活"
+      },
+      {
+        "label": "收录状态",
+        "value": "已登图 · 单向公开收录"
+      },
+      {
+        "label": "可达性巡检",
+        "value": "可达 · 200"
+      }
+    ],
+    "different": [],
+    "omitted": [
+      "解决的问题",
+      "面向对象",
+      "交互形态",
+      "使用门槛",
+      "技术与部署",
+      "功能边界"
+    ]
+  },
+  "disclaimer": "结论仅描述可观察字段，不代表质量排名、作者授权或推荐。"
+}

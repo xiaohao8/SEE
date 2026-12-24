@@ -1,0 +1,941 @@
+
+> see-relay-stations@0.1.0 test
+> node --test --test-concurrency=1 "tests/*.test.mjs"
+
+TAP version 13
+# Subtest: createArchive copies inputs, derives relations, and writes verifiable checksums
+ok 1 - createArchive copies inputs, derives relations, and writes verifiable checksums
+  ---
+  duration_ms: 93.7457
+  type: 'test'
+  ...
+# Subtest: 采集分页、去重并生成通过契约校验的快照
+ok 2 - 采集分页、去重并生成通过契约校验的快照
+  ---
+  duration_ms: 6.6818
+  type: 'test'
+  ...
+# Subtest: 超过最大页数时停止翻页
+ok 3 - 超过最大页数时停止翻页
+  ---
+  duration_ms: 0.5708
+  type: 'test'
+  ...
+# Subtest: 采集 HTTP 失败且无历史时降级为仅含 0 号站
+ok 4 - 采集 HTTP 失败且无历史时降级为仅含 0 号站
+  ---
+  duration_ms: 0.4375
+  type: 'test'
+  ...
+# Subtest: 采集超时或网络异常明确记录原因
+ok 5 - 采集超时或网络异常明确记录原因
+  ---
+  duration_ms: 0.6696
+  type: 'test'
+  ...
+# Subtest: 分类页返回空列表时按空池降级
+ok 6 - 分类页返回空列表时按空池降级
+  ---
+  duration_ms: 0.7013
+  type: 'test'
+  ...
+# Subtest: 响应不是合法 JSON 时降级
+ok 7 - 响应不是合法 JSON 时降级
+  ---
+  duration_ms: 0.4641
+  type: 'test'
+  ...
+# Subtest: 采集失败但有历史快照时保留原站点池并标记降级
+ok 8 - 采集失败但有历史快照时保留原站点池并标记降级
+  ---
+  duration_ms: 0.7223
+  type: 'test'
+  ...
+# 已写入快照：2 站（indexed 2 / connected 0），跳过索引条目 0
+# 采集降级，未写入 stations.json：采集失败：HTTP 502（保留既有站点池；历史站点不受影响）
+# Subtest: main 只在契约校验通过后原子写入 stations.json，失败路径保留历史池
+ok 9 - main 只在契约校验通过后原子写入 stations.json，失败路径保留历史池
+  ---
+  duration_ms: 21.1783
+  type: 'test'
+  ...
+# 已写入降级快照：采集失败：HTTP 502（站点 1 个）
+# Subtest: main 在无历史时写入带失败标记的降级快照，不伪装成成功
+ok 10 - main 在无历史时写入带失败标记的降级快照，不伪装成成功
+  ---
+  duration_ms: 14.1448
+  type: 'test'
+  ...
+# Subtest: 正式快照：59 站来源、状态和巡检记录可复核
+ok 11 - 正式快照：59 站来源、状态和巡检记录可复核
+  ---
+  duration_ms: 6.7432
+  type: 'test'
+  ...
+# Subtest: 正式快照、离线快照和差异报告版本一致
+ok 12 - 正式快照、离线快照和差异报告版本一致
+  ---
+  duration_ms: 4.6672
+  type: 'test'
+  ...
+# Subtest: 双向证据为空时不会伪造 connected
+ok 13 - 双向证据为空时不会伪造 connected
+  ---
+  duration_ms: 1.6321
+  type: 'test'
+  ...
+# Subtest: 新增站：有效上一版中仅当前存在的站点记为 added，after 已 canonicalize
+ok 14 - 新增站：有效上一版中仅当前存在的站点记为 added，after 已 canonicalize
+  ---
+  duration_ms: 1.748
+  type: 'test'
+  ...
+# Subtest: 字段变化：仅 title/summary 变化 → changed 且 fields 精确有序
+ok 15 - 字段变化：仅 title/summary 变化 → changed 且 fields 精确有序
+  ---
+  duration_ms: 0.8439
+  type: 'test'
+  ...
+# Subtest: 状态变化：仅 status/connection 变化 → status-changed，changed 计数不增加
+ok 16 - 状态变化：仅 status/connection 变化 → status-changed，changed 计数不增加
+  ---
+  duration_ms: 0.3852
+  type: 'test'
+  ...
+# Subtest: 降级：connected → indexed 记为 downgraded 并带非空说明
+ok 17 - 降级：connected → indexed 记为 downgraded 并带非空说明
+  ---
+  duration_ms: 0.3303
+  type: 'test'
+  ...
+# Subtest: 移除站：仅上一版存在的站点记为 removed，字段与原因精确
+ok 18 - 移除站：仅上一版存在的站点记为 removed，字段与原因精确
+  ---
+  duration_ms: 0.4341
+  type: 'test'
+  ...
+# Subtest: 关系新增/变化/移除：summary 与条目类型顺序精确
+ok 19 - 关系新增/变化/移除：summary 与条目类型顺序精确
+  ---
+  duration_ms: 0.828
+  type: 'test'
+  ...
+# Subtest: 关系键规则：无向标准化、自环/非法丢弃、同键取首个
+ok 20 - 关系键规则：无向标准化、自环/非法丢弃、同键取首个
+  ---
+  duration_ms: 0.3188
+  type: 'test'
+  ...
+# Subtest: 空快照：两侧 stations 为空 → 零差异且不含 relations 键
+ok 21 - 空快照：两侧 stations 为空 → 零差异且不含 relations 键
+  ---
+  duration_ms: 0.162
+  type: 'test'
+  ...
+# Subtest: 单边数据：previous=null → 全部 baseline，不等于新增
+ok 22 - 单边数据：previous=null → 全部 baseline，不等于新增
+  ---
+  duration_ms: 0.5094
+  type: 'test'
+  ...
+# Subtest: 单边数据：previous={stations:[]} → 全部 added，证明空数组与无快照语义不同
+ok 23 - 单边数据：previous={stations:[]} → 全部 added，证明空数组与无快照语义不同
+  ---
+  duration_ms: 0.4155
+  type: 'test'
+  ...
+# Subtest: 单边数据：current={stations:[]} → 全部 removed 且原因固定
+ok 24 - 单边数据：current={stations:[]} → 全部 removed 且原因固定
+  ---
+  duration_ms: 0.2809
+  type: 'test'
+  ...
+# Subtest: relations 字段存在性：未提供关系不出现，提供任一关系则出现
+ok 25 - relations 字段存在性：未提供关系不出现，提供任一关系则出现
+  ---
+  duration_ms: 0.1436
+  type: 'test'
+  ...
+# Subtest: canonical comparison ignores sequence, derived scores and patrol timestamps
+ok 26 - canonical comparison ignores sequence, derived scores and patrol timestamps
+  ---
+  duration_ms: 1.3777
+  type: 'test'
+  ...
+# Subtest: buildDiff records additions, content changes, status changes and removals
+ok 27 - buildDiff records additions, content changes, status changes and removals
+  ---
+  duration_ms: 1.0297
+  type: 'test'
+  ...
+# Subtest: computeDiff accepts previous,current order and is stable for equal snapshots
+ok 28 - computeDiff accepts previous,current order and is stable for equal snapshots
+  ---
+  duration_ms: 0.251
+  type: 'test'
+  ...
+# Subtest: patrolFailure 变化被记录为内容变化
+ok 29 - patrolFailure 变化被记录为内容变化
+  ---
+  duration_ms: 0.1603
+  type: 'test'
+  ...
+# Subtest: 链接合法且巡检状态为 ok 时允许新开跳转
+ok 30 - 链接合法且巡检状态为 ok 时允许新开跳转
+  ---
+  duration_ms: 0.9591
+  type: 'test'
+  ...
+# Subtest: 非法协议一律兜底到分类页并给出原因
+ok 31 - 非法协议一律兜底到分类页并给出原因
+  ---
+  duration_ms: 0.2305
+  type: 'test'
+  ...
+# Subtest: 巡检失败状态对应原因并兜底
+ok 32 - 巡检失败状态对应原因并兜底
+  ---
+  duration_ms: 0.6238
+  type: 'test'
+  ...
+# Subtest: 缺少或未知巡检状态按未校验兜底
+ok 33 - 缺少或未知巡检状态按未校验兜底
+  ---
+  duration_ms: 0.1859
+  type: 'test'
+  ...
+# Subtest: 允许使用自定义兜底地址，非法兜底地址回落常量
+ok 34 - 允许使用自定义兜底地址，非法兜底地址回落常量
+  ---
+  duration_ms: 0.0976
+  type: 'test'
+  ...
+# Subtest: 任何兜底结果都指向安全的 http/https 地址
+ok 35 - 任何兜底结果都指向安全的 http/https 地址
+  ---
+  duration_ms: 0.1108
+  type: 'test'
+  ...
+# Subtest: TF-IDF 相关站点最多三个、排除自身并稳定排序
+ok 36 - TF-IDF 相关站点最多三个、排除自身并稳定排序
+  ---
+  duration_ms: 3.1846
+  type: 'test'
+  ...
+# Subtest: TF-IDF 不编造站点，只输出输入中存在的 topicId
+ok 37 - TF-IDF 不编造站点，只输出输入中存在的 topicId
+  ---
+  duration_ms: 0.1964
+  type: 'test'
+  ...
+# Subtest: visibilityScore 只基于公开时间与标题/摘要/标签覆盖度
+ok 38 - visibilityScore 只基于公开时间与标题/摘要/标签覆盖度
+  ---
+  duration_ms: 0.3359
+  type: 'test'
+  ...
+# Subtest: enrichStations 同时生成相似度、发现优先级和异构候选字段
+ok 39 - enrichStations 同时生成相似度、发现优先级和异构候选字段
+  ---
+  duration_ms: 0.4325
+  type: 'test'
+  ...
+# Subtest: 同题异构只连接不同海域，并保留可回看的文本证据
+ok 40 - 同题异构只连接不同海域，并保留可回看的文本证据
+  ---
+  duration_ms: 0.4494
+  type: 'test'
+  ...
+# Subtest: Tab 顺序：degree 降序，同 degree 按 seq 升序，topicId 兜底
+ok 41 - Tab 顺序：degree 降序，同 degree 按 seq 升序，topicId 兜底
+  ---
+  duration_ms: 1.1155
+  type: 'test'
+  ...
+# Subtest: Tab 顺序：不修改入参，连续调用结果一致
+ok 42 - Tab 顺序：不修改入参，连续调用结果一致
+  ---
+  duration_ms: 0.168
+  type: 'test'
+  ...
+# Subtest: Tab 顺序：degree 缺失时用邻接表实际度数兜底
+ok 43 - Tab 顺序：degree 缺失时用邻接表实际度数兜底
+  ---
+  duration_ms: 0.1988
+  type: 'test'
+  ...
+# Subtest: Tab 顺序：空数据/非数组返回空数组
+ok 44 - Tab 顺序：空数据/非数组返回空数组
+  ---
+  duration_ms: 0.076
+  type: 'test'
+  ...
+# Subtest: 邻接表：无向对称、去重、忽略自环与非法边、保留孤立点
+ok 45 - 邻接表：无向对称、去重、忽略自环与非法边、保留孤立点
+  ---
+  duration_ms: 0.2404
+  type: 'test'
+  ...
+# Subtest: Enter/Space 触发 openStation 恰好一次
+ok 46 - Enter/Space 触发 openStation 恰好一次
+  ---
+  duration_ms: 0.181
+  type: 'test'
+  ...
+# Subtest: 非 Enter/Space 不触发 openStation；缺回调或缺 topicId 安全降级
+ok 47 - 非 Enter/Space 不触发 openStation；缺回调或缺 topicId 安全降级
+  ---
+  duration_ms: 0.1335
+  type: 'test'
+  ...
+# Subtest: 方向键：在直接邻居间按偏差角与投影距离选择目标
+ok 48 - 方向键：在直接邻居间按偏差角与投影距离选择目标
+  ---
+  duration_ms: 0.3093
+  type: 'test'
+  ...
+# Subtest: 方向键：环状邻接（A-B-C-A）单步跳转且目标必为邻居
+ok 49 - 方向键：环状邻接（A-B-C-A）单步跳转且目标必为邻居
+  ---
+  duration_ms: 0.2829
+  type: 'test'
+  ...
+# Subtest: 方向键：孤立点/无方向候选保持不移动，不抛
+ok 50 - 方向键：孤立点/无方向候选保持不移动，不抛
+  ---
+  duration_ms: 0.2642
+  type: 'test'
+  ...
+# Subtest: 方向键：坐标缺失的邻居跳过；全部缺失时保持不动
+ok 51 - 方向键：坐标缺失的邻居跳过；全部缺失时保持不动
+  ---
+  duration_ms: 0.101
+  type: 'test'
+  ...
+# Subtest: 方向键：非方向键不产生跳转
+ok 52 - 方向键：非方向键不产生跳转
+  ---
+  duration_ms: 0.0751
+  type: 'test'
+  ...
+# Subtest: hover：返回相邻边 id 列表，去重且稳定排序
+ok 53 - hover：返回相邻边 id 列表，去重且稳定排序
+  ---
+  duration_ms: 0.1037
+  type: 'test'
+  ...
+# Subtest: hover：自定义 edge id 保留，孤立点与空数据返回空数组
+ok 54 - hover：自定义 edge id 保留，孤立点与空数据返回空数组
+  ---
+  duration_ms: 0.0554
+  type: 'test'
+  ...
+# Subtest: 点空白：返回全新空高亮状态，幂等且不改入参
+ok 55 - 点空白：返回全新空高亮状态，幂等且不改入参
+  ---
+  duration_ms: 1.1559
+  type: 'test'
+  ...
+# Subtest: 空数据不崩：所有导出对空输入返回安全默认
+ok 56 - 空数据不崩：所有导出对空输入返回安全默认
+  ---
+  duration_ms: 0.1839
+  type: 'test'
+  ...
+# Subtest: map layout is deterministic, uses only valid relation edges, and retains isolated nodes
+ok 57 - map layout is deterministic, uses only valid relation edges, and retains isolated nodes
+  ---
+  duration_ms: 3.433
+  type: 'test'
+  ...
+# Subtest: empty relation data places every station as an isolated island
+ok 58 - empty relation data places every station as an isolated island
+  ---
+  duration_ms: 0.2291
+  type: 'test'
+  ...
+# Subtest: patrol 将公开可达站点更新为 ok
+ok 59 - patrol 将公开可达站点更新为 ok
+  ---
+  duration_ms: 6.5184
+  type: 'test'
+  ...
+# Subtest: patrol 为成功读取的原帖保存响应文本 SHA-256 证据
+ok 60 - patrol 为成功读取的原帖保存响应文本 SHA-256 证据
+  ---
+  duration_ms: 1.536
+  type: 'test'
+  ...
+# Subtest: 正文读取失败时保留 HTTP 巡检状态但不生成伪造证据
+ok 61 - 正文读取失败时保留 HTTP 巡检状态但不生成伪造证据
+  ---
+  duration_ms: 0.7436
+  type: 'test'
+  ...
+# Subtest: patrol 记录超时、连接失败和非法重定向
+ok 62 - patrol 记录超时、连接失败和非法重定向
+  ---
+  duration_ms: 0.8175
+  type: 'test'
+  ...
+# Subtest: 公开证据同时包含徽章文案和回链才升级 connected
+ok 63 - 公开证据同时包含徽章文案和回链才升级 connected
+  ---
+  duration_ms: 2.3602
+  type: 'test'
+  ...
+# Subtest: 证据页缺徽章或回链时保持 indexed 并写顶层诊断
+ok 64 - 证据页缺徽章或回链时保持 indexed 并写顶层诊断
+  ---
+  duration_ms: 1.2815
+  type: 'test'
+  ...
+# Subtest: patrol 识别 HTML 转义回链并在临时限流后重试
+ok 65 - patrol 识别 HTML 转义回链并在临时限流后重试
+  ---
+  duration_ms: 0.8981
+  type: 'test'
+  ...
+# Subtest: patrol 将证据限流、超时和非法重定向写入可解释诊断
+ok 66 - patrol 将证据限流、超时和非法重定向写入可解释诊断
+  ---
+  duration_ms: 0.7043
+  type: 'test'
+  ...
+# Subtest: 证据页仅在 href 属性中包含回链且徽章位于可见文本时升级 connected
+ok 67 - 证据页仅在 href 属性中包含回链且徽章位于可见文本时升级 connected
+  ---
+  duration_ms: 0.9685
+  type: 'test'
+  ...
+# Subtest: 空 siteUrl 时保留合法登记为 pending，不伪造 connected
+ok 68 - 空 siteUrl 时保留合法登记为 pending，不伪造 connected
+  ---
+  duration_ms: 0.6971
+  type: 'test'
+  ...
+# Subtest: 巡检失败写入 durable patrolFailure，成功站点不受影响
+ok 69 - 巡检失败写入 durable patrolFailure，成功站点不受影响
+  ---
+  duration_ms: 0.4727
+  type: 'test'
+  ...
+# Subtest: 每站 profilePath 都有对应档案文件（不再有 49 站空指针）
+ok 70 - 每站 profilePath 都有对应档案文件（不再有 49 站空指针）
+  ---
+  duration_ms: 5.4349
+  type: 'test'
+  ...
+# Subtest: config.profileTopicIds 覆盖全部站点（refresh 才能复现 59 份档案）
+ok 71 - config.profileTopicIds 覆盖全部站点（refresh 才能复现 59 份档案）
+  ---
+  duration_ms: 0.1224
+  type: 'test'
+  ...
+# Subtest: parseFirstPost 只读首帖：回帖内容、页面壳都不进正文
+ok 72 - parseFirstPost 只读首帖：回帖内容、页面壳都不进正文
+  ---
+  duration_ms: 2.3871
+  type: 'test'
+  ...
+# Subtest: parseFirstPost 重抓时保留已抽取字段（抓取不覆盖人工核验结果）
+ok 73 - parseFirstPost 重抓时保留已抽取字段（抓取不覆盖人工核验结果）
+  ---
+  duration_ms: 0.3197
+  type: 'test'
+  ...
+# Subtest: 首帖被删（没有 posts）时抛错，而不是写一份空档案
+ok 74 - 首帖被删（没有 posts）时抛错，而不是写一份空档案
+  ---
+  duration_ms: 0.3561
+  type: 'test'
+  ...
+# Subtest: failedProfile 明确标记 unreachable，不冒充成功
+ok 75 - failedProfile 明确标记 unreachable，不冒充成功
+  ---
+  duration_ms: 0.2277
+  type: 'test'
+  ...
+# Subtest: 字段校验：占位词、省略号引文、对不上原文的引文一律拒收
+ok 76 - 字段校验：占位词、省略号引文、对不上原文的引文一律拒收
+  ---
+  duration_ms: 0.42
+  type: 'test'
+  ...
+# Subtest: evidenceInText 忽略空白与全角差异，但不容忍改写
+ok 77 - evidenceInText 忽略空白与全角差异，但不容忍改写
+  ---
+  duration_ms: 0.0838
+  type: 'test'
+  ...
+# Subtest: applyEntries：编造的引文被拒收，真实引文被写入（dry-run 不落盘）
+ok 78 - applyEntries：编造的引文被拒收，真实引文被写入（dry-run 不落盘）
+  ---
+  duration_ms: 6.417
+  type: 'test'
+  ...
+# Subtest: 现有 59 份档案全部通过体检（无占位词、引文逐字命中）
+ok 79 - 现有 59 份档案全部通过体检（无占位词、引文逐字命中）
+  ---
+  duration_ms: 36.3134
+  type: 'test'
+  ...
+# Subtest: 档案里不出现「未说明」这类占位值
+ok 80 - 档案里不出现「未说明」这类占位值
+  ---
+  duration_ms: 11.0631
+  type: 'test'
+  ...
+# Subtest: normalizeSiteUrl 补尾斜杠并拒绝非 http(s)
+ok 81 - normalizeSiteUrl 补尾斜杠并拒绝非 http(s)
+  ---
+  duration_ms: 0.2394
+  type: 'test'
+  ...
+# Subtest: siteUrl 要么为空、要么是合法 http(s) 地址（不许写假地址）
+ok 82 - siteUrl 要么为空、要么是合法 http(s) 地址（不许写假地址）
+  ---
+  duration_ms: 0.052
+  type: 'test'
+  ...
+# Subtest: 档案缺口表与档案数据一致：236 格写入 220 格
+ok 83 - 档案缺口表与档案数据一致：236 格写入 220 格
+  ---
+  duration_ms: 25.1346
+  type: 'test'
+  ...
+# Subtest: 定时快照工作流存在：每日 cron + 采集 + 档案 + 校验 + 测试 + 发布
+ok 84 - 定时快照工作流存在：每日 cron + 采集 + 档案 + 校验 + 测试 + 发布
+  ---
+  duration_ms: 0.4562
+  type: 'test'
+  ...
+# Subtest: runRefresh 成功发布 stations 与同批 diff
+ok 85 - runRefresh 成功发布 stations 与同批 diff
+  ---
+  duration_ms: 48.4227
+  type: 'test'
+  ...
+# Subtest: runRefresh 采集降级时保留既有 stations 与 diff
+ok 86 - runRefresh 采集降级时保留既有 stations 与 diff
+  ---
+  duration_ms: 39.4741
+  type: 'test'
+  ...
+# Subtest: runRefresh 部分巡检失败时发布快照并保留 durable 失败记录
+ok 87 - runRefresh 部分巡检失败时发布快照并保留 durable 失败记录
+  ---
+  duration_ms: 54.7902
+  type: 'test'
+  ...
+# Subtest: buildRelationEvidence records algorithm, shared terms, evidence, and source URLs
+ok 88 - buildRelationEvidence records algorithm, shared terms, evidence, and source URLs
+  ---
+  duration_ms: 8.3957
+  type: 'test'
+  ...
+# Subtest: buildRelationDiff reports add, change, and remove
+ok 89 - buildRelationDiff reports add, change, and remove
+  ---
+  duration_ms: 0.3106
+  type: 'test'
+  ...
+# Subtest: route 只接受已收录的正整数 topicId，去重并限制三站
+ok 90 - route 只接受已收录的正整数 topicId，去重并限制三站
+  ---
+  duration_ms: 1.1224
+  type: 'test'
+  ...
+# Subtest: routeLabel 按分享顺序生成可读标题
+ok 91 - routeLabel 按分享顺序生成可读标题
+  ---
+  duration_ms: 0.1297
+  type: 'test'
+  ...
+# Subtest: buildRouteExport 导出所选站点、来源、快照和仅路线内部关系
+ok 92 - buildRouteExport 导出所选站点、来源、快照和仅路线内部关系
+  ---
+  duration_ms: 0.3428
+  type: 'test'
+  ...
+# Subtest: buildSnapshot：seed 固定 0 号位、帖子去重且稳定排序
+ok 93 - buildSnapshot：seed 固定 0 号位、帖子去重且稳定排序
+  ---
+  duration_ms: 6.8887
+  type: 'test'
+  ...
+# Subtest: 文本清洗：去标签、解码实体并截断到 120 字
+ok 94 - 文本清洗：去标签、解码实体并截断到 120 字
+  ---
+  duration_ms: 0.2947
+  type: 'test'
+  ...
+# Subtest: normalizeForumTopic：非法 id 返回 null，脏标题与标签被清洗
+ok 95 - normalizeForumTopic：非法 id 返回 null，脏标题与标签被清洗
+  ---
+  duration_ms: 0.2714
+  type: 'test'
+  ...
+# Subtest: 置顶公告与非法条目被跳过并计入 skippedIndexEntries
+ok 96 - 置顶公告与非法条目被跳过并计入 skippedIndexEntries
+  ---
+  duration_ms: 0.4087
+  type: 'test'
+  ...
+# Subtest: connected 登记在本步只进入待核验或降级诊断，不写入 connection
+ok 97 - connected 登记在本步只进入待核验或降级诊断，不写入 connection
+  ---
+  duration_ms: 1.2915
+  type: 'test'
+  ...
+# Subtest: 相同输入重复构建结果完全一致
+ok 98 - 相同输入重复构建结果完全一致
+  ---
+  duration_ms: 0.6504
+  type: 'test'
+  ...
+# Subtest: 已有快照的巡检状态与发现时间被沿用，非法旧状态回落为未巡检
+ok 99 - 已有快照的巡检状态与发现时间被沿用，非法旧状态回落为未巡检
+  ---
+  duration_ms: 0.7029
+  type: 'test'
+  ...
+# Subtest: 同一 topicId 的 URL 变化时不沿用旧巡检状态
+ok 100 - 同一 topicId 的 URL 变化时不沿用旧巡检状态
+  ---
+  duration_ms: 0.4566
+  type: 'test'
+  ...
+# Subtest: 降级快照：无历史时只保留 0 号站并标明失败原因
+ok 101 - 降级快照：无历史时只保留 0 号站并标明失败原因
+  ---
+  duration_ms: 0.8978
+  type: 'test'
+  ...
+# Subtest: 降级快照：有历史时保留原站点池并更新降级标记
+ok 102 - 降级快照：有历史时保留原站点池并更新降级标记
+  ---
+  duration_ms: 1.1581
+  type: 'test'
+  ...
+# Subtest: 契约校验捕获各类违规，包括把降级原因写错位置
+ok 103 - 契约校验捕获各类违规，包括把降级原因写错位置
+  ---
+  duration_ms: 1.5958
+  type: 'test'
+  ...
+# Subtest: standalone 自检接受完整离线快照并验证所有计数
+ok 104 - standalone 自检接受完整离线快照并验证所有计数
+  ---
+  duration_ms: 1.251
+  type: 'test'
+  ...
+# Subtest: standalone 自检拒绝遗漏的快照标记
+ok 105 - standalone 自检拒绝遗漏的快照标记
+  ---
+  duration_ms: 0.1931
+  type: 'test'
+  ...
+# Subtest: standalone 自检拒绝 CDN 资源引用
+ok 106 - standalone 自检拒绝 CDN 资源引用
+  ---
+  duration_ms: 0.3693
+  type: 'test'
+  ...
+# Subtest: standalone 自检拒绝 protocol-relative CSS CDN 资源
+ok 107 - standalone 自检拒绝 protocol-relative CSS CDN 资源
+  ---
+  duration_ms: 0.1238
+  type: 'test'
+  ...
+# Subtest: standalone 自检拒绝超过 1.5MB 的产物
+ok 108 - standalone 自检拒绝超过 1.5MB 的产物
+  ---
+  duration_ms: 0.1563
+  type: 'test'
+  ...
+# Subtest: standalone 自检拒绝源快照计数不一致
+ok 109 - standalone 自检拒绝源快照计数不一致
+  ---
+  duration_ms: 0.1796
+  type: 'test'
+  ...
+# Subtest: CLI 自检失败时以非零退出且不写 dist 产物
+ok 110 - CLI 自检失败时以非零退出且不写 dist 产物
+  ---
+  duration_ms: 107.3949
+  type: 'test'
+  ...
+# Subtest: npm test 脚本在 Node 22 上可运行
+ok 111 - npm test 脚本在 Node 22 上可运行
+  ---
+  duration_ms: 0.557
+  type: 'test'
+  ...
+# Subtest: npm run validate 脚本指向存在的文件
+ok 112 - npm run validate 脚本指向存在的文件
+  ---
+  duration_ms: 0.3597
+  type: 'test'
+  ...
+# Subtest: tests 目录下的用例文件都能被上面的通配符匹配到
+ok 113 - tests 目录下的用例文件都能被上面的通配符匹配到
+  ---
+  duration_ms: 0.8056
+  type: 'test'
+  ...
+# Subtest: 回退地址固定指向 45 分类页且协议合法
+ok 114 - 回退地址固定指向 45 分类页且协议合法
+  ---
+  duration_ms: 1.1756
+  type: 'test'
+  ...
+# Subtest: 放行合法的 http/https 链接
+ok 115 - 放行合法的 http/https 链接
+  ---
+  duration_ms: 0.1473
+  type: 'test'
+  ...
+# Subtest: 拒绝非 http/https 协议
+ok 116 - 拒绝非 http/https 协议
+  ---
+  duration_ms: 0.1443
+  type: 'test'
+  ...
+# Subtest: 拒绝协议相对链接与相对路径
+ok 117 - 拒绝协议相对链接与相对路径
+  ---
+  duration_ms: 0.0868
+  type: 'test'
+  ...
+# Subtest: 拒绝携带账号密码的链接
+ok 118 - 拒绝携带账号密码的链接
+  ---
+  duration_ms: 0.0725
+  type: 'test'
+  ...
+# Subtest: 拒绝空白字符与控制字符
+ok 119 - 拒绝空白字符与控制字符
+  ---
+  duration_ms: 0.082
+  type: 'test'
+  ...
+# Subtest: 拒绝非字符串与空值
+ok 120 - 拒绝非字符串与空值
+  ---
+  duration_ms: 0.078
+  type: 'test'
+  ...
+# Subtest: 从论坛帖子链接归一化出 topicId
+ok 121 - 从论坛帖子链接归一化出 topicId
+  ---
+  duration_ms: 0.2824
+  type: 'test'
+  ...
+# Subtest: 非帖子链接或异常输入返回 null
+ok 122 - 非帖子链接或异常输入返回 null
+  ---
+  duration_ms: 0.2874
+  type: 'test'
+  ...
+# Subtest: 正例：59 站 / 147 边 / 0 人工核验 / 0 connected / 无“未说明” / 时间合法 → ok=true
+ok 123 - 正例：59 站 / 147 边 / 0 人工核验 / 0 connected / 无“未说明” / 时间合法 → ok=true
+  ---
+  duration_ms: 2.5904
+  type: 'test'
+  ...
+# Subtest: M1：候选边 uniqueEdges=146 时非 0 退出语义（errors 含具体原因）
+ok 124 - M1：候选边 uniqueEdges=146 时非 0 退出语义（errors 含具体原因）
+  ---
+  duration_ms: 0.4657
+  type: 'test'
+  ...
+# Subtest: M2：relations.entries 长度=146 时判失败
+ok 125 - M2：relations.entries 长度=146 时判失败
+  ---
+  duration_ms: 0.684
+  type: 'test'
+  ...
+# Subtest: M3：任一条 reviewStatus 非 candidate 时判失败并给首个命中位置
+ok 126 - M3：任一条 reviewStatus 非 candidate 时判失败并给首个命中位置
+  ---
+  duration_ms: 0.4024
+  type: 'test'
+  ...
+# Subtest: M4：stats.connected=1 且存在 status=connected 站记录时两条错误同时出现
+ok 127 - M4：stats.connected=1 且存在 status=connected 站记录时两条错误同时出现
+  ---
+  duration_ms: 0.3314
+  type: 'test'
+  ...
+# Subtest: M5：站点 58 条且 stats.total=58 时两条错误同时出现
+ok 128 - M5：站点 58 条且 stats.total=58 时两条错误同时出现
+  ---
+  duration_ms: 0.3235
+  type: 'test'
+  ...
+# Subtest: M6：站记录任意字符串含“未说明”时判失败并给出路径
+ok 129 - M6：站记录任意字符串含“未说明”时判失败并给出路径
+  ---
+  duration_ms: 0.5706
+  type: 'test'
+  ...
+# Subtest: M6 补充：嵌套对象/数组中的“未说明”也能被扫描到
+ok 130 - M6 补充：嵌套对象/数组中的“未说明”也能被扫描到
+  ---
+  duration_ms: 6.6296
+  type: 'test'
+  ...
+# Subtest: 空数据不崩：validatePublishedData() 返回失败对象且不抛
+ok 131 - 空数据不崩：validatePublishedData() 返回失败对象且不抛
+  ---
+  duration_ms: 0.269
+  type: 'test'
+  ...
+# Subtest: 空数据不崩：collectNotStatedHits 对 null/非数组返回空数组
+ok 132 - 空数据不崩：collectNotStatedHits 对 null/非数组返回空数组
+  ---
+  duration_ms: 0.2685
+  type: 'test'
+  ...
+# Subtest: 循环引用防御：collectNotStatedHits 不因自引用死循环
+ok 133 - 循环引用防御：collectNotStatedHits 不因自引用死循环
+  ---
+  duration_ms: 0.2328
+  type: 'test'
+  ...
+# Subtest: 时间格式：relations.generatedAt 非 ISO 时判失败
+ok 134 - 时间格式：relations.generatedAt 非 ISO 时判失败
+  ---
+  duration_ms: 0.6259
+  type: 'test'
+  ...
+# Subtest: 时间格式：diff 时间非法时判失败，缺失时只记录 info 不阻断
+ok 135 - 时间格式：diff 时间非法时判失败，缺失时只记录 info 不阻断
+  ---
+  duration_ms: 1.0105
+  type: 'test'
+  ...
+# Subtest: 错误聚合顺序固定为 EDGE → REVIEW → CONN → STATION → NOTSTATED → TIME
+ok 136 - 错误聚合顺序固定为 EDGE → REVIEW → CONN → STATION → NOTSTATED → TIME
+  ---
+  duration_ms: 0.6459
+  type: 'test'
+  ...
+# Subtest: 红线常量冻结，防止被测试或调用方改写
+ok 137 - 红线常量冻结，防止被测试或调用方改写
+  ---
+  duration_ms: 0.2381
+  type: 'test'
+  ...
+# Subtest: main(rootDir) 链路：篡改 relations 后返回 ok=false 并聚合具体原因
+ok 138 - main(rootDir) 链路：篡改 relations 后返回 ok=false 并聚合具体原因
+  ---
+  duration_ms: 32.1103
+  type: 'test'
+  ...
+# Subtest: main(rootDir) 链路：relations.json 缺失时不吞错，返回可读原因
+ok 139 - main(rootDir) 链路：relations.json 缺失时不吞错，返回可读原因
+  ---
+  duration_ms: 19.1661
+  type: 'test'
+  ...
+# Subtest: 基线：合法 3 站快照通过 validateSnapshot
+ok 140 - 基线：合法 3 站快照通过 validateSnapshot
+  ---
+  duration_ms: 6.1599
+  type: 'test'
+  ...
+# Subtest: 必填缺失：删除 title → 指出 stations[1].title
+ok 141 - 必填缺失：删除 title → 指出 stations[1].title
+  ---
+  duration_ms: 0.5238
+  type: 'test'
+  ...
+# Subtest: 类型错误：visibilityScore 为字符串 → 指出字段与期望范围
+ok 142 - 类型错误：visibilityScore 为字符串 → 指出字段与期望范围
+  ---
+  duration_ms: 0.5458
+  type: 'test'
+  ...
+# Subtest: 未声明字段：多出 mystery 字段 → 指出未知字段
+ok 143 - 未声明字段：多出 mystery 字段 → 指出未知字段
+  ---
+  duration_ms: 0.3645
+  type: 'test'
+  ...
+# Subtest: topicId 唯一：重复 topicId → 指出重复
+ok 144 - topicId 唯一：重复 topicId → 指出重复
+  ---
+  duration_ms: 0.8562
+  type: 'test'
+  ...
+# Subtest: seq 唯一/顺序：seq 错位 → 指出期望序号与实际
+ok 145 - seq 唯一/顺序：seq 错位 → 指出期望序号与实际
+  ---
+  duration_ms: 0.3891
+  type: 'test'
+  ...
+# Subtest: url 协议：非 http(s) 地址被拒绝
+ok 146 - url 协议：非 http(s) 地址被拒绝
+  ---
+  duration_ms: 0.264
+  type: 'test'
+  ...
+# Subtest: 快照时间：非 ISO 时间被拒绝
+ok 147 - 快照时间：非 ISO 时间被拒绝
+  ---
+  duration_ms: 0.2212
+  type: 'test'
+  ...
+# Subtest: 空数据：null 与空对象返回可读错误且不抛
+ok 148 - 空数据：null 与空对象返回可读错误且不抛
+  ---
+  duration_ms: 0.6105
+  type: 'test'
+  ...
+# Subtest: 发布口径基线：59 站 / 147 边 / 0 人工核验 / 0 connected 通过
+ok 149 - 发布口径基线：59 站 / 147 边 / 0 人工核验 / 0 connected 通过
+  ---
+  duration_ms: 0.9916
+  type: 'test'
+  ...
+# Subtest: url 域名白名单：非 forum.trae.cn 站点 URL 被拒绝并给出期望/实际
+ok 150 - url 域名白名单：非 forum.trae.cn 站点 URL 被拒绝并给出期望/实际
+  ---
+  duration_ms: 0.4245
+  type: 'test'
+  ...
+# Subtest: relations 端点：from/to 必须存在于站点集合
+ok 151 - relations 端点：from/to 必须存在于站点集合
+  ---
+  duration_ms: 0.5848
+  type: 'test'
+  ...
+# Subtest: 候选边一致性：uniqueEdges=146 时失败
+ok 152 - 候选边一致性：uniqueEdges=146 时失败
+  ---
+  duration_ms: 0.3069
+  type: 'test'
+  ...
+# Subtest: 人工核验一致性：存在 reviewed 条目时失败并给首个命中
+ok 153 - 人工核验一致性：存在 reviewed 条目时失败并给首个命中
+  ---
+  duration_ms: 0.2994
+  type: 'test'
+  ...
+# Subtest: relations 快照时间：非 ISO 时失败
+ok 154 - relations 快照时间：非 ISO 时失败
+  ---
+  duration_ms: 0.3416
+  type: 'test'
+  ...
+1..154
+# tests 154
+# suites 0
+# pass 154
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2579.2743

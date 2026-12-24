@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617102,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617102",
+  "sourceUpdatedAt": "2026-12-23T14:42:58.852Z",
+  "collectedAt": "2026-12-23T14:46:43.262Z",
+  "contentHash": "2b747523f50dbe39e20d4a091b072d902765d5f6b547efbe34b9668db2241ad4",
+  "previousVersion": "2026-12-23T14:26:18.214Z",
+  "collectionStatus": "ok",
+  "author": null,
+  "mediaStatus": {
+    "images": 17,
+    "videos": 1,
+    "experienceLinks": 1,
+    "sourceLinks": 27
+  },
+  "content": {
+    "text": "TRAE 官方中文社区 《被扔下之后》——校园流浪猫黑色讽刺横版网页游戏 TRAE 大学生创造力大赛专区 校园生活 u3137364769904011 2026 年12 月 23 日 12:37 1 1.个人介绍 我是来自内蒙古民族大学，是动物科学专业的一名大学生 基础信息：大一新生，0基础小白，喜欢用AI把脑洞快速做成可玩原型、关注校园真实议题。 创作灵感：起因是在大学宿舍楼下、毕业季垃圾桶旁，经常看到被遗弃的猫窝、纸箱，以及很多人“只拍照发朋友圈式爱心，却不真正负责”的现象。我不想做说教公益广告，想做一款黑色幽默、能嘲讽人类伪善的横版游戏。 第一个用户：我自己和同宿舍/同班同学。最初只是白盒方块原型，后来大家试玩后觉得“冷眼看穿嘴上和内心”很有意思，才继续迭代成完整流程。 如果没有这个作品：大家可能还是只在短视频里刷到“好可怜”，转头划走。游戏用机制让玩家亲自体验“投喂陷阱、应激失控、多结局清算”，比口号更能让人照镜子。 在 TRAE 中经历了数十轮极小步迭代与回退止损，完成从白盒到7个场景、多个结局与Meta结局的可玩流程；试玩同学原话：“最后那句‘没有一次导致有人真的把它带回家’太扎心了。” 2. 产品简介 是什么 ：一款 PC端横版网页游戏——《被扔下之后》。用一只校园流浪猫的视角，黑色讽刺“跟风养宠、毕业弃养、拍照式伪善”。 面向谁 ：大学生、独立游戏/黑色幽默爱好者、关注流浪动物与校园现象的人。 功能 ：1. 漫画开场：冲动买猫 → 查寝藏柜 → 嫌烦冷落 → 毕业装纸箱丢弃。 2. 五区潜行跑酷：宿舍、食堂、快递站、教学楼、广场；躲保安手电、拍照学生、流浪狗、捕猫队，踩易拉罐/碎玻璃/粘鼠板/深坑/走廊机关。 3. 冷眼看穿虚伪（核心亮点）：按住 K 时间减速，同时看到人类嘴上说的话和内心OS——嘴上“好可怜”，内心“发朋友圈骗赞”。 4. 生存与拉扯：饥饿、健康、应激、态度四维数值；乱投喂掉健康、被拍照涨应激甚至失控拒食、好心人罐头加信任。 5. 七结局+行为清算：网红救助博主、校园吉祥物、被优化、冻死在原地、被爱撑死、逃出校园、沉溺梦境；结算会统计你的冷眼/漫画次数，并打出红字：“以上所有行为，没有一次导致有人真的把它带回家。” 6. 打破第四面墙：全结局后巨眼白猫反问你：“你刷完这些结局，是想救我，还是舍不得全收集？”结尾后记：“现实里的猫没有R键，游戏可以重开，生命不能。” 7. 操作：A/D移动，空格跳，K冷眼，E进食，Q哈气，J漫画，R重开，M静音。 IMG_20261223_165649 970×560 94 KB IMG_20261223_165713 970×560 146 KB IMG_20261223_165702 970×560 57.9 KB 3. 体验地址： https://helpful-parfait-4477dc.netlify.app 4. 演示视频 5. TRAE 实践过程 用 TRAE 从0到1完成《被扔下之后》的完整开发过程： 1. 初期用极小步指令搭建 HTML5 Canvas 横版骨架、玩家移动跳跃、长地图与摄像机跟随；通过 `.trae/rules/`、`VARIABLES.md`、`LOGIC_SYNC.md` 防止上下文污染和变量冲突。 2. 中期分批实装五区地形、冷眼系统（K键减速+嘴上/内心OS）、态度值/应激值/饥饿健康、陷阱与NPC/流浪狗/保安/拍照学生/捕猫队；采用“新开窗口+带Read读档+一次只改一小步”的防屎山流程。 3. 后期接入黑白漫画开场、7个结局插画与行为计数器、Meta第四面墙巨眼背景、后记行动指南、白猫多状态（跳跃/下落/炸毛/舔毛清脏污）与暗色剪影视觉统一。 踩坑与解决：曾出现套娃陷阱、笼子不扣血、摄像机跟随导致UI错位、狗穿模/原地抽搐、结局叠层黑屏、localStorage测试污染、移动端触控挡UI等问题；通过物理备份回退、绘制与逻辑解耦、绘制层先缩放不改碰撞、转场清场/场景守卫、放弃难听合成BGM等取舍保证最终稳定可玩。 IMG_20261210_220327 1920×1440 171 KB IMG_20261210_111522 1920×1440 276 KB IMG_20261210_231940 1920×1440 222 KB IMG_20261207_224819 1920×1440 191 KB Session ID： { “createdAt”: 1797482582001, “messageId”: “6b236856d1aa8bb828bff6ec”, “replyToMessageId”: “6b236856d1aa8bb828bff6e9”, “sessionId”: “6b22a188d1aa8bb828bff5cf”, “cliConversationId”: “6b22a188d1aa8bb828bff5cf”, “deviceid”: “3014227165753591”, “userId”: “3137364769904011”, “location”: “CN” } { “createdAt”: 1797223793001, “messageId”: “6b1f757137a24b44845af24b”, “replyToMessageId”: “6b1f757137a24b44845af248”, “sessionId”: “6b1f71c237a24b44845af1a5”, “cliConversationId”: “6b1f71c237a24b44845af1a5”, “deviceid”: “3014227165753591”, “userId”: “3137364769904011”, “location”: “CN” } { “createdAt”: 1797218550001, “messageId”: “6b1f60f637a24b44845aef00”, “replyToMessageId”: “6b1f60f637a24b44845aeefd”, “sessionId”: “6b1f60f637a24b44845aeefc”, “cliConversationId”: “6b1f60f637a24b44845aeefc”, “deviceid”: “3014227165753591”, “userId”: “3137364769904011”, “location”: “CN” } { “createdAt”: 1797764613001, “messageId”: “6b27b6057dc4330549cf07d5”, “replyToMessageId”: “6b27b6047dc4330549cf07d2”, “sessionId”: “6b27b6047dc4330549cf07d1”, “cliConversationId”: “6b27b6047dc4330549cf07d1”, “deviceid”: “3014227165753591”, “userId”: “3137364769904011”, “location”: “CN” } 2 个赞 u3103293669639756 2026 年12 月 23 日 14:42 2 按住 K 同时看到嘴上说的话和内心 OS，这个“冷眼”把拍照式爱心直接做成了可操作机制，比旁白讽刺有力。饥饿、健康、应激、态度四维互相拉扯也很贴题，乱投喂掉健康、被拍照涨应激，善意被数值反噬这点很扎。想问一下，冷眼和漫画的次数除了结算统计，会不会也实际影响七个结局的判定权重？ 首页 类别 准则 由 Discourse 提供技术支持，启用 JavaScript 以获得最佳体验",
+    "excerpt": "TRAE 官方中文社区 《被扔下之后》——校园流浪猫黑色讽刺横版网页游戏 TRAE 大学生创造力大赛专区 校园生活 u3137364769904011 2026 年12 月 23 日 12:37 1 1.个人介绍 我是来自内蒙古民族大学，是动物科学专业的一名大学生 基础信息：大一新生，0基础小白，喜欢用AI把脑洞快速做成可玩原型、关注校园真实议题。 创作灵感：起因是在大学宿舍楼下、毕业季垃圾桶旁，经常看到被遗弃的猫窝、纸箱，以及很多人“只拍照发朋友圈式爱心，却不真正负责”的现象。我不想做说教公益广告，想做一款黑色幽默、能嘲讽人类伪善的横版游戏。 第一个用户：我自己和同宿舍/同班同学。最初只是白盒方块原型，后来大家试玩后觉得“冷眼看…",
+    "title": "《被扔下之后》——校园流浪猫黑色讽刺横版网页游戏"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/1X/d9765b8b97a534fd27692b53d6a606609b015051_2_32x32.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/1X/d9765b8b97a534fd27692b53d6a606609b015051_2_180x180.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/d/e/0de8626130d92072ac056bc67c6e64f79c9078d8.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/6/2/1622efc111e232f46440a2d3c99bd65e25d56a7b.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/9/6/d96007fd1e302d433d6929cb221c6cc36c7ef3fb.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/f/2/ef2f9637fd660cfb88918fe06bc947cb1d54e88b.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/b/a/cba4bb08b362050328200b6dbcce4ae31843e1e8.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/a/1/0a122de397ec5487a4154c75510b21ada84e40ca.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/9/a/09a1bcd08527d35cda5b1ea5eb9a0101fb66915b.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/d/e/0de8626130d92072ac056bc67c6e64f79c9078d8_2_690x398.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/6/2/1622efc111e232f46440a2d3c99bd65e25d56a7b_2_690x398.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/9/6/d96007fd1e302d433d6929cb221c6cc36c7ef3fb_2_690x398.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/7/f/77fcbb97cdd19ffccf37cca16ca377e098a0ee34.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/f/2/ef2f9637fd660cfb88918fe06bc947cb1d54e88b_2_666x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/b/a/cba4bb08b362050328200b6dbcce4ae31843e1e8_2_666x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/a/1/0a122de397ec5487a4154c75510b21ada84e40ca_2_666x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/9/a/09a1bcd08527d35cda5b1ea5eb9a0101fb66915b_2_666x500.jpeg"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/a/0/aa0f302a6805cce0304cd161821371745748304c.mp4"
+    ],
+    "experienceLinks": [
+      "https://helpful-parfait-4477dc.netlify.app"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617102",
+    "collectedAt": "2026-12-23T14:46:43.262Z",
+    "method": "public-html"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617010,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617010",
+  "sourceUpdatedAt": "2026-12-23T09:36:38.664Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "66eab2092a3c3eb3aa38216e40b9a25c0989cd72091eab8ad0a6a977dc5527fa",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u4294010665699572",
+  "mediaStatus": {
+    "images": 8,
+    "videos": 0,
+    "experienceLinks": 2,
+    "sourceLinks": 10
+  },
+  "content": {
+    "text": "1.个人介绍 学校+专业：南昌航空大学 软件工程 基础信息：刘彬杰 18岁 有6年的嵌入式开发的创作与比赛经验，热爱创造与探索 开放补充：逐浪者-WSR是该智能水中救援机器人的第四代迭代作品。从2025年最初的构想，到今年12月份做出的真实可测验的原型机。 我们在此期间历经方案思考，构型优化，市场考虑，民众传播等。集思广益不断优化机器人的各方面细节与效果。 在此期间，我们也曾与许多商业从事者，嵌入式教育从事者和教育局科技专家有着不少交流，截至现在，逐浪者在救援-市场-民众之间已经形成了完美的闭环。 经过我们校内团队不同人员的参与，我们打造出了很多迭代版本的机器人，逐步优化产品性能与效率。我们期待在赛场上与大家交流我们的经验与技术！ 产品简介 多系统结合的水中智能救援机器人，在科技创新中为生命保驾护航。 逐浪者-WSR 是一款基于Arduino Uno、ESP32-CAM、Linux服务器结合的智能水上水下救援机器人。本次代号为“逐浪者”的参赛作品是近一年半内做的第四代智能机器人。 在现代社会中，国内外溺水案件频繁发生。针对此情况各公司相继开发了很多样式的救生机器人。我们常见的救生机器人有无人机类，汽艇类和潜艇类。针对各种类型救生机器人的优缺和现代救生机器人整体存在的短板问题，我们设计出了集成众多传感器与运动模块、内置智能终端的可以水上水下救援、长期巡逻式的智能救生机器人。 逐浪者-WSR 拥有以下功能： 1.长期自主水上巡逻：以时刻整装待发的方式填补在时间上花费的代价。逐浪者-WSR 配备太阳能充电板和智能省电系统，满足于长期水上巡逻的需求。 2.智能识别与巡航：依靠整机上的超声波传感器、红外热释电传感器，视觉模块，声音传感器等综合监测水上情况，精准救援溺水者。 3.潜水模式：整机配备舵机，电机运动模块和水泵、水箱，远光灯系统，满足水下救援需求。 4.更多方便的价值开发：逐浪者-WSR在科技树和商业市场方面也有所创新。 体验地址 在线演示链接 https://37qbxsdogdh9fssir3r.traesite.cn 演示视频 演示视频嵌套在在线演示链接里，打开即可观看。 TRAE 实践过程 逐浪者的演示链接完全由TRAE生成，而逐浪者的视觉部分由TRAE参与优化和远程信号连接。 mmexport1797570835978 2276×1280 209 KB IMG_20261219_191148 1920×1440 354 KB IMG_20261219_190452 1920×1440 473 KB mmexport1797570838750 2276×1280 196 KB TRAE使用凭证： https://ocncouc1laz2.feishu.cn/wiki/Fhngw13HZiXNsakweiMcln0Dnyg?from=from_copylink",
+    "excerpt": "1.个人介绍 学校+专业：南昌航空大学 软件工程 基础信息：刘彬杰 18岁 有6年的嵌入式开发的创作与比赛经验，热爱创造与探索 开放补充：逐浪者-WSR是该智能水中救援机器人的第四代迭代作品。从2025年最初的构想，到今年12月份做出的真实可测验的原型机。 我们在此期间历经方案思考，构型优化，市场考虑，民众传播等。集思广益不断优化机器人的各方面细节与效果。 在此期间，我们也曾与许多商业从事者，嵌入式教育从事者和教育局科技专家有着不少交流，截至现在，逐浪者在救援-市场-民众之间已经形成了完美的闭环。 经过我们校内团队不同人员的参与，我们打造出了很多迭代版本的机器人，逐步优化产品性能与效率。我们期待在赛场上与大家交流我们的经验与技术！…",
+    "title": "【AI硬件】逐浪者-WSR",
+    "postUrl": "https://forum.trae.cn/t/topic/617010"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/0/9/a09a041826b7c5a19ddabcd83d5acb9234f3a2fb.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/0/9/a09a041826b7c5a19ddabcd83d5acb9234f3a2fb_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/f/f/fff80152216d72cf256f258c9f3107c28cf5fe46.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/f/f/fff80152216d72cf256f258c9f3107c28cf5fe46_2_666x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/e/4/6e49feb49bdf9fd2fdad44dfdee132548f87423f.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/e/4/6e49feb49bdf9fd2fdad44dfdee132548f87423f_2_666x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/5/b/65bf93ed39c9346119f01b6279b8971a140a8e62.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/5/b/65bf93ed39c9346119f01b6279b8971a140a8e62_2_690x388.jpeg"
+    ],
+    "videos": [],
+    "experienceLinks": [
+      "https://37qbxsdogdh9fssir3r.traesite.cn",
+      "https://ocncouc1laz2.feishu.cn/wiki/Fhngw13HZiXNsakweiMcln0Dnyg?from=from_copylink"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617010",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "现有各类救生机器人各有短板，需要能水上水下救援、长期巡逻的智能救生机器人",
+  "extraction": {
+    "problem": {
+      "confidence": "medium",
+      "evidence": "针对各种类型救生机器人的优缺和现代救生机器人整体存在的短板问题",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    },
+    "interaction": {
+      "confidence": "medium",
+      "evidence": "依靠整机上的超声波传感器、红外热释电传感器，视觉模块，声音传感器等综合监测水上情况，精准救援溺水者",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    },
+    "technology": {
+      "confidence": "strong",
+      "evidence": "基于Arduino Uno、ESP32-CAM、Linux服务器结合的智能水上水下救援机器人",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    }
+  },
+  "interaction": "水上长期自主巡逻，靠超声波、红外热释电、视觉、声音等传感器综合监测精准识别溺水者，可切换潜水模式执行水下救援",
+  "technology": "基于 Arduino Uno、ESP32-CAM、Linux 服务器结合的智能水上水下救援机器人"
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617005,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617005",
+  "sourceUpdatedAt": "2026-12-23T09:36:12.067Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "992364ac8f14ac60a47cb0056cf18aa84acf283cbf094f520c086543ec63b5c5",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u1677182806844940",
+  "mediaStatus": {
+    "images": 7,
+    "videos": 1,
+    "experienceLinks": 0,
+    "sourceLinks": 8
+  },
+  "content": {
+    "text": "1. 个人介绍 我是供应链管理专业大一学生。我算不上科班程序员，编程和 Vibe Coding 经验也就这几个月，属于那种“有个想法就先用 AI 搓个原型出来看看”的文科生型开发者。性格上比较爱折腾、爱做落地实验，习惯把日常痛点拆成能跑通的小工具。 第一次意识到这个痛点要有人解决： 是我自己同时面对四级备考、期末高数和几个项目推进的时候。我试过用普通的待办清单软件，把每天排得满满当当，结果一打开看到二三十条任务，大脑直接抗拒，最后往往是一条没做，跑去刷手机。后来我发现，不是我不想做，是目标太大、列表太长，启动成本太高。 我的第一个用户： 是我自己。现在回头看，我之前凑合解决的办法就是把任务写在纸上，但一看到“复习整本高数”这种大目标还是打退堂鼓，最后拖到晚上焦虑。 如果没有这个作品： 我今天大概率还是会对着密密麻麻的待办列表发呆，然后一边焦虑一边逃避，直到最后期限前手忙脚乱。 一个数字/特点： 单个目标最多拆成 12 步 ，一次只看 1 步 ； 首步任务控制在 5–10 分钟 内能启动的微小动作； 已完成 12步赛季制 核心闭环，解决了大目标12步走不完的问题。 2. 产品简介 是什么： OBO（One By One）是一款基于 AI 的任务微拆解 Web 应用，核心解决“目标太大导致打退堂鼓、拖延焦虑”的问题。 面向谁： 核心用户：面对大目标容易拖延的大学生、备考党、项目推进者； 典型场景：备考、写论文、做比赛项目、学习新技能时，需要把宏大目标变成当下能立刻执行的一小步。 核心功能与使用路径： 输入大目标 ：用户输入当前感到焦虑或迟迟不想动的目标（如“过四级”、“搞定高数期末”、“推进比赛项目”）。 AI 限步拆解 ：系统不生成几十步的长计划，而是强制压缩为 10–12 个微小步骤 ，第一步必须是几分钟内能完成的具体动作（例如“先翻开书第1页”、“先背5个单词”）。 一次只展示一步 ：界面每次只呈现当前这一张任务卡片，避免信息过载。 12 步赛季制 ：界面显示 12 个进度圆点；完成一步点亮一个。如果大目标12步完不成，则作为“当前赛季”，走完后进入下一阶段重新生成，不追求一口气解决一辈子。 正反馈与治愈交互 ：点击完成后有卡片过渡动画、点亮进度点与鼓励文案，降低心理负担。 3. 体验地址（三选一，二选一即可） 公开可访问链接： obo.html (116.9 KB) （如果非 Web 或想直接放文件：已打包为单个交互式 HTML 文件上传社区） 4. 演示视频 【粘贴 1–5 分钟录屏链接：抖音 / B站 / 视频号等公开链接】 5. TRAE 实践过程 开发流程： 用 TRAE 搭出单页 HTML/CSS/JS 骨架和极简暖色治愈 UI。 让 TRAE 修改任务拆解 Prompt：限制最多12步、步骤必须极度微小、语气温和口语化。 实现 12 个圆点状态与赛季机制：走完12步后弹窗询问是否开启下一阶段，并根据进度重新生成新12步。 加入完成动画、随机鼓励反馈和防呆校验（空输入提示等）。 开发关键步骤截图（不少于3张）： 截图1： image 1904×1206 256 KB 截图2： image 1910×1338 324 KB 截图3： image 1908×1248 343 KB 关键任务 Session ID（不少于3个）： 1677182806844940:a17c14971defc474798b6d7065833cf9_6b057a31bb0904bcb8429877.6b06533839a7b38672173249.6b06533839a7b38672173247:TraeWork CN.0.1.64.no_sid.no_ppe.T(2026/11/25 11:17:12) 1677182806844940:62f2cfc525cdee2cfa92a7884e487b19_6b057a31bb0904bcb8429877.6b140ddceec93db29d3d2ea2.6b140ddceec93db29d3d2ea0:TraeWork CN.0.1.64.no_sid.no_ppe.T(2026/12/5 21:13:00) 1677182806844940:8684da78839a91b52f645837661dd1e5_6b057a31bb0904bcb8429877.6b1e4a3a70d1377559f992fb.6b1e4a3970d1377559f992f9:TraeWork CN.0.1.64.no_sid.no_ppe.T(2026/12/13 15:33:14) 踩坑与心得： 一开始让 AI 自由拆解，结果给出的步骤还是又长又像老板画饼，后来强制限定“最多12步”且首步必须5分钟内能做完，产品才真正有“反焦虑”的感觉。 发现12步如果硬塞完一个大目标会失真，于是引入“赛季制”：12步只解决当前阶段，降低认知负担。 非科班学生用 TRAE 最大的好处是能快速验证产品逻辑，不用卡在语法和配置上。",
+    "excerpt": "1. 个人介绍 我是供应链管理专业大一学生。我算不上科班程序员，编程和 Vibe Coding 经验也就这几个月，属于那种“有个想法就先用 AI 搓个原型出来看看”的文科生型开发者。性格上比较爱折腾、爱做落地实验，习惯把日常痛点拆成能跑通的小工具。 第一次意识到这个痛点要有人解决： 是我自己同时面对四级备考、期末高数和几个项目推进的时候。我试过用普通的待办清单软件，把每天排得满满当当，结果一打开看到二三十条任务，大脑直接抗拒，最后往往是一条没做，跑去刷手机。后来我发现，不是我不想做，是目标太大、列表太长，启动成本太高。 我的第一个用户： 是我自己。现在回头看，我之前凑合解决的办法就是把任务写在纸上，但一看到“复习整本高数”这种大目…",
+    "title": "【学习科研】OBO (One By One) —— 专治拖延症与目标焦虑的12步拆解助手",
+    "postUrl": "https://forum.trae.cn/t/topic/617005"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/9/e/a9eb94c4c824d0a21618af48ee502bae2f7e2e76.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/9/7/b97b4d1052ac5d5af74f6e5aef9500c7bc1ab4c7.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/9/7/b97b4d1052ac5d5af74f6e5aef9500c7bc1ab4c7_2_690x437.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/d/7/2d7bef36044dde4bd8a68dc0cdfdd1b0bae208b0.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/d/7/2d7bef36044dde4bd8a68dc0cdfdd1b0bae208b0_2_690x483.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/7/7/c77e5d28af4d52e35dda2ba0048f69b7a904ff33.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/7/7/c77e5d28af4d52e35dda2ba0048f69b7a904ff33_2_690x451.png"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/7/d/87d0dc036202445670d07a561ea6f99def18252e.mp4"
+    ],
+    "experienceLinks": []
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617005",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "目标太大、待办列表太长，启动成本高，导致拖延与焦虑",
+  "extraction": {
+    "problem": {
+      "confidence": "strong",
+      "evidence": "不是我不想做，是目标太大、列表太长，启动成本太高",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:15.726Z"
+    },
+    "audience": {
+      "confidence": "strong",
+      "evidence": "核心用户：面对大目标容易拖延的大学生、备考党、项目推进者",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:15.726Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "系统不生成几十步的长计划，而是强制压缩为 10–12 个微小步骤",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:15.726Z"
+    },
+    "technology": {
+      "confidence": "medium",
+      "evidence": "用 TRAE 搭出单页 HTML/CSS/JS 骨架和极简暖色治愈 UI",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:15.726Z"
+    }
+  },
+  "audience": "面对大目标容易拖延的大学生、备考党、项目推进者",
+  "interaction": "输入焦虑或不想动的目标，AI 限步拆解为 10–12 个微小步骤，一次只展示一步",
+  "technology": "单页 HTML/CSS/JS 骨架，打包为单个交互式 HTML 文件"
+}

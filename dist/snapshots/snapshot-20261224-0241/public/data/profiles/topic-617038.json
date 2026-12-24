@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617038,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617038",
+  "sourceUpdatedAt": "2026-12-23T11:14:22.258Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "ca4f3abf47e56620e9dd28db55c9a268f0bd92db1261d93f265a61de11276b39",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u54312640719737",
+  "mediaStatus": {
+    "images": 19,
+    "videos": 1,
+    "experienceLinks": 1,
+    "sourceLinks": 21
+  },
+  "content": {
+    "text": "下面是按官方模板填好的完整帖子草稿，凡是 【你来填】/【待补】 的地方需要你补充，其余可直接复制使用。 标题 ：校园生活｜圣诞水晶球·集章册：把一座会动的圣诞小镇装进水晶球 标签 ：校园生活 1. 个人介绍 学校与专业 ：【你来填：XX 大学 · XX 专业 · 大几】 基础信息 ： 我是【米莎卡】，一个【大学生】。平时喜欢游戏，接触 Vibe Coding 大约2个月。这个作品的灵感来自想送朋友一个能点开的圣诞礼物。 2. 产品简介 是什么 ：一个纯前端 3D 交互圣诞小游戏（网站）——用浏览器打开，从水晶球内部斜着俯看一座会动的圣诞小镇，点击小镇里的物件集印章、点亮圣诞树，集满触发烟花终章，还会收到小镇居民写给你的一封圣诞贺信。 面向谁 ： 喜欢圣诞、治愈系轻游戏、收集玩法的年轻人与大学生； 想用 3～5 分钟体验一件完整 3D 互动作品的普通用户； 典型场景：课间/睡前的碎片时间、节日氛围体验、把链接丢给朋友一起“云点亮”。 功能与使用路径 ： 打开即玩 ：无需注册下载，进入即生成一座斜俯视角的圣诞小镇，鼠标/手指移动有轻微视差；悬停出现标签。 主线 6 枚印章（集章册引导） ： 小卖部章：点右前方的圣诞小卖部，老板企鹅现身，用雪花币买齐「胡萝卜鼻子 / 红围巾 / 热可可」； 雪人章：点左前方的雪人，给它戴上胡萝卜和红围巾 → 雪人活过来，主街四盏路灯亮起； 圣诞树章：点街尽头的圣诞树，把 5 个发光挂点挂满彩球 → 树灯全亮、树顶星发光； 礼物章：在礼物堆里按老板线索选对盒子（红盒金丝带）→ 盒盖飞起、彩带飘落； 初雪章：拖动画面或点右下角“摇一摇”晃动水晶球 → 雪地被“吹”出雪花亮片和金铃铛； 许愿章：点镇子上方的夜空，写下昵称和愿望 → 愿望星升空，雪地铜牌刻上你的名字。 隐藏 3 枚印章 ：累计摇 10 次雪怪蹦出来跳舞；小卖部开张后连点企鹅老板 3 次得隐藏礼盒；输入 Konami 指令触发 8 秒迪斯科灯光秀。 小镇支线与生机 ：4 盏路灯可玩 3 步 Simon Says 节奏复现；小火车绕着镇子外圈跑；6 位居民各做各的事（抱礼物赶路的行人、拉雪橇的小孩、铲雪人、对树唱歌的颂歌手、捧热可可的人、挥手迎客的居民），点他们会有随机台词；还有沿街巡逻的小狗、姜饼人、小猫、小鸟、驯鹿、4 栋木屋和雪怪。 终章与纪念 ： 集满 6 枚主线章触发终章：四盏路灯依次亮起 → 烟花升空 → 圣诞老人雪橇绕镇盘旋 → “Merry Christmas”标题； 圣诞贺信 ：终章收尾时信纸“贴”到画面中央——信笺、雪花、邮票邮戳、火漆印章，正文称呼你的昵称、引用你的愿望并送上祝福，可保存为 PNG； 立体集邮册 ：3D 斜放硬壳册 + 叠纸 + 线圈装订，盖章时有印章落下、墨迹飞溅的动画； 纪念证书 ：可导出 1600×1131 横版证书 PNG，还能保存场景截图。 存档 ：进度自动写入浏览器本地，刷新不丢，右上角可重置重来。 亮点 ：纯前端零外部 CDN；模型/贴图/招牌/贺信/证书全部由代码或 Canvas 实时生成；WebAudio 实时合成《Jingle Bells》与全部音效；桌面和手机端都适配，62 项自动化端到端验收通过。 产品截图 （发布时直接拖进正文，位置建议如下）： 图 1 小镇全景： 01-小镇全景·初始 1440×900 382 KB 图 2 全收集夜景： 02-小镇全景·全收集 1440×900 274 KB 图 3 集邮册盖章： 03-集邮册-盖章动画 1440×900 131 KB 图 4 终章烟花： 06-终章-烟花与雪橇 1440×900 282 KB 图 5 圣诞贺信： 13-圣诞贺信 1440×900 145 KB 图 6 手机端： 13-圣诞贺信 1440×900 145 KB 3. 体验地址 公开可访问的在线体验链接（已部署，所有人可见） ： 37rhnbwcubzeweda8y4.traesite.cn 圣诞水晶球 · 集章册 圣诞水晶球 · 集章册：在浏览器里点亮一个圣诞夜 （桌面浏览器体验最佳，也支持手机；首次点击后音乐才会响，这是浏览器的自动播放策略。） 4. 演示视频 5. TRAE 实践过程 开发流程 （配图建议见文末）： 先读需求方案书，用 TRAE 从 0 搭出「圣诞水晶球·集章册」：Three.js + TypeScript + Vite 骨架、球体/雪地/灯光/相机、6 主线章 + 3 隐藏章状态机、WebAudio 合成音乐盒。 第一轮大改：把水晶球视角从球外搬进球内，按集邮册需求重做斜放的 3D 相册、叠纸和线圈装订，加入盖章动画；同时加小镇民居与巡逻小狗。 第二轮大改（小镇成型）：重构为球内斜俯约 30° 的机位；扩大地图，新增中央主街与树前广场、4 栋木质美式民居（护墙板/人字坡屋顶/门廊/烟囱/暖窗）、6 位各做各事的居民 NPC、四盏路灯、绕镇小火车；给圣诞树缠上三层错相闪烁的亮光小点；重新校准烟花、愿望星、雪橇、提示高光与所有点击坐标。 第三轮：加终章后的「圣诞贺信」环节（Canvas 绘制信纸 + 邮戳 + 火漆印章，动态引用昵称与愿望），并在终章面板加“重看贺信”。 最后：用 TRAE 一键部署上线（公开可访问链接），并按端到端脚本（62 项断言）验收、截图归档。 开发关键步骤截图 （不少于 3 张，发布时插入）： 图 A： {49750DBD-785A-4478-8BF2-33CB264AE032} 1920×1080 249 KB 图 B： {6C908A26-7604-4DDF-B0D9-CC617F253A11} 1920×1080 267 KB 图 C： {634CC7A4-C8A5-4CD5-B5DF-AD14A0628314} 1920×1080 238 KB 关键任务 Session ID （不少于 3 个，双击 TRAE 对话复制）： Session ID：54312640719737:60c49aa8d8164e3881870a887479f321_6b2b70706580656f97991430.6b2b70706580656f97991432.6b2b70706580656f97991431:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/23 14:55:44) Session ID：54312640719737:4f7b66adaeca40c99d792e21bdd02ad7_6b2b70706580656f97991430.6b2b8b026580656f9799170b.6b2b8b026580656f9799170a:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/23 16:49:06) Session ID：54312640719737:6b1187e2ec934e1dbbb920e696426dc5_6b2b70706580656f97991430.6b2ba0d76580656f979918a4.6b2ba0d76580656f979918a3:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/23 18:22:15) 踩坑与心得 ： Bloom 泛光调参 ：阈值配得太低会把雪地和受光面整片泛光；压主光、抬高阈值，再把树灯做成三层错相闪烁，点亮后才会是清晰的小亮点而不是一团糊。 球内视角的透明物体 ：烟花、彩带、提示光环统一关掉深度测试（ depthTest: false ），否则会被玻璃球深度挡住。 斜俯机位下的遮挡 ：小镇变大后，房子、路灯会挡住后面的人和点，重新布置了 4 栋木屋、居民、角色与路灯的位置，并用射线拾取逐个验证每个交互点都能准确点中。 移动目标的自动化点击 ：小狗和行人一直在走，脚本点它们会偶发点到路过的 NPC，于是给测试加了“点击前暂停目标并让路过的行人让开”的稳定处理。 心得：把玩法做成“看得见的反馈”（点一下就有声音、灯光、动画、台词），玩家会愿意把小镇每个角落都点一遍。 提交前检查清单 ：体验链接可公开访问 （已确认所有人可见）｜标题与「校园生活」赛道一致 ｜产品截图 6 张 ｜个人介绍待你填｜视频链接/压缩版视频待你上传｜开发过程截图 ≥3 张 + Session ID ≥3 个待你补｜ 12 月 25 日截止 。 你把学校/专业和灵感、第一个用户那几句话告诉我，我可以再把「1. 个人介绍」润色成定稿；如果你把 3 个 Session ID 和开发截图截好发我，我可以帮你核对格式和位置。",
+    "excerpt": "下面是按官方模板填好的完整帖子草稿，凡是 【你来填】/【待补】 的地方需要你补充，其余可直接复制使用。 标题 ：校园生活｜圣诞水晶球·集章册：把一座会动的圣诞小镇装进水晶球 标签 ：校园生活 1. 个人介绍 学校与专业 ：【你来填：XX 大学 · XX 专业 · 大几】 基础信息 ： 我是【米莎卡】，一个【大学生】。平时喜欢游戏，接触 Vibe Coding 大约2个月。这个作品的灵感来自想送朋友一个能点开的圣诞礼物。 2. 产品简介 是什么 ：一个纯前端 3D 交互圣诞小游戏（网站）——用浏览器打开，从水晶球内部斜着俯看一座会动的圣诞小镇，点击小镇里的物件集印章、点亮圣诞树，集满触发烟花终章，还会收到小镇居民写给你的一封圣诞贺信…",
+    "title": "校园生活｜圣诞水晶球·集章册：把一座会动的圣诞小镇装进水晶球",
+    "postUrl": "https://forum.trae.cn/t/topic/617038"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/b/d/6bd5427b2860be6f10a0ff7020b4924a88c579fc.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/b/d/6bd5427b2860be6f10a0ff7020b4924a88c579fc_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/2/b/32bc5850b69a3bcb76a9c657d7d569b840a2af1d.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/2/b/32bc5850b69a3bcb76a9c657d7d569b840a2af1d_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/3/f/03f418cf733f8ab5b445c76f2e6c31bb903a8a74.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/3/f/03f418cf733f8ab5b445c76f2e6c31bb903a8a74_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/c/d/3cdb749b2bb0474477fafe3f42b75edd036ad2ff.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/c/d/3cdb749b2bb0474477fafe3f42b75edd036ad2ff_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/2/5/d25c34b2f5e5f98622500575c6a149802d9693e6.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/2/5/d25c34b2f5e5f98622500575c6a149802d9693e6_2_690x431.jpeg",
+      "https://37rhnbwcubzeweda8y4.traesite.cn/favicon.svg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/8/a/f8a3cdf5f9b65a9011d316aedd2ac1e7781e539c.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/a/0/ca08793b552b24bcee5f71f797d19de06f5f30e8.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/a/0/ca08793b552b24bcee5f71f797d19de06f5f30e8_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/8/7/887cb692192e3dfc984a2ea840cb01cd9d8313ed.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/8/7/887cb692192e3dfc984a2ea840cb01cd9d8313ed_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/9/c/a9c0f7923ee71bc6c85dfa2a67f5d31018e891f2.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/9/c/a9c0f7923ee71bc6c85dfa2a67f5d31018e891f2_2_690x388.png",
+      "https://forum.trae.cn/images/emoji/twitter/white_check_mark.png?v=15"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/1/9/e19d5f1804e24afbc395161f3634a9aaa0aab326.mp4"
+    ],
+    "experienceLinks": [
+      "https://37rhnbwcubzeweda8y4.traesite.cn"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617038",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "audience": "喜欢圣诞、治愈系轻游戏、收集玩法的年轻人与大学生，想用 3～5 分钟体验完整 3D 互动作品的普通用户",
+  "extraction": {
+    "audience": {
+      "confidence": "strong",
+      "evidence": "喜欢圣诞、治愈系轻游戏、收集玩法的年轻人与大学生",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.850Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "点击小镇里的物件集印章、点亮圣诞树，集满触发烟花终章",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.850Z"
+    },
+    "technology": {
+      "confidence": "strong",
+      "evidence": "Three.js + TypeScript + Vite 骨架",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.850Z"
+    }
+  },
+  "interaction": "浏览器打开球内视角小镇，点击物件集印章、点亮圣诞树，集满触发烟花终章并收到贺信",
+  "technology": "Three.js + TypeScript + Vite，纯前端零外部 CDN，WebAudio 实时合成音乐，Canvas 绘制信纸"
+}

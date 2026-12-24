@@ -1,0 +1,1 @@
+下一轮：数据体现终检，只改 public/app.js，修筛选/对照/大数字不一致，写 docs/DATA2_EVIDENCE.md，立刻执行。

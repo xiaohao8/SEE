@@ -1,0 +1,73 @@
+{
+  "functional": {
+    "mapNodes": 59,
+    "nodeClickChanged": true,
+    "currentNodeSeq": "617103",
+    "relationLinks": 147,
+    "relationNodes": 59,
+    "relationCaption": "文本相似候选（算法观察，全部未人工核验）· 相似边 ≠ 合作、≠ 互相引用ⓘ算法 tfidf-text-v1 发现两篇公开原帖用词相近，生成的候选。≠ 作者合作、≠ 互相引用。星点大小 = 候选边数 · 147 条边 · 1 个连通分量 · 0 站无候选边",
+    "searchCount": "符合筛选 1 / 59 站",
+    "searchVisible": 1,
+    "titleSortDiffers": true,
+    "compareTable": true,
+    "compareRows": 3,
+    "compareRowLabels": [
+      "收录状态",
+      "可达性巡检",
+      "原始证据"
+    ],
+    "ticketFlipped": true,
+    "ticketRestored": true
+  },
+  "downloadsBefore": [
+    "see-compare-616505-617107.json",
+    "see-correction-617103-update.json"
+  ],
+  "downloadsAfter": [
+    "see-compare-616505-617107.json",
+    "see-correction-617103-update.json"
+  ],
+  "data": {
+    "status": "59 站公开快照 · connected 0（尚未核验）",
+    "heroTotal": "59",
+    "heroPages": "59 / 59",
+    "heroConnected": "0",
+    "diffChips": [
+      "1新增",
+      "0字段变化",
+      "1移除",
+      "0状态变化",
+      "关系新增 10 · 变化 25 · 移除 11"
+    ],
+    "healthKpis": [
+      "公开作品 / indexedi59总站数 59；收录 ≠ 作者授权、推荐或背书作品出现在公开赛区帖中，已收进本次快照。≠",
+      "巡检可达 / linkOki59 / 59linkBad 0；可达 ≠ 内容一定准确或作品可体验最近一次巡检中公开原帖 ",
+      "双向航线 / connectedi0尚未核验，不代表现实中不存在；不得读作已连接有公开证据支撑且经核验的创作者互链。当前",
+      "候选关系 / edgesi147人工核验 0 条；177 个定向候选；算法 tfidf-text-v1算法 tfidf-",
+      "变化报告 / diffi+1 · 0 · -1新增 / 公开字段变化 / 移除；状态变化 0；58 条仅内部路径迁移，不"
+    ],
+    "correctionOptions": 59,
+    "filterSelects": 4,
+    "sortSelect": true
+  },
+  "copy": {
+    "indexedBoundary": true,
+    "relationBoundary": false,
+    "algorithmNote": false,
+    "correctionBoundary": true,
+    "connectedBoundary": true
+  },
+  "tokens": {
+    "colorBg": "#0a0e14",
+    "accent": "#e8c07a",
+    "radiusLg": "22px",
+    "fontSans": "\"Noto Sans SC\", \"Source Han Sans SC\", \"PingFang SC\", \"Hiragino Sans GB\", \"Helvetica Neue\", Arial, sans-serif",
+    "panelRadius": "28px",
+    "panelBackdrop": "blur(24px) saturate(1.6)"
+  },
+  "reducedMotion": {
+    "transitionDuration": "1e-05s",
+    "animationDuration": "1e-05s"
+  },
+  "exceptions": []
+}

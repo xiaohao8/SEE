@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617088,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617088",
+  "sourceUpdatedAt": "2026-12-23T12:27:12.014Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "7ad0911e5179de72314f65830b653cb7dbccf81dbab66bb74021affb4b55cdb8",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "小杨子",
+  "mediaStatus": {
+    "images": 62,
+    "videos": 0,
+    "experienceLinks": 2,
+    "sourceLinks": 64
+  },
+  "content": {
+    "text": "智题 ZhiTi｜一名数学老师，用 AI 打造自己的智能题库与组卷工作台 从一道数学题，到一整份试卷。 一、个人介绍 大家好，我是小杨子，目前就读于西安科技大学安全工程专业，是一名在读研究生，同时也是一名独立的初中数学老师。 除了日常的科研学习之外，我还在持续进行数学教学、课程研发、教学资料整理和自媒体内容创作。 我并非计算机专业出身，但随着 AI 编程工具的发展，我开始尝试将自己在学习和工作中遇到的实际问题，通过软件开发的方式解决。 智题 ZhiTi，就是这样一个源于真实教学需求的作品。 01.为什么想做智题？ 在日常备课过程中，我需要经常整理历年真题、制作专题讲义、准备章节测试，以及根据不同学生的学习情况编制针对性的练习卷。 但在这个过程中，我发现自己花费了大量时间处理一些重复性的工作： 从不同的 PDF 试卷和 Word 讲义中筛选题目； 将截图中的数学题重新录入 Word； 手动编辑根号、分式、方程组等复杂数学公式； 整理题目的知识点、难度、答案和解析； 重新排版，制作学生卷和教师讲评资料。 电脑里的试卷越来越多，但真正需要某一道题的时候，仍然要在不同文件和文件夹之间反复寻找。 我拥有很多试卷，却没有一个真正属于自己的、可以持续积累和使用的数学题库。 于是，我开始思考，能不能通过 AI，把这些散落在电脑里的试卷和讲义转化为结构化的教学资源，再根据实际教学需求重新组织和使用？ 智题的第一个目标用户，其实就是我自己。 我希望它能够解决自己每天备课时遇到的问题，并逐渐成为一款能够服务更多数学老师的专业教研工具。 这一次，我借助 TRAE，将这个想法一步步变成了真正能够运行的软件。 01_品牌主视觉封面 1920×1080 466 KB 图1 品牌主视觉封面 二、产品简介 2.1 产品定位 智题 ZhiTi 是一款面向数学教师的 AI 智能题库与组卷工作台，以 Windows 桌面端为主要产品形态，同时提供产品官网和 Web 交互演示端。 通过本地文档解析、OCR、可配置的多模态大模型、结构化题库和智能组卷技术，实现从原始试卷导入到专业教学试卷输出的完整业务流程。 2.2 目标用户 中小学数学教师； 独立教师及个人教育工作者； 教育自媒体创作者； 教研人员与教育培训机构。 主要应用于日常备课、专题训练、历年真题整理、章节测验、期末复习和个性化练习卷制作等教学场景。 2.3 产品核心架构 智题围绕三个核心功能模块展开： 智能录题 + 智能题库 + 智能组卷 在此基础上，形成完整的教研工作流程： 试卷导入 → OCR / AI 智能识别 → 智能切题 → 教师复核 → 结构化题库 → 智能组卷 → 专业试卷导出。 我希望智题不仅是一款能够识别数学题目的工具，更是一套帮助教师建设个人教学资源库的数字化工作台。 02_产品架构与完整业务流程图 1920×1200 238 KB 图2 产品架构与完整业务流程图 2.4 核心功能 01 教师工作台 教师工作台是进入智题后的统一业务入口。 在这里，教师能够查看题库资源、待审核题目、近期录题记录、知识点覆盖情况以及试卷管理等信息，并快速进入智能录题、智能题库和智能组卷模块。 工作台统计数据来源于实际业务数据库，而不是仅用于展示的静态页面。 03_教师工作台 1920×1200 359 KB 图3 教师工作台 02 智能录题——多格式试卷统一导入 智题将不同格式的教学资料整合到了一个统一的智能录题工作台。 目前支持： PDF 试卷导入； Word（DOCX）试卷与讲义导入； PNG、JPG 等图片导入； 多文件批量导入； 拖拽上传； Ctrl+V 直接粘贴数学题截图； 自动识别文件类型； 录题任务管理、取消、重试与历史记录。 教师不需要手动判断应该使用哪一种解析方式，只需要将资料拖入工作台，点击「开始智能识别」。 系统会根据文件类型与引擎状态选择相应的处理流程。 04_统一智能录题 1920×1200 231 KB 图4 统一智能录题 05_多格式批量导入 1920×1200 329 KB 图5 多格式批量导入 03 OCR + AI 混合识别 数学试题识别不仅涉及普通文字，还涉及分式、根号、指数、函数表达式、几何图形等复杂内容。 为了更好地适应数学教学场景，智题采用多种技术相互配合的识别架构： 本地文档解析：提取 Word 和文本型 PDF 中的文字、公式与原始结构； PaddleOCR：提供本地离线文字识别能力； 版面分析：识别试题区域及题号； 多模态 AI：辅助理解题目内容、结构化公式与修正识别冲突； 人工复核：确保题目最终由教师确认。 目前已完成 PaddleOCR 本地 CPU 离线运行环境的集成，并实现可配置的多模态模型接口和混合识别流程。 即使没有配置商业大模型 API，也可以使用本地文档解析和离线 OCR 等基础功能。 06_OCR与AI混合识别架构 1920×1200 253 KB 图6 OCR与AI混合识别框架 04 智能切题 对于整页试卷，智题可以根据题号和版面信息推荐题目区域，辅助教师将整份试卷拆分为独立题目。 目前支持： 普通单栏试卷自动推荐切题； 清晰双栏试卷阅读顺序处理； 手动框选题目区域； 切题框移动与缩放； 题目合并、拆分与重新编号； 局部重新识别； 题目与配图的人工关联； 批量识题任务管理。 对于复杂跨页题目、密集双栏和含图题目，系统保留原卷并提供人工调整能力。 07_智能切题画布 1920×1200 409 KB 图7 智能切题画布 05 数学公式编辑与教师复核 数学教学对试题准确性的要求很高，一个负号或者一个指数的错误，都可能改变整道题目的含义。 因此，我没有让 AI 识别结果直接进入正式题库，而是设计了独立的教师复核工作台。 教师能够在同一个页面中查看： 原始试卷及题目区域； 题目目录和审核进度； 结构化题干； 数学公式； 选项、答案与解析； 原始配图； 知识点和难度； OCR 与 AI 之间的识别冲突。 使用 MathLive 与 KaTeX 实现数学公式编辑和渲染，识别后的数学题可以直接修改，而不是只能作为一张图片保存。 同时支持逐题确认、异常筛选、暂存待处理、快捷键操作和批量补充空白属性等功能。 AI 负责候选，教师负责决定。 这是智题在设计过程中一直坚持的原则。 08_教师复核工作台 1920×1200 438 KB 图8 教师复核工作台 09_数学公式与几何图形编辑 1920×1200 452 KB 图 9 数学公式与几何图形编辑 阶段01_产品立项与工程架构搭建 910×1029 74.4 KB 06 智能题库——打造属于自己的教研资产 完成识别与审核后，题目将进入教师自己的结构化数学题库。 目前支持： 题目分类与检索； 教材章节与知识点管理； 题型、难度、考点筛选； 数学公式及配图展示； 题干、选项、答案和解析编辑； 题目来源追溯； 题目版本管理； 题目审核； 试题篮管理。 我希望教师每一次整理试卷的过程，都能形成可以重复利用的教学资源，而不是使用结束后就被遗忘在文件夹中。 10_智能题库 1920×1200 490 KB 图 10 智能题库 07 智能组卷——根据教学需求生成试卷 智能组卷是智题的另一项核心能力。 教师可以根据教学需求设置知识点范围、试题数量、题型、难度和总分，系统从已有题库中筛选符合条件的题目，并提供组卷诊断。 同时支持： 试题篮手动组卷； AI 辅助生成组卷方案； 知识点与题型约束； 缺题诊断； 替换与补充题目； 调整题目顺序； 修改题目分值； 锁定指定题目； 保存试卷草稿； 冻结试卷版本。 在这个过程中，教师始终能够自主调整试卷，而不是被动接受一份由 AI 自动生成的试卷。 11_智能组卷 1920×1200 353 KB 图11 智能组卷 08 专业试卷预览与导出 为了适应不同教学场景，智题支持一次组卷，生成三类独立的教学材料： 学生卷： 用于学生练习与考试，不显示答案及解析。 答案卷： 用于教师快速核对答案和批改试卷。 教师解析卷： 用于课堂讲评，保留答案和解析信息。 目前已经实现： A4 试卷预览； DOCX 文件真实导出； 原生可编辑数学公式； 打印及另存 PDF； 学生卷、答案卷和教师解析卷的内容隔离。 教师可以在导出的 Word 文档基础上继续编辑和调整试卷。 12_试卷编辑与专业导出 1920×1200 452 KB 图12 试卷编辑与导出 09 AI 模型中心 智题不强制绑定某一家 AI 模型服务商。 用户可以根据自身需求，自主配置： 模型服务商； Base URL； 模型 ID； API Key； 不同任务对应的模型； 请求超时及重试策略。 系统提供调用记录、失败处理及取消机制。 产品以本地数据存储为基础，默认不自动上传试卷或调用外部模型，涉及外部 AI 识别时需要用户主动确认。 13_AI模型中心与本地数据 1920×1200 393 KB 图13 AI模型中心与本地数据 2.5 当前开发成果 截至本次参赛提交，智题已经完成 v1.0.0-rc01 参赛候选版本，并形成以下交付成果： 独立可运行的 Windows 桌面软件； 内置本地离线 OCR 引擎； 完整的智能录题、智能题库和智能组卷流程； 可编辑数学公式与教师复核功能； 三类真实 DOCX 教学试卷输出； 独立产品宣传官网； Web 离线交互演示端； 90 秒真实软件操作演示视频。 最新候选版本完成了独立解压运行验证，22 项专项回归测试全部通过。 在一份实际讲义的解析测试中，通过多轮解析规则优化，题目成卡数量由早期的 22 道提升至 70 道，367 处公式结构能够写入可编辑草稿。 这一结果仅代表该测试讲义的解析表现，并不代表所有试卷的识别准确率。 目前，复杂跨页题目、扫描型 PDF 自动切题、复杂图形识别及真实商业多模态模型质量仍是后续需要持续优化的方向。包括后续会出现智能讲义，解决独立老师手搓讲义的困境，还有学生空间，里面可以上传所教学生的错题、每次重大考试的试卷，针对薄弱的地方进行分析。 三、产品体验地址 智题官方网站 智题 ZhiTi 智题 ZhiTi · 从一道数学题，到一整份试卷 由一线数学教师发起，借助 TRAE 将真实教研需求转化为可运行的数学教学工具。为数学教师打造的 AI 题库与智能组卷工作台。 官网包含产品介绍、核心功能展示、真实软件截图、交互式产品体验以及试卷导出样例。 Web 在线交互演示 37rh533iyfujagfgfym.traesite.cn 智题 ZhiTi · Web 体验端 通过 TRAE 部署的公开体验页面，无需安装桌面客户端即可了解产品界面与核心业务流程。 Web 端为离线交互演示版本，完整的本地 OCR 和桌面文件处理能力以 Windows 客户端为准。 15_产品官网与体验入口 1920×1200 328 KB 图15 产品官网与体验入口 四、产品演示视频 本次演示视频基于最新参赛候选版本的真实软件运行过程录制，时长为 90 秒。 主要展示： 智题教师工作台； PDF、Word、图片统一导入； 本地 OCR 与智能录题； 题目复核与数学公式编辑； 结构化智能题库； 智能组卷与试卷编辑； 学生卷、答案卷和教师解析卷导出。 视频中的部分识别等待过程经过剪辑压缩，未使用虚构的识别结果。 【上传视频：智题 ZhiTi 90 秒产品演示】 视频公开链接：【上传后填写】 五、TRAE 实践过程 5.1 从教学需求出发，完成产品设计 在项目最初阶段，我并没有直接让 TRAE 开发一个题库软件。 而是首先结合自己的教学工作，梳理出教师从获取试卷、整理题目、建立题库到生成新试卷的完整工作流程。 随后借助 TRAE 进行产品需求分析、功能模块划分、数据结构设计以及桌面端工程架构搭建。 通过不断讨论和调整，逐步明确了智题的核心架构： 智能录题、智能题库、智能组卷。 阶段01_产品立项与工程架构搭建 910×1029 74.4 KB TRAE 实际开发截图 01：产品规划、需求分析或工程架构搭建 5.2 完成核心业务开发 在明确产品方向后，开始借助 TRAE 逐步开发核心业务模块。 包括： Electron 桌面端工程； React 前端界面； SQLite 本地业务数据库； Word 与 PDF 解析； 题目结构化存储； 教师审核与版本管理； 智能组卷算法； 数学公式编辑与试卷导出。 在这一阶段，开发的重点是先将完整的业务流程运行起来，而不是单纯制作能够展示的静态页面。 阶段02_智能题库组卷与DOCX导出 910×1029 48.7 KB TRAE 实际开发截图 02：核心业务开发、数据库或组卷功能 5.3 解决数学 OCR 与 AI 识别问题 数学题目识别是智题开发过程中最有挑战性的部分之一。 早期，我对本地 OCR 和多模态 AI 进行了对照实验。 实验中发现，传统 OCR 容易漏掉数学上标、填空横线等内容，而多模态模型虽然能够理解部分数学结构，却可能产生过宽的切题边界。 于是，我与 TRAE 一起分析这些问题，逐步建立了融合识别方案： 利用本地 OCR 和版面分析定位题目区域，利用多模态模型辅助内容理解和结构化修正，再通过教师复核确保最终题目质量。 开发过程中还遇到了 PaddleOCR 在 Windows 中文路径下无法正常加载、运行库体积较大等问题。 通过使用独立 ASCII 缓存目录、隔离运行环境以及优化运行库打包方式，逐步解决了这些软件工程问题。 阶段03_AI识题混合路由与边界验证 910×1029 81.7 KB TRAE 实际开发截图 03：PaddleOCR 集成、混合识别开发与问题修复 5.4 持续优化 UI 与教师操作体验 软件能够运行之后，我发现距离真正适合教师使用，还有很长一段距离。 早期的智题界面入口较多，导入、OCR、AI 识别与审核相互分散，字体、按钮与信息层级也不够统一。 于是，我重新梳理了产品的信息架构和视觉设计。 经过多轮调整，将 PDF、Word、图片、OCR 与 AI 整合到统一的智能录题工作台中，让教师不需要关心底层技术细节，只需要关注自己的教学任务。 同时完成品牌视觉统一、数学题目复核工作台重构、知识点管理优化、智能组卷和试卷导出界面的完善。 阶段04_极简智能录题与复核优化 910×1029 65.8 KB TRAE 实际开发截图 04：UI 重构与统一智能录题开发 5.5 软件测试、打包与官网部署 在主要功能完成之后，利用 TRAE 继续进行自动化测试、真实运行验收、独立 Windows 运行包构建以及产品官网开发。 整个过程不仅检查功能能否运行，还验证了： 软件解压后能否独立启动； 本地 OCR 能否离线运行； 数学公式能否正常编辑和渲染； 教师确认前是否会错误入库； 三类试卷导出是否正确隔离； 不同窗口分辨率下的界面适配； 历史数据和稳定版本是否得到保护。 最后，通过 TRAE 将智题产品官网和 Web 演示端部署到公开可访问的地址，形成完整的参赛作品。 阶段05_最终构建验收与官网公开部署 910×1029 61.2 KB TRAE 实际开发截图 05：自动化测试、软件打包或官网部署 5.6 TRAE 关键开发任务 Session ID 关键开发任务 Session ID 智题产品立项与工程架构开发 智能题库、组卷及专业导出开发 PaddleOCR 与 AI 混合识别开发 智能录题与教师复核工作台优化 最终版本构建、验收及官网部署 142298112335632:53b7e2600e9944a2851ee86f5039f427_6b1e89387f7f0e143feee197.6b1ea58e7f7f0e143feee57b.6b1ea58e7f7f0e143feee57a:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/13 22:02:54) image 980×952 57.5 KB 第一次UI界面的规划：142298112335632:4a0be1eca9a5436eaedc798463f2ddab_6b1e89387f7f0e143feee197.6b1ec65155d36a72e9c4618c.6b1ec65155d36a72e9c4618b:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/14 00:22:41) image 1021×973 37.4 KB image 1000×934 51.3 KB 组卷任务的开发：142298112335632:3545ca95e98242adb6d41088fd6ccbff_6b1e89387f7f0e143feee197.6b1ff14cf4664018070003ad.6b1ff14cf4664018070003ac:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/14 21:38:20) image 987×988 62.1 KB 142298112335632:38c95616c8bb4709a05fdc75e4588da7_6b1e89387f7f0e143feee197.6b2211515462afd36446c828.6b2211515462afd36446c827:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/16 12:19:29) image 974×963 74.2 KB 142298112335632:59b209fef0324943a7c7a67de5fd850a_6b1e89387f7f0e143feee197.6b236c1036308891a359c099.6b236c1036308891a359c098:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/17 12:58:56) image 978×959 64.9 KB Word文档输入进行OCR录入：142298112335632:7456c831df4c46bc8a4bd24402f722fc_6b1e89387f7f0e143feee197.6b23a7d836308891a359ca6f.6b23a7d836308891a359ca6e:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/17 17:14:00) image 983×973 67.5 KB 重新UI界面设计：142298112335632:3405c7ca6f424441b46f350ca583a927_6b1e89387f7f0e143feee197.6b241385cf3ae9a9e94f4ee1.6b241385cf3ae9a9e94f4ee0:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/18 00:53:25) image 987×957 72 KB 色彩重新设计：142298112335632:006cf6b78ef14b2ab3a64da9e023e8e3_6b1e89387f7f0e143feee197.6b24157dcf3ae9a9e94f4f32.6b24157dcf3ae9a9e94f4f31:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/18 01:01:49) image 993×968 45.7 KB 官网开发：142298112335632:37d1ac6964ce432fa09e4a87aa7070be_6b1e89387f7f0e143feee197.6b28f97db3e46325f1c81139.6b28f97db3e46325f1c81138:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/21 18:03:41) image 983×971 55.7 KB 第一个版本参赛冻结：142298112335632:3a063b9d53de40bf8922545f13c3b716_6b1e89387f7f0e143feee197.6b2b7eed039e0c0616e0a16f.6b2b7eed039e0c0616e0a16e:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/23 15:57:33) image 967×930 56.9 KB 5.7 开发心得 这次使用 TRAE 开发智题，让我最大的感受是：一个人即使并非计算机专业出身，也可以从自己熟悉的行业出发，尝试创造真正解决实际问题的软件。 在这个过程中，我不仅需要告诉 AI 应该开发什么，还需要不断地以真实用户的身份体验产品、发现问题、验证结果，再推动下一轮优化。 对于我来说，TRAE 不仅是一个帮助我编写代码的工具，更是将教学经验转化为软件产品的开发伙伴。 智题目前还不是一个完美的产品，但它已经从最初的想法，发展成为具备完整业务流程、能够真正运行的数学教研工作台。 未来，我会继续完善数学试题识别、复杂公式处理、智能组卷和教师使用体验，并尝试在自己的教学工作中持续使用和优化它。 希望智题能够让更多数学老师减少重复性的资料整理工作，把更多精力投入到教学本身。 智题 ZhiTi——从一道数学题，到一整份试卷。 由数学老师设计，为数学老师服务。 #TRAE创造力大赛 trae #VibeCoding #AI教育 #智能题库 #智能组卷",
+    "excerpt": "智题 ZhiTi｜一名数学老师，用 AI 打造自己的智能题库与组卷工作台 从一道数学题，到一整份试卷。 一、个人介绍 大家好，我是小杨子，目前就读于西安科技大学安全工程专业，是一名在读研究生，同时也是一名独立的初中数学老师。 除了日常的科研学习之外，我还在持续进行数学教学、课程研发、教学资料整理和自媒体内容创作。 我并非计算机专业出身，但随着 AI 编程工具的发展，我开始尝试将自己在学习和工作中遇到的实际问题，通过软件开发的方式解决。 智题 ZhiTi，就是这样一个源于真实教学需求的作品。 01.为什么想做智题？ 在日常备课过程中，我需要经常整理历年真题、制作专题讲义、准备章节测试，以及根据不同学生的学习情况编制针对性的练习卷。…",
+    "title": "【TRAE大学生创造力大赛】学习科研|用 AI 打造自己的智能题库与组卷工作台",
+    "postUrl": "https://forum.trae.cn/t/topic/617088"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/2/b/42be2fd3b958b95d7960a4c7cd2240a1cd9743fc.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/2/b/42be2fd3b958b95d7960a4c7cd2240a1cd9743fc_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/b/f/bbfbb9d5041d12ff398ddb246f7b92332ef51316.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/b/f/bbfbb9d5041d12ff398ddb246f7b92332ef51316_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/d/f/8df986f1ffaa8cb528d9a45266204c1060c68561.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/d/f/8df986f1ffaa8cb528d9a45266204c1060c68561_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/d/1/4d1cf99bef2112c2661bd4062e8f511b775d1c52.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/d/1/4d1cf99bef2112c2661bd4062e8f511b775d1c52_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/a/2/ea267005949f4289d1b40f3f53d9b26548f642a9.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/a/2/ea267005949f4289d1b40f3f53d9b26548f642a9_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/f/0/5f0f48115e2fc884d931c5051aedd0f0c8fa857e.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/f/0/5f0f48115e2fc884d931c5051aedd0f0c8fa857e_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/0/8/2088060f7157f8adcbb0adf47457328ecfeaa6b0.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/0/8/2088060f7157f8adcbb0adf47457328ecfeaa6b0_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/e/1/be1be363b939a15e092257f4ef5d6ed5ec91c02e.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/e/1/be1be363b939a15e092257f4ef5d6ed5ec91c02e_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/9/a/29a0c4f5972ff28bcb9577a3a8f51cca411e4a87.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/9/a/29a0c4f5972ff28bcb9577a3a8f51cca411e4a87_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/6/7/467bd043b297fa8cc201fede84b0b0acac8da4aa.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/6/7/467bd043b297fa8cc201fede84b0b0acac8da4aa_2_442x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/6/8/e68b35e0f5d38efada954857a398eed1172d88f6.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/6/8/e68b35e0f5d38efada954857a398eed1172d88f6_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/4/4/044690256130b88c33c70621cbbd7cddd28bedc1.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/4/4/044690256130b88c33c70621cbbd7cddd28bedc1_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/f/2/0f2feb069ac30cd9db0675d52a15c8fd54d5ca03.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/f/2/0f2feb069ac30cd9db0675d52a15c8fd54d5ca03_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/8/7/e873fddfa58bc2d59a193efaf492dd3bfce2d9ab.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/8/7/e873fddfa58bc2d59a193efaf492dd3bfce2d9ab_2_690x431.png",
+      "https://37rh533iyfujagfgfym.traesite.cn/assets/img/logo/zt-app-icon.png",
+      "https://37rh533iyfujagfgfym.traesite.cn/assets/img/og-zhiti-cover.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/9/2/792a951e3005c7f02d709465b682f7b459c1e9d4.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/9/2/792a951e3005c7f02d709465b682f7b459c1e9d4_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/5/d/55dd2860b38ce08a5ad9fe810137cfa20e725479.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/5/d/55dd2860b38ce08a5ad9fe810137cfa20e725479_2_442x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/8/d/f8d1baa1c76f18085fd2666aa855f5b0482f7971.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/8/d/f8d1baa1c76f18085fd2666aa855f5b0482f7971_2_442x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/a/1/4a1e7d4947f6b5fb67574c0450eb33d0d6bc0e99.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/a/1/4a1e7d4947f6b5fb67574c0450eb33d0d6bc0e99_2_442x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/7/7/e7742f618f111a15ecef65024a6f79d77ca75b61.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/7/7/e7742f618f111a15ecef65024a6f79d77ca75b61_2_442x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/b/0/3b086f59c46de6bb578766c997ea86003751394a.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/b/0/3b086f59c46de6bb578766c997ea86003751394a_2_514x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/3/4/6340c361ebca4be69d3f34830893fc18c5bad335.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/3/4/6340c361ebca4be69d3f34830893fc18c5bad335_2_524x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/b/d/abd21d8e4690e0a52238e61bad2db167e7c4d357.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/b/d/abd21d8e4690e0a52238e61bad2db167e7c4d357_2_535x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/9/c/e9c8e4c2eaea48a6fc79991370ec3acf95090517.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/9/c/e9c8e4c2eaea48a6fc79991370ec3acf95090517_2_499x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/3/3/33348afddfc020844682ee4b8c8be000aa15bed1.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/3/3/33348afddfc020844682ee4b8c8be000aa15bed1_2_505x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/f/8/ef81c401439d1ce715d5a620ff212ba85e9f5018.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/f/8/ef81c401439d1ce715d5a620ff212ba85e9f5018_2_509x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/b/a/bbad796e98cb0db95e21e519f19b3210e0f1cac3.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/b/a/bbad796e98cb0db95e21e519f19b3210e0f1cac3_2_505x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/b/0/bb0789cd3fdd394af87de6414a6ca889adb517b6.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/b/0/bb0789cd3fdd394af87de6414a6ca889adb517b6_2_515x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/a/9/1a95aac6cc66a40e8dc3fd0a79e9a4bc346c1cb1.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/a/9/1a95aac6cc66a40e8dc3fd0a79e9a4bc346c1cb1_2_512x499.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/9/9/e99f73a1165cfb7c52e9967ef69decd57ed2e9a3.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/9/9/e99f73a1165cfb7c52e9967ef69decd57ed2e9a3_2_506x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/7/a/17aba0356ceb34d470058f1c3583f7190092fb7b.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/7/a/17aba0356ceb34d470058f1c3583f7190092fb7b_2_519x499.png"
+    ],
+    "videos": [],
+    "experienceLinks": [
+      "https://37rh533iyfujagfgfym.traesite.cn/",
+      "https://37rh533iyfujagfgfym.traesite.cn/web/index.html"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617088",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "备课反复手工录题、编公式、排版，试卷散在文件夹找不到，缺可持续积累的个人题库",
+  "extraction": {
+    "problem": {
+      "confidence": "medium",
+      "evidence": "我拥有很多试卷，却没有一个真正属于自己的、可以持续积累和使用的数学题库",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:28.729Z"
+    },
+    "audience": {
+      "confidence": "strong",
+      "evidence": "中小学数学教师；独立教师及个人教育工作者；教育自媒体创作者；教研人员与教育培训机构",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:28.729Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "试卷导入 → OCR / AI 智能识别 → 智能切题 → 教师复核 → 结构化题库 → 智能组卷 → 专业试卷导出",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:28.729Z"
+    },
+    "technology": {
+      "confidence": "strong",
+      "evidence": "Electron 桌面端工程；React 前端界面；SQLite 本地业务数据库",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:28.729Z"
+    }
+  },
+  "audience": "中小学数学教师、独立教师及个人教育工作者、教育自媒体创作者、教研人员与教育培训机构",
+  "interaction": "导入试卷→OCR/AI 识别→智能切题→教师复核入题库→设置约束智能组卷→导出三类试卷",
+  "technology": "Electron + React 桌面端，SQLite 本地数据库，PaddleOCR 本地离线识别，MathLive/KaTeX 公式渲染"
+}

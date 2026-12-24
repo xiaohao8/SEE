@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617046,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617046",
+  "sourceUpdatedAt": "2026-12-23T11:14:34.713Z",
+  "collectedAt": "2026-12-23T14:46:43.262Z",
+  "contentHash": "c2734eef46fc6b15ea52e9b684e0c9d989b8f55185693ec8139937922059783e",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": null,
+  "mediaStatus": {
+    "images": 24,
+    "videos": 1,
+    "experienceLinks": 0,
+    "sourceLinks": 32
+  },
+  "content": {
+    "text": "TRAE 官方中文社区 【 AI 硬件】半导体热氧化虚拟实验平台——基于 ESP32-S3 闭环温控的管式炉教学样机 TRAE 大学生创造力大赛专区 AI硬件 u3106600348029466 2026 年12 月 23 日 11:14 1 0.我是？ 我来自西南交通大学集成电路学院，是一个平平无奇的普通人，仅此而已。 1. 项目概述 本项目面向微电子、集成电路及自动化相关专业的实验教学，将桌面管式炉样机与硅片热氧化仿真系统结合，用于演示加热功率、温度响应与氧化层生长之间的关系。 学生连接样机的 Wi-Fi 热点后，可在浏览器中启动实验，依次观察环境校准、分段升温、稳温、模拟氧化和冷却过程。实验结束后，可结合温度曲线与功率记录，分析热惯性、控制误差及工艺条件对实验结果的影响。 项目演示视频（2 分 54 秒） 【【ESP32】从代码到实物结课项目：半导体热氧化虚拟实验平台】 download 2568×1926 339 KB 图 1 实体样机及原机实验完成界面 2. 系统组成与技术方案 2.1 实体结构与数据采集 样机采用 3D 打印炉体、支架及底座，配有电阻丝加热组件和电机风扇。ESP32-S3 通过 NTC 热敏电阻采集温度，通过 PWM 信号控制 MOS 驱动板调节加热功率。OLED 显示实时温度及变化趋势。 download 1920×2560 894 KB 图 2 测温电路、显示模块与风扇的原型搭建 2.2 核心技术难点与控制策略 （1）热惯性与测温滞后。 降低加热功率后，电阻丝和周围结构储存的热量仍会向探头传递。若等到温度达到目标值才降功率，容易产生超调。若过早降功率，输入热量可能只够抵消散热，导致温度长期停在目标值以下。 （2）基于实测数据的温度预测。 原机采用一阶惯性加纯滞后模型，从升温和降温数据中估计热增益 K、时间常数 τ 和响应滞后 L。控制器每 0.5 秒更新一次，以当前滤波温度为初值，按时间顺序代入尚未充分反映在测温结果中的历史 PWM 指令。单步预测公式为 Tₖ₊₁ = Tₖ + (T环境 + K × uₖ − Tₖ) × (1 − e^(−Δt/τ)) 其中，uₖ 为以百分数表示的占空比，K 表示占空比每增加一个百分点对应的稳态温升，Δt 为更新间隔。预测窗口覆盖响应滞后 L 及约 1 秒的滤波延迟。控制器根据预测温度提前调低输出，并结合最近 11 个采样点估算的升温速率识别停滞。 （3）快速升温与稳态精度的协调。 控制器先根据环境温度和热增益估算维持目标温度所需的基础功率，再利用 PI 反馈修正偏差。以目标 35℃、实测 34.5℃ 为例，若预测温度已接近目标，则提前降低功率。若温度曲线持续平缓且仍有偏差，则转入闭环跟踪，由积分项逐步补偿。控制器同时限制积分累积和输出变化率，降低反复超调的风险。 2.3 热氧化工艺仿真 系统将样机实测温升映射为模拟工艺温度。新版程序要求温度偏差不超过 0.5℃、温度变化速率绝对值不超过 0.02℃/s，且连续满足 8 秒，才进入模拟氧化阶段。 系统采用 Deal–Grove 模型计算二氧化硅层厚度及生长速率。在恒定工艺条件下，随着氧化层增厚，氧化剂到达反应界面的扩散路径延长，膜厚增长逐渐放缓。程序单独累计有效氧化时间，便于比较不同升温过程下的氧化结果。 2.4 可视化与实验记录 展示页同步呈现管式炉剖面、工艺阶段、温度、膜厚和生长速率。调试页提供手动调功、温控参数设置、自动测试和 CSV 导出功能。原机采用板载记录，支持网络恢复后补取实验数据。 3. 实验过程与验证结果 3.1 加热响应测试 原机完成了 30% 至 100% 共八档 PWM 占空比的实验记录。下表摘录两组占空比均为 60% 的手写测温数据。 经过时间 第一组温度 第二组温度 两组温差 20 秒 29.3℃ 30.0℃ 0.7℃ 40 秒 32.9℃ 38.7℃ 5.8℃ 60 秒 35.0℃ 46.0℃ 11.0℃ 100 秒 35.8℃ 52.5℃ 16.7℃ 两组实验在第 100 秒的温差达到 16.7℃，说明仅凭占空比无法准确预测该时刻的温度。后续控制方案引入环境校准与实时温度反馈。由于两组实验的全部条件未完整记录，尚无法确定各因素对温差的贡献。 download 1920×2560 803 KB 图 3 样机通电联调现场 download 1920×2560 615 KB image 1589×2363 412 KB 图 4 升温及降温实验原始记录 3.2 恒温控制精度验证 选取原机实验记录 3b026ed1.csv 中最后 60 秒的模拟氧化阶段，使用 NTC 记录温度与 30.0℃ 设定值之差评价跟踪性能。统计范围为连续采样序号 673 至 792。 指标 实测结果 采样点数 120 平均温度 29.965℃ 平均绝对偏差 0.075℃ ±0.3℃ 范围内的采样点 117 个（97.5%） 实测温度范围 29.600～30.392℃ 该时段内，97.5% 的采样点满足 ±0.3℃ 的跟踪误差要求。 另有 3 个采样点超出该范围，最大绝对偏差约 0.40℃。这项统计反映该工况下探头读数对设定值的跟踪表现，传感器绝对测温精度仍需用参考温度计单独校准。 3.3 原机工艺演示 图 1 所示实验完成了 180 秒有效模拟氧化，模型计算的最终氧化层厚度为 118.15 nm。进入冷却阶段后，加热输出降至零，程序保留本轮膜厚计算结果。 3.4 新版离线验证 2026 年 12 月 23 日的测试记录显示，短时测试、氧化流程、分段升温和异常场景四组程序共 278 项断言全部通过。另完成了六种工况下的三种控制器对比及历史数据回放。新版固件已通过语法检查，尚待上板验证。 场景测试同时确认了停滞判定的局限。在复现原机目标 35℃、实测 31.6℃ 的工况时，将 PWM 固定在 82% 并持续 120 秒，程序仍处于缓升温阶段。现有逻辑要求占空比达到 94% 才启动目标不可达计时。后续计划将升温停滞预警与目标不可达判定分开处理。 4. TRAE 开发过程与项目成果 本次在 TRAE 中围绕样机方案、热系统参数辨识和固件开发开展工作，制作热氧化工艺状态机、管式炉可视化展示页及场景测试程序，并整理了测试结果、接线说明和上板验证清单。 下附开发截图 image 734×1557 97.7 KB image 734×1187 84.3 KB image 734×1610 110 KB image 734×2139 124 KB image 734×2026 169 KB image 734×2341 154 KB 图5 关键开发截图 以下为「半导体热氧化虚拟实验平台」项目的三个开发会话。 任务 Session ID 半导体管式炉样机项目构思 6b2a4feafba592e634c9ba6d Thermal System Identification and Parameter Tuning 6b2a68e2fba592e634c9bbab 硅片热氧化教学模型固件 6b2a8deffba592e634c9bfc4 1 个赞 首页 类别 准则 由 Discourse 提供技术支持，启用 JavaScript 以获得最佳体验",
+    "excerpt": "TRAE 官方中文社区 【 AI 硬件】半导体热氧化虚拟实验平台——基于 ESP32-S3 闭环温控的管式炉教学样机 TRAE 大学生创造力大赛专区 AI硬件 u3106600348029466 2026 年12 月 23 日 11:14 1 0.我是？ 我来自西南交通大学集成电路学院，是一个平平无奇的普通人，仅此而已。 1. 项目概述 本项目面向微电子、集成电路及自动化相关专业的实验教学，将桌面管式炉样机与硅片热氧化仿真系统结合，用于演示加热功率、温度响应与氧化层生长之间的关系。 学生连接样机的 Wi-Fi 热点后，可在浏览器中启动实验，依次观察环境校准、分段升温、稳温、模拟氧化和冷却过程。实验结束后，可结合温度曲线与功率记录，…",
+    "title": "【 AI 硬件】半导体热氧化虚拟实验平台——基于 ESP32-S3 闭环温控的管式炉教学样机"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/1X/d9765b8b97a534fd27692b53d6a606609b015051_2_32x32.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/1X/d9765b8b97a534fd27692b53d6a606609b015051_2_180x180.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/2/e/c2e00ed80ee8475508d7a95c3b509b9c8eadedc6.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/d/6/ed652be37a50dfd916b786981853312e5959202f.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/f/9/7f9a92d44beda1581e3c69d27c763a4bcad3e06c.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/0/7/507f4208b0aac3b20cb0fe7e3289aa6607e683f5.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/c/b/5cb33d155d923910a44660e243e230081fc4d566.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/1/e/61e0d9fd4463a765167706069bc966a36338a57f.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/3/d/53d5b9c736d934a81140bc3dc370c2344138a6c9.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/5/1/35162003ca8076d17ea9587b6232d4d69f65f634.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/8/e/38ec3cac8a0caf42361713311c9ee0932a80c02e.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/b/e/cbec90c9ab4f0bc1f5cc9ea44a9a681bd684dcc2.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/8/2/e82b34c4de7a2d277f97aad457b4b8eda6731621.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/2/e/c2e00ed80ee8475508d7a95c3b509b9c8eadedc6_2_666x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/d/6/ed652be37a50dfd916b786981853312e5959202f_2_375x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/f/9/7f9a92d44beda1581e3c69d27c763a4bcad3e06c_2_375x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/0/7/507f4208b0aac3b20cb0fe7e3289aa6607e683f5_2_375x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/c/b/5cb33d155d923910a44660e243e230081fc4d566_2_336x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/1/e/61e0d9fd4463a765167706069bc966a36338a57f_2_235x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/3/d/53d5b9c736d934a81140bc3dc370c2344138a6c9_2_309x499.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/5/1/35162003ca8076d17ea9587b6232d4d69f65f634_2_227x499.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/8/e/38ec3cac8a0caf42361713311c9ee0932a80c02e_2_171x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/b/e/cbec90c9ab4f0bc1f5cc9ea44a9a681bd684dcc2_2_181x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/8/2/e82b34c4de7a2d277f97aad457b4b8eda6731621_2_156x500.png"
+    ],
+    "videos": [
+      "https://www.bilibili.com/video/BV1nQUDznEQQ/?share_source=copy_web&vd_source=50f4dfaa168344b2d63ed141b6165b4f"
+    ],
+    "experienceLinks": []
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617046",
+    "collectedAt": "2026-12-23T14:46:43.262Z",
+    "method": "public-html"
+  }
+}

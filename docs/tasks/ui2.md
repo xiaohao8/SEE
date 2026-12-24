@@ -1,0 +1,1 @@
+下一轮：首屏UI终 polish。只改 public/styles.css+index.html。修横向溢出、大数字对齐、理念一句话突出、数据四数字醒目。浏览器实测截图存 .screenshots/final/，写 docs/UI2_EVIDENCE.md。诚实口径不变。

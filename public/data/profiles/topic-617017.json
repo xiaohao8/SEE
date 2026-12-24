@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617017,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617017",
+  "sourceUpdatedAt": "2026-12-23T12:16:19.038Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "bdd33c45cdbae8a7bbcb7fe529297920215776315b0caf7d19dd0ba454288a89",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u3238505256064939",
+  "mediaStatus": {
+    "images": 16,
+    "videos": 1,
+    "experienceLinks": 3,
+    "sourceLinks": 20
+  },
+  "content": {
+    "text": "1. 个人介绍 我是南昌航空大学，软件工程专业的大二学生盛钰玲，一名喜欢结合治愈表达与程序开发、擅长 Vibe Coding、偏向全栈方向学习的开发者。 一次期末备考的深夜，我一边写情绪日记、一边打卡作息、一边记下长期目标，来回切换好几个软件，记录零散分开，很难看见自己这段校园生活里完整的变化，那一刻我意识到这个校园里很常见的痛点值得被解决。 我的第一个用户就是我自己，也是身边同校同学。在没有《岛屿漫游》之前，我们大多用备忘录、各类打卡软件分开记录校园里的心情、作息和小目标，只能看到零散文字数字，缺少温柔的反馈，很容易半途放弃。 整个项目前后累计投入近 70 小时，反复迭代了 16 个版本。 2. 产品简介 是什么 ：森林绘本风 3D 校园生活陪伴 App，把日记、身心打卡、心愿目标整合在同一个可漫游 3D 场景里，解决校园里生活记录工具割裂、反馈枯燥、很难长期坚持的问题。 面向谁 ：在校大学生。典型校园场景：晚自习后复盘心情、记录作息运动、安放考证、竞赛、自我成长这类长期心愿，适配作息不固定（赶 ddl、创作、备考），不适合用单一自律标准约束自己的学生。 功能 & 使用路径 进入本心岛：第一人称自由漫游，随当日心情改变岛屿色调； 和三位岛民 NPC 交互：小鹿守岛人协助自我觉察、复盘校园日常；河狸石匠把日记转化为情绪砖块，搭建专属小屋；森林精灵小树记录作息、运动； 乘船前往四座心愿目标岛，安放考证、竞赛等校园目标，没有强制截止时间； 解锁四季流转、小动物来访、时光机回看过往记录等细节彩蛋； 持续记录可获得里程碑激励、奇遇事件，所有属于你的校园成长痕迹永久保留。 3. 体验地址 37pwvsioajsiratapc9.traesite.cn 岛屿漫游 4. 演示视频 哔哩哔哩 视频去哪了呢？_哔哩哔哩_bilibili {$0}, 视频播放量 undefined、弹幕量 {$1}、点赞数 {$2}、投硬币枚数 {$3}、收藏人数 {$4}、转发人数 {$5}, 视频作者 {$0}, 作者简介 {$1}，相关视频： 5.TRAE 实践过程 我使用 TRAE 完成《岛屿漫游》整套 3D 场景、交互逻辑、存档机制、动画转场的开发，完整流程： 需求构思阶段：在 TRAE 中描述森林绘本风岛屿、WASD 行走、水面倒影、NPC 基础交互需求，生成初始 3D 岛屿原型； 功能迭代阶段：依次开发三位 NPC 交互、心愿岛乘船动画、四季切换、心情联动岛景、打卡奖励闭环； 性能适配阶段：针对移动端、桌面端做分辨率、渲染优化，降低低配设备的画面负载，区分演示岛与正式岛存档； 内容打磨阶段：调试奇遇事件、回归奖励、时光机回看、岛笺等细节演出效果，完成演示画面输出。 关键步骤截图： image 1897×936 309 KB image 1920×976 273 KB image 1630×1041 184 KB image 1920×1151 248 KB image 1579×1315 213 KB image 1920×1045 152 KB image 1920×637 160 KB image 1920×729 138 KB 关键任务 TRAE - Ship Faster With TRAE（智能无限，协作无间） 踩坑心得：一开始 3D 水面倒影全量实时刷新，低配设备容易卡顿，后面改用共用镜面 + 低频更新方案解决性能问题；早期成长判定逻辑是统一自律标准，后续在 TRAE 里调整逻辑，改成以用户自身变化为核心的个性化成长识别，适配大学生多样的校园节奏，不拿固定标尺评判所有人。",
+    "excerpt": "1. 个人介绍 我是南昌航空大学，软件工程专业的大二学生盛钰玲，一名喜欢结合治愈表达与程序开发、擅长 Vibe Coding、偏向全栈方向学习的开发者。 一次期末备考的深夜，我一边写情绪日记、一边打卡作息、一边记下长期目标，来回切换好几个软件，记录零散分开，很难看见自己这段校园生活里完整的变化，那一刻我意识到这个校园里很常见的痛点值得被解决。 我的第一个用户就是我自己，也是身边同校同学。在没有《岛屿漫游》之前，我们大多用备忘录、各类打卡软件分开记录校园里的心情、作息和小目标，只能看到零散文字数字，缺少温柔的反馈，很容易半途放弃。 整个项目前后累计投入近 70 小时，反复迭代了 16 个版本。 2. 产品简介 是什么 ：森林绘本风…",
+    "title": "岛屿——面向大学生的 3D 校园生活陪伴空间",
+    "postUrl": "https://forum.trae.cn/t/topic/617017"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/2/c/52c9951dcba7d0fe4942f9a863c8af44f10d0d48.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/2/c/52c9951dcba7d0fe4942f9a863c8af44f10d0d48_2_690x340.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/c/6/4c6d6099aa02a95d3276d4efbd2f0c185e723860.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/c/6/4c6d6099aa02a95d3276d4efbd2f0c185e723860_2_690x350.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/e/3/4e3e3f8db8fed934148bd75e8421a9f45a3f3004.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/e/3/4e3e3f8db8fed934148bd75e8421a9f45a3f3004_2_690x440.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/f/0/7f0f0aa39deb9b5a31be9a555633bbab0b6834b6.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/f/0/7f0f0aa39deb9b5a31be9a555633bbab0b6834b6_2_690x413.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/1/0/91001067a1dfec5232ddcb1f185ad44cd91669cc.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/1/0/91001067a1dfec5232ddcb1f185ad44cd91669cc_2_600x499.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/5/5/355aa22df524f970b56122065863eb894d95da96.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/5/5/355aa22df524f970b56122065863eb894d95da96_2_690x375.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/3/b/23bc68245568f9c9a312565cabd332296f8f3a60.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/3/b/23bc68245568f9c9a312565cabd332296f8f3a60_2_690x228.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/1/3/b131806d868a03e26ae53b9bb85a3ded0d54fee0.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/1/3/b131806d868a03e26ae53b9bb85a3ded0d54fee0_2_690x261.jpeg"
+    ],
+    "videos": [
+      "https://www.bilibili.com/video/BV1ZdUDz2EDA/?buvid=XX3F3693EED9F1E20F6C6B8661139974A04F1&from_spmid=main.space.0.0&is_story_h5=false&mid=34FOq8n5xcA%2Bucei7Iv3hX8FTQ%2FSZMtL1rElX6M3iMo%3D&p=1&plat_id=116&share_from=ugc&share_medium=android&share_plat=android&share_session_id=9456869f-234e-4e93-9243-5fac4a67ac97&share_source=COPY&share_tag=s_i&spmid=united.player-video-detail.0.0&timestamp=1798019316&unique_k=wY0OEY0&up_id=3546916650486149"
+    ],
+    "experienceLinks": [
+      "https://37pwvsioajsiratapc9.traesite.cn/",
+      "https://i0.hdslb.com/bfs/static/jinkela/long/images/favicon.ico",
+      "https://share.traecontent.cn/share/KC08KLP_I3MWES?enter_from=pc"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617017",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "日记、作息打卡、长期目标来回切多个软件，记录零散分开，很难看见校园生活完整的变化",
+  "extraction": {
+    "problem": {
+      "confidence": "strong",
+      "evidence": "来回切换好几个软件，记录零散分开，很难看见自己这段校园生活里完整的变化",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    },
+    "audience": {
+      "confidence": "medium",
+      "evidence": "在校大学生",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "进入本心岛：第一人称自由漫游，随当日心情改变岛屿色调",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    }
+  },
+  "audience": "在校大学生，含作息不固定、不适合用单一自律标准约束自己的学生",
+  "interaction": "第一人称自由漫游本心岛，与三位岛民 NPC 交互，乘船前往心愿目标岛安放考证、竞赛等目标"
+}

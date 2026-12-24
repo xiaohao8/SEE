@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101713">
+  <title>SEE · ARCHIPELAGO</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./">SEE <span>ARCHIPELAGO / 公开作品群岛</span></a>
+    <div class="top-actions">
+      <button class="quiet-button" id="share-page" type="button">生成对照票根</button>
+      <button class="quiet-button" id="reset-passport" type="button">重置护照</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero hero-archipelago">
+      <div class="hero-copy">
+        <p class="eyebrow">SEE / ARCHIPELAGO · PUBLIC SNAPSHOT</p>
+        <h1>每个人都是一座孤岛。<br><em>每一个作品都值得被看见。</em></h1>
+        <p class="hero-lede">从公开作品出发，沿着真实的问题、不同的解法，寻找下一座岛。这里展示的是一次可回看的快照，不是排行榜，也不是创作者背书墙。</p>
+        <div class="hero-meta">
+          <span id="snapshot-status">公开快照 · 59 站 · 2026.12.23</span>
+          <span id="route-status">自由漫游</span>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="快照统计">
+        <div><strong id="hero-total">59</strong><span>公开作品</span></div>
+        <div><strong id="hero-pages">2</strong><span>扫描页数</span></div>
+        <div><strong id="hero-connected">0</strong><span>双向航线</span></div>
+        <div class="hero-stamp"><span class="stamp-label">换乘护照</span><div class="stamp-row" id="passport-stamps" aria-label="换乘印章进度"></div><small><span id="visited-count">0</span> 站已逛</small></div>
+      </div>
+    </section>
+
+    <section class="snapshot-strip panel" aria-label="快照信息">
+      <div><span>已发布快照</span><strong id="snapshot-generated">2026/12/23 20:35</strong></div>
+      <div><span>扫描范围</span><strong id="snapshot-scope">公开赛区前 2 页 · 59 站</strong></div>
+      <div><span>最近巡检</span><strong id="snapshot-checked">2026/12/23 20:35</strong></div>
+      <p id="snapshot-note">这是公开页面的定期快照，内容可能滞后；页面不会在浏览时临时抓取论坛。</p>
+    </section>
+
+    <section class="diff-strip panel" aria-labelledby="diff-title">
+      <div class="section-heading"><div><p class="eyebrow">SNAPSHOT DIFF</p><h2 id="diff-title">变化报告</h2></div><span id="diff-time">首次快照 · 59 项新增</span></div>
+      <div id="diff-summary" class="diff-summary"><span><b>59</b>首次收录</span><span><b>0</b>字段变化</span><span><b>0</b>状态变化</span></div>
+      <p id="diff-note" class="diff-note">变化报告只描述公开字段变化，不判断作品功能是否真的改变。</p>
+    </section>
+
+    <section class="line-map-panel panel network-panel" aria-labelledby="map-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE ISLANDS / 59 WORKS</p><h2 id="map-title">真实作品群岛</h2></div>
+        <span class="legend"><i class="hub-dot"></i>当前观察 <i class="visited-dot"></i>已看过</span>
+      </div>
+      <p class="section-lede">每个节点都来自公开赛区帖子。节点大小只表示它在本次快照中的位置，不代表质量；打开任意作品，查看它的摘要、来源和相近站点。</p>
+      <div class="line-map" id="line-map"></div>
+    </section>
+
+    <section class="discovery-panel panel" aria-labelledby="discovery-title">
+      <div class="section-heading"><div><p class="eyebrow">DISCOVERY FLOW / LATEST FOUND</p><h2 id="discovery-title">最近被发现的作品</h2></div><span id="discovery-count">59 站公开收录</span></div>
+      <div id="discovery-feed" class="discovery-feed"></div>
+    </section>
+
+    <section class="ride-grid">
+      <article class="ticket-wrap">
+        <div class="ticket" id="ticket" tabindex="0">
+          <div class="ticket-front">
+            <div class="ticket-topline"><span>SEE · TRANSFER PASS</span><span id="ticket-seq">NO. 00</span></div>
+            <div class="ticket-route"><span class="route-number">00</span><div><small>作品观察舱 / 当前岛屿</small><h2 id="ticket-title">社会公益｜安家 · 居家适老化设计改造工具</h2></div></div>
+            <p id="ticket-summary">原帖未提供摘要；打开原始来源查看完整介绍。</p>
+            <p id="ticket-author" class="ticket-author">创作者公开身份：未说明</p>
+            <div class="ticket-footer"><span id="ticket-track">赛道未说明</span><span id="ticket-status">公开收录</span></div>
+          </div>
+          <div class="ticket-back">
+            <div class="ticket-topline"><span>ARCHIVE / 档案背面</span><span id="back-id">TOPIC 616505</span></div>
+            <h3>作品档案与核验</h3>
+            <p id="ticket-reason">从真实公开信息中提取同频、遗珠与线路关系。</p>
+            <div class="archive-list"><div><span>官方赛道</span><strong id="ticket-track">未说明</strong></div><div><span>解决的问题</span><strong id="ticket-problem">未说明</strong></div><div><span>面向对象</span><strong id="ticket-audience">未说明</strong></div><div><span>交互形态</span><strong id="ticket-interaction">未说明</strong></div><div><span>使用门槛</span><strong id="ticket-barrier">未说明</strong></div><div><span>技术与部署</span><strong id="ticket-technology">未说明</strong></div><div><span>功能边界</span><strong id="ticket-boundary">未说明</strong></div><div><span>收录状态</span><strong id="ticket-status-detail">公开收录</strong></div><div><span>可达性巡检</span><strong id="ticket-check">未巡检</strong></div><div><span>上次检查</span><strong id="ticket-checked">尚未检查</strong></div><div><span>标签</span><strong id="ticket-tags">未说明</strong></div></div><div class="profile-detail"><span>原帖详情</span><p id="profile-excerpt">正在读取公开原帖详情……</p><div id="profile-media" class="profile-media"></div><div id="profile-links" class="profile-links"></div></div>
+            <small>点击车票翻面</small>
+          </div>
+        </div>
+        <div class="ticket-actions">
+          <button class="primary-button" id="ride-button" type="button">暂无公开体验入口</button>
+          <button class="secondary-button" id="source-button" type="button">查看原帖证据</button>
+          <button class="secondary-button" id="skip-button" type="button">跳过本站</button>
+          <button class="secondary-button" id="copy-badge" type="button">复制徽章 Markdown</button>
+          <button class="secondary-button" id="export-ticket" type="button">导出车票分享图</button>
+        </div>
+        <p class="hint" id="action-hint" role="status">收录不等于作者参与、推荐或背书；体验入口只在公开可核验时出现。</p>
+      </article>
+
+      <aside class="side-column">
+        <section class="panel route-panel">
+          <p class="eyebrow">CURATED ROUTE</p><h2>3 站速通专列</h2>
+          <p>从群岛中选 2～3 座岛，生成一张可带走的对照票根。</p>
+          <ol id="route-list" class="route-list"><li>当前显示按站序浏览</li></ol>
+          <button class="secondary-button full" id="copy-route" type="button">复制当前专列链接</button>
+          <button class="secondary-button full" id="export-route" type="button">导出当前路线 JSON</button>
+          <p class="route-export-note">导出含快照版本、作品来源和可用关系证据，可离线保存。</p>
+        </section>
+        <section class="panel mode-panel">
+          <p class="eyebrow">DEPARTURE MODE</p><h2>选择发车方式</h2>
+          <button class="mode-button active" data-mode="loop" type="button"><strong>环线漫游</strong><span>按站序继续换乘</span></button>
+          <button class="mode-button" data-mode="related" type="button"><strong>同频换乘</strong><span>沿公开文本相近的站点前进</span></button>
+          <button class="mode-button" data-mode="heterogeneous" type="button"><strong>同题异构</strong><span>只走跨海域且有文本证据的候选航线</span></button>
+          <button class="mode-button" data-mode="hidden" type="button"><strong>最新发现</strong><span>按公开发布时间查看最近收录的站点</span></button>
+        </section>
+      </aside>
+    </section>
+
+    <section class="compare-panel panel" id="compare-panel" aria-labelledby="compare-title">
+      <div class="section-heading"><div><p class="eyebrow">TRANSFER COMPARISON</p><h2 id="compare-title">换乘对照票根</h2></div><span id="compare-count" class="compare-count">选择 2～3 站</span></div>
+      <p class="compare-lede">统一字段只呈现公开信息。原帖没有说明的内容会标成“未说明”，不会由 SEE 推断成事实。</p>
+      <div id="compare-picker" class="compare-picker" aria-label="选择要对照的作品"></div>
+      <div class="compare-actions"><button class="secondary-button" id="export-compare" type="button">导出对照 JSON</button><button class="secondary-button" id="print-compare" type="button">打印对照票根</button></div>
+      <div id="compare-output" class="compare-output" aria-live="polite"><p class="empty-state">请选择至少 2 站，生成并排对照。</p></div>
+      <p id="compare-meta" class="compare-meta"></p>
+    </section>
+
+    <section class="health panel" aria-labelledby="health-title">
+      <div class="section-heading"><div><p class="eyebrow">ECOLOGY HEALTH</p><h2 id="health-title">赛场生态健康看板</h2></div><span id="refresh-time">refresh 2026/12/23 21:45</span></div>
+      <div class="health-grid">
+        <div class="health-card"><span>作品海域分布</span><div id="track-bars" class="bars"></div></div>
+        <div class="health-card"><span>巡检状态</span><div id="check-bars" class="bars"></div></div>
+        <div class="health-card proportion-card"><span>收录关系</span><div class="donut" id="connection-donut"><b>0</b></div><div id="connection-copy">已登图作品 0 · 双向航线 0 · 尚未核验 0 · 可达 0/0</div></div>
+      </div>
+    </section>
+
+    <section class="correction-panel panel" aria-labelledby="correction-title">
+      <div class="section-heading"><div><p class="eyebrow">CREATOR CORRECTIONS</p><h2 id="correction-title">作品信息纠错与移除</h2></div><span id="correction-count">公开处理记录 0 条</span></div>
+      <p class="correction-lede">如果你是创作者或权利人，可为当前观察舱中的作品生成更正、更新或移除请求。请求会在本机下载为 JSON；公开接收地址尚未配置，因此下载不代表已提交或已受理。</p>
+      <div class="correction-form">
+        <label>当前作品<select id="correction-topic" aria-label="选择请求对应作品"></select></label>
+        <label>请求类型<select id="correction-type"><option value="correction">更正错误信息</option><option value="update">更新公开信息</option><option value="removal">请求移除收录</option></select></label>
+        <label>请求说明<textarea id="correction-claim" rows="3" placeholder="说明需要更正、更新或移除的内容"></textarea></label>
+        <label>公开证据 URL<input id="correction-evidence" type="url" placeholder="https://…" autocomplete="url"></label>
+        <label>补充说明（可选）<textarea id="correction-note" rows="2" placeholder="不要填写不希望出现在下载文件中的敏感信息"></textarea></label>
+        <button class="secondary-button" id="export-correction" type="button">下载请求 JSON</button>
+      </div>
+      <p class="correction-status" id="correction-status" role="status">请求仅在此设备生成；不会发送到网络。当前快照中的公开处理记录为空。</p>
+    </section>
+
+    <section class="pool-footer"><span>公开作品帖 · 已登图不代表作者授权、推荐或背书 · 信息纠正请联系维护者</span><span>双向航线只描述公开证据；未核验不等于不存在</span><a href="https://forum.trae.cn/c/45-category/45">回到 TRAE 赛道分类页 ↗</a></section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data/stations-inline.js"></script>
+  <script src="data/diff-inline.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617081,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617081",
+  "sourceUpdatedAt": "2026-12-23T11:27:36.176Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "24526661432a5e198f67efd94ca9f4da32aec00b785a87b24b0f5aa8984dfed3",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u59789549268764",
+  "mediaStatus": {
+    "images": 17,
+    "videos": 1,
+    "experienceLinks": 1,
+    "sourceLinks": 19
+  },
+  "content": {
+    "text": "30 秒速读 是什么：一个单页 HTML，把温州大学 29 条校内政策做成可悬停展开的地图，选个学期就知道哪条还能办 给谁：温大在校本科生，要办事了但不知道该看哪份文件的人 现在就能点： https://37rfpsnhy2tlp2bgxwn.traesite.cn 凭什么可信：29 条每条都标了状态；读不到原文的，页面上直接写读不到 先试这一下：打开 → 学期选「大二上」→ 事项选「转专业」→ 看它是绿还是红 1. 个人介绍 我是温州大学集成电路专业大四学生，第一次Vibe Coding做网页。 创作灵感 ：大二那年我想转专业，在官网搜到一份文件，写着\"第二学期可以申请\"。我看了两遍，确认自己符合，就放心了。 后来才知道，官网同时还挂着另一份更新的，写的是\"第二、三学期，且只有一次\"。而我搜到的那份，页面最上面还挂着\"实施条例\"四个字——教务处叫它《管理办法》，招生网叫它《实施条例》，文件自己写的是\"本办法\"。 同一份文件，三个名字，两个版本，没有一个标着\"已失效\"。 不仅如此，很多好的政策都藏在不起眼的角落里，我不知道我们学院有交换生的项目，也不知道获得奖学金其实不难，现在快毕业了，我们班还有不少同学不知道志愿者小时是硬性要求。或许这给怪我们太懒，但是我还是想做一个青春版官网，方便我们这种“懒人”丰富自己的大学生活。 我的第一个用户，就是大二那年的我自己。 没有这个作品，TA 今天会怎么办 ：照旧搜，搜到哪份用哪份。页面最上面挂着\"实施条例\"四个字，他就当它是实施条例；没人告诉他还有一份更新的，也没人告诉他窗口只有两次。 一个数字 ：29 条政策、5 档状态、3 个模块、1 个 29 KB 的 HTML 文件，零外部依赖。改3版，用了60个小时，帮用户每次减少1小时。 2. 产品简介 是什么 ：一个单页 HTML 工具。把温州大学 29 条校内政策做成一张悬停展开的地图，并对\"我现在能不能办\"给出可解释的结论。 面向谁 ：温州大学在校本科生。典型场景是要办事了——转专业、评优、申请资助——但不知道该看哪份文件，也不知道手上这份是不是最新版。 功能与使用路径 ：一个页面三块，就是三步——找政策 → 判能不能办 → 看懂原文。 3. 体验地址 37rfpsnhy2tlp2bgxwn.traesite.cn 温州大学 · 政策地图 温州大学 · 政策地图 三步走一遍： ① 打开就是四个字「温州大学」，鼠标放到字上 → 五条主线展开 ② 往下滚到「政策裁决」→ 学期选「大二上」→ 事项选「转专业」→ 出来一张卡片，绿点「现在能办」；学期改成「大三上」，同一条变红「已经错过」 ③ 右边「政策速读」里粘一段政策原文（Word 里 Ctrl+A、Ctrl+C）→ 点「速读」→ 拆成五块 06_一屏三块 2545×1296 240 KB 05_速读结果 2557×1305 234 KB 04_裁决_大二上转专业 2554×1294 118 KB 03_详情卡_评优 2547×1308 193 KB 02_展开态 2556×1303 173 KB 4. 演示视频 完整走一遍核心流程：地图展开 → 详情卡 → 切到外面核对原文 → 政策裁决 → 政策速读。 开发过程截图 01_需求与方案 1046×1420 115 KB 03_原文核对 1046×1340 101 KB 02_约束与待定 1046×1420 101 KB 关键任务对话 Session ID Session ID 这一段做了什么 6b261b6618b1d835ff530422 政策地图初版与数据结构 6b2674ee18b1d835ff5307b4 裁决逻辑、地图与速读合并、部署与调试 6b2b87ccfb446363d62334d0 部署后验收：控制台报错、断网可用、三个模块实测、28 条链接逐条验证",
+    "excerpt": "30 秒速读 是什么：一个单页 HTML，把温州大学 29 条校内政策做成可悬停展开的地图，选个学期就知道哪条还能办 给谁：温大在校本科生，要办事了但不知道该看哪份文件的人 现在就能点： https://37rfpsnhy2tlp2bgxwn.traesite.cn 凭什么可信：29 条每条都标了状态；读不到原文的，页面上直接写读不到 先试这一下：打开 → 学期选「大二上」→ 事项选「转专业」→ 看它是绿还是红 1. 个人介绍 我是温州大学集成电路专业大四学生，第一次Vibe Coding做网页。 创作灵感 ：大二那年我想转专业，在官网搜到一份文件，写着\"第二学期可以申请\"。我看了两遍，确认自己符合，就放心了。 后来才知道，官网同…",
+    "title": "校园生活｜我的大学政策地图",
+    "postUrl": "https://forum.trae.cn/t/topic/617081"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/0/a/90a8a1389eae08b230b26cfa3038d6f74ed1636a.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/0/a/90a8a1389eae08b230b26cfa3038d6f74ed1636a_2_690x351.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/a/3/6a3652310693a02c83db0eefa8630916310ae88f.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/a/3/6a3652310693a02c83db0eefa8630916310ae88f_2_690x352.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/a/2/fa242205d5d0297ef19910b21c4088cb7b1c3456.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/a/2/fa242205d5d0297ef19910b21c4088cb7b1c3456_2_690x349.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/6/2/862af137a02b4d6fe5f5dd9ca510dbdb76225bc0.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/6/2/862af137a02b4d6fe5f5dd9ca510dbdb76225bc0_2_690x354.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/7/4/77460aa0330bb615c352b85f1d08d403d0c96687.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/7/4/77460aa0330bb615c352b85f1d08d403d0c96687_2_690x351.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/c/9/7c9864f63a8a282404ab55a1aec1b86df50fcd71.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/4/7/547a055351923ba832961755cd4e59f12fc800c4.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/4/7/547a055351923ba832961755cd4e59f12fc800c4_2_368x499.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/8/0/480bdf1fcd70aad5198bfa58ab2b79883f42644b.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/8/0/480bdf1fcd70aad5198bfa58ab2b79883f42644b_2_390x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/7/1/171b0279f7cbcba8bc9b32ec223c8ec31e237cdf.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/7/1/171b0279f7cbcba8bc9b32ec223c8ec31e237cdf_2_368x499.png"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/b/f/7bf767a64816b7806a6e1a216c2d372174321b80.mp4"
+    ],
+    "experienceLinks": [
+      "https://37rfpsnhy2tlp2bgxwn.traesite.cn"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617081",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "校内政策多版本、多名目且不标失效，政策藏在角落，不知道哪条还能办、该看哪份文件",
+  "extraction": {
+    "problem": {
+      "confidence": "strong",
+      "evidence": "很多好的政策都藏在不起眼的角落里",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:28.729Z"
+    },
+    "audience": {
+      "confidence": "strong",
+      "evidence": "温大在校本科生，要办事了但不知道该看哪份文件的人",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:28.729Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "把温州大学 29 条校内政策做成可悬停展开的地图",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:28.729Z"
+    },
+    "technology": {
+      "confidence": "strong",
+      "evidence": "一个单页 HTML",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:28.729Z"
+    }
+  },
+  "audience": "温大在校本科生，要办事了但不知道该看哪份文件的人",
+  "interaction": "单页地图悬停展开政策，选学期与事项裁决能不能办，粘贴原文做政策速读",
+  "technology": "单页 HTML 静态站，零外部依赖"
+}

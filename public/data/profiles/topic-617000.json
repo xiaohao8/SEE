@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617000,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617000",
+  "sourceUpdatedAt": "2026-12-23T09:36:01.140Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "98d0415a526e223a3463f492b004774e0cde72d8a162ec3edb4c6908c25236df",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u2657990970459465",
+  "mediaStatus": {
+    "images": 24,
+    "videos": 0,
+    "experienceLinks": 2,
+    "sourceLinks": 26
+  },
+  "content": {
+    "text": "1.个人介绍 我是一名大一新生。作为一名刚入门软件开发的新生，我借助 TRAE 的 Vibe Coding 能力，立足真实生活痛点，打造面向普通大众的健康管理 Web 应用。 创作灵感来自身边的真实情况： 老年人经常忘记服药、看不懂药品说明；纸质化验单杂乱难保存，指标异常不会看；青年用户也缺少简单好用的用药风险自查工具，健康信息分散在各处，很难统一管理。 我在开发时优先考虑不同人群的使用差异，不做千篇一律的界面，重点兼顾老年人的使用门槛，同时满足年轻人简洁高效的需求。我重视项目的实用性，不只是完成静态展示，而是做到可以线上直接给评委、用户体验。 目前项目已经完成青年模式、老龄模式、健康档案、化验单识别、药品识别等全部核心功能，并且部署到云服务器，支持公网直接访问演示。 产品简介 是什么 安笺健康助手是面向青年、老年群体的公益健康管理网页应用，解决用药遗忘、化验单难以解读、健康档案散乱、药物相克风险难自查、老人紧急求助不便等痛点。 面向谁 • 青年用户：管理个人用药、留存化验单、快速自查药品相互作用风险 • 老年用户：大字体、极简导航，药品备忘、一键求助、健康科普 • 家属照护者：协助老人记录用药、查看历史健康报告 项目亮点&优势 双模式适配，兼顾两类人群：一套系统同时提供青年模式+老龄模式，老年界面简化操作、放大元素，降低老人上手难度，是本项目最核心特色。 双识别能力：支持药盒图片识别（自动转为中文通用药品名）+ 化验单智能识别，自动区分全部指标、异常指标，直观展示风险。 药品相克筛查：内置药物相互作用规则，提前预警危险搭配，做到用药安全自查。 健康档案袋管理：按就诊时间归档化验单、用药记录，健康资料集中存放，随时回看。 公益属性强：面向普通大众免费使用，没有复杂注册流程，主打便民健康服务。 线上可演示：部署阿里云服务器，公网可直接访问，评委点开链接就能体验全部功能，不用本地搭建环境。 功能使用流程 用户进入首页，自由切换青年/老龄模式。青年端可以添加管理用药、上传化验单识别、查询药品相克；老龄端快速进入药品备忘、健康科普、一键求助；所有识别后的报告、用药记录都可以存入健康档案统一保存。 首页 1920×1045 113 KB 青年界面 2559×1395 379 KB 老年界面 2559×1396 375 KB 我的档案 2559×1395 287 KB 识别药盒 1920×1047 121 KB 药盒结果 2559×1396 402 KB 筛查相克药物 1920×1047 157 KB 识别报告加入档案袋 2559×1392 127 KB 识别报告结果 2559×1393 280 KB 体验地址 http://101.37.215.124:8000 演示视频 2.58 复制打开抖音， https://v.douyin.com/VQv3-HOqWXY/ LWM:/ s@R.kP :6pm 01/30 TRAE 实践过程 本项目从需求构思、页面原型设计、前后端开发、数据库搭建、功能调试到云服务器部署，全程使用 TRAE 完成开发。 开发流程： 使用 TRAE 拆分青年、老龄两套模式的功能边界，规划导航与页面结构 生成 Flask 后端、数据表、前端页面和基础交互逻辑 反复打磨亮点功能：双界面适配、图片识别展示、用药删除确认、档案保存逻辑、异常指标高亮 排障调试：修复语法、缩进、依赖报错，解决服务仅本地访问、端口放行、后台常驻等部署难题。 开发关键截图（不少于3张） 截图1： 屏幕截图 2026-11-27 082156 1920×1186 297 KB 截图2： 屏幕截图 2026-12-01 195729 1920×1200 295 KB 截图3： 屏幕截图 2026-12-09 134901 1920×1200 286 KB 关键任务 Session ID 项目初始化、页面骨架搭建 Session ID：34b6fa84071f0b80a9dd20f6 说明：2026-11-21 项目立项文档、约束基准文档、纯前端首页骨架搭建。 核心功能开发（识药、化验单识别、健康档案、药品相克、双模式适配） Session ID：6b01a9360d2aeee54ed2dfe7 说明：长期主会话，包含药品识别、化验单解析、健康档案管理、用药提醒、药物相克筛查、青年/老龄双界面开发调试。 部署与报错排查 Session ID：6b01a9360d2aeee54ed2dfe7 说明：同主会话，包含部署配置、环境变量排查、识图接口调试、用药删除逻辑修复、代码语法报错修复等排障工作。 补充提示：所有健康识别结果仅作为参考，不能替代医生诊断。",
+    "excerpt": "1.个人介绍 我是一名大一新生。作为一名刚入门软件开发的新生，我借助 TRAE 的 Vibe Coding 能力，立足真实生活痛点，打造面向普通大众的健康管理 Web 应用。 创作灵感来自身边的真实情况： 老年人经常忘记服药、看不懂药品说明；纸质化验单杂乱难保存，指标异常不会看；青年用户也缺少简单好用的用药风险自查工具，健康信息分散在各处，很难统一管理。 我在开发时优先考虑不同人群的使用差异，不做千篇一律的界面，重点兼顾老年人的使用门槛，同时满足年轻人简洁高效的需求。我重视项目的实用性，不只是完成静态展示，而是做到可以线上直接给评委、用户体验。 目前项目已经完成青年模式、老龄模式、健康档案、化验单识别、药品识别等全部核心功能，并且…",
+    "title": "社会公益｜安笺健康助手：AI 识药读报告、健康档案与用药安全管理的青年老年双模式公益平台",
+    "postUrl": "https://forum.trae.cn/t/topic/617000"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/9/d/59daa8497bcf8919aa966d84445a75fc023a6311.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/9/d/59daa8497bcf8919aa966d84445a75fc023a6311_2_690x375.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/e/7/4e747ab339a49f344731a469591d5b48de4182f0.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/e/7/4e747ab339a49f344731a469591d5b48de4182f0_2_690x376.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/e/a/5ea4581658773e4c3cba2d6ff96ef7ed136494cd.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/e/a/5ea4581658773e4c3cba2d6ff96ef7ed136494cd_2_690x376.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/3/3/43364744abc29c77b50b85251e49d2ba256bb460.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/3/3/43364744abc29c77b50b85251e49d2ba256bb460_2_690x376.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/0/4/7040bf6ecb6fec6859b297908e5ee5c879c2ea68.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/0/4/7040bf6ecb6fec6859b297908e5ee5c879c2ea68_2_690x376.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/7/4/e7447b38643d5cb331243d0088b36616ad6f5047.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/7/4/e7447b38643d5cb331243d0088b36616ad6f5047_2_690x376.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/c/d/9cde2ce6f7a318a6d1419652ec30bc6b2c49b7df.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/c/d/9cde2ce6f7a318a6d1419652ec30bc6b2c49b7df_2_690x376.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/1/4/0143ae395fa2338ac22059c1ac9e406bf7103dea.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/1/4/0143ae395fa2338ac22059c1ac9e406bf7103dea_2_690x375.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/8/f/38fd1f3466e429900187a04c00b9ca46fb0d0a67.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/8/f/38fd1f3466e429900187a04c00b9ca46fb0d0a67_2_690x375.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/7/7/27793b28db45593da2ae0fd7fde7c1544a97b6f3.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/7/7/27793b28db45593da2ae0fd7fde7c1544a97b6f3_2_690x426.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/6/c/e6cb691748ed72e96e046d31f96778fde1ef2b4a.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/6/c/e6cb691748ed72e96e046d31f96778fde1ef2b4a_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/f/5/ff5c1d8ef649f0abe24c352bcdbf2a3f6db39eb4.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/f/5/ff5c1d8ef649f0abe24c352bcdbf2a3f6db39eb4_2_690x431.jpeg"
+    ],
+    "videos": [],
+    "experienceLinks": [
+      "http://101.37.215.124:8000",
+      "https://v.douyin.com/VQv3-HOqWXY/"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617000",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "老人忘服药、看不懂药品说明，化验单杂乱难保存、异常不会看；青年缺用药风险自查工具",
+  "extraction": {
+    "problem": {
+      "confidence": "strong",
+      "evidence": "老年人经常忘记服药、看不懂药品说明；纸质化验单杂乱难保存，指标异常不会看",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:15.726Z"
+    },
+    "audience": {
+      "confidence": "strong",
+      "evidence": "家属照护者：协助老人记录用药、查看历史健康报告",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:15.726Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "用户进入首页，自由切换青年/老龄模式",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:15.726Z"
+    },
+    "technology": {
+      "confidence": "strong",
+      "evidence": "部署阿里云服务器，公网可直接访问",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:15.726Z"
+    }
+  },
+  "audience": "青年用户、老年用户、家属照护者",
+  "interaction": "首页切换青年/老龄模式；青年端管理用药、上传化验单识别、查询药品相克；老龄端药品备忘、健康科普、一键求助；记录存入健康档案",
+  "technology": "Flask 后端 + 数据表 + 前端页面，部署阿里云服务器公网访问"
+}

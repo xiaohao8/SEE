@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617021,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617021",
+  "sourceUpdatedAt": "2026-12-23T09:55:09.503Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "395352d8a1289513a8ab95e453aa61af145f5560471e89b6fa05edeac9b52549",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u2209372475232923",
+  "mediaStatus": {
+    "images": 30,
+    "videos": 1,
+    "experienceLinks": 1,
+    "sourceLinks": 32
+  },
+  "content": {
+    "text": "一、个人介绍 基础信息： 我叫罗运豪，中国药科大学药学类大一学生。做这个网站的起点是我表弟化学成绩一直不行，课本看不进去，网课听着走神，题做错了也不知道错在哪。于是就想把\"我理解的化学\"做成一个他愿意主动打开的东西。 我接触 Vibe Coding 大约1个月，此前完全是零基础，没学过任何编程语言，连 HTML 是什么都不知道。整个项目从第一行代码到上线，全部用 TRAE 完成。 开放补充： 我的第一个用户是我表弟，高二。他现在没有系统的学习办法，仅仅靠上课跟着老师，还不一定能听懂。如果没有这个作品，他可能今天会遇到不会的题拍照发班群，运气好有人回，运气不好等到第二天；或者干脆放弃这类题，考试靠蒙。 一个数字： 从零基础到上线，前后改了20余次，收录了人教版全套 6 册 51 节、489 道题。 二、产品简介 【是什么】 一个面向高中生的化学学习网站，把「看网课 → 学知识点 → 刷题巩固 → AI 答疑 → 游戏化复习」五件事收进同一个页面。无需注册、无需下载、打开即用，手机和电脑都能正常使用。 【面向谁】 · 核心用户：选考化学的高中生（高一至高三），尤其是基础薄弱、需要反复看的学生 · 典型场景：晚上写作业遇到不会的题，打开网站定位到对应章节，看知识点 → 做同类题 → 不懂直接问 AI 助教 · 次要用户：化学教师备课找配套练习、自学者系统过一遍教材 【功能清单】 1 . 知识学习：人教版全 6 册（必修一/二 + 选必 1/2/3 + 高考复习）共 51 节，每节包含核心知识点、易错点清单、生活化比喻、SVG 示意图 屏幕截图 2026-12-23 124944 1920×1139 320 KB 2. 配套网课：每节嵌入 B 站对应分 P 视频。 屏幕截图 2026-12-23 125156 2386×1476 202 KB 3. 习题测评：489 道题，覆盖 73 个章节，支持按册次筛选，含 2023-2025 高考真题 屏幕截图 2026-12-23 125220 2570×1472 200 KB 4. 错题本：答错自动收录并记录错因类型，可反复重做 屏幕截图 2026-12-23 125320 2094×1178 97.7 KB 5. 专题突破：8 大高考专题（离子共存、电子守恒、实验流程、无机化工、平衡图像、电化学、有机推断、实验评价） 屏幕截图 2026-12-23 125356 2178×1384 333 KB 6. 实验与安全：8 个必做实验的完整操作、现象与注意事项 屏幕截图 2026-12-23 125441 2040×1472 458 KB 7. AI 助教：接入通义千问，针对化学问题分步引导而非直接给答案 屏幕截图 2026-12-23 125614 1640×992 103 KB 8. 游戏闯关：RPG 冒险模式，答题即攻击——答对造成全额伤害，答错只有 30%，9 个区域对应必修一各主题，含等级、装备、商店、存档（正在持续扩充） 屏幕截图 2026-12-23 130351 1920×1191 170 KB 9. 留言板：可提问、可讨论 image 2212×1536 202 KB 【使用路径】 打开网站 → 选册次 → 进入章节 → 看知识点和视频 → 做本节习题 → 答错自动进错题本 → 不懂就点开 AI 助教问 → 学累了去打游戏闯关 三、体验地址 ocxuniu.github.io 高中化学 · 人教版全套教材学习网（必修+选择性必修+高考复习） 已部署在 GitHub Pages，任何人无需登录、无需安装即可打开，手机电脑都可以。 四、视频 【大学生作业展示】 https://www.bilibili.com/video/BV1TjUSzxEhT/?share_source=copy_web&vd_source=425c1e487e3170d7197aada16b9298bf 五、TRAE 实践过程 生成专属网站，便于使用2209372475232923:50eb3a875b7f48909cd693bfef12078c_6b276886b6cbaacc5770d0fd.6b2782cbb6cbaacc5770d235.6b2782cbb6cbaacc5770d234:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/20 15:24:59) image 2086×1414 152 KB 扩充内容2209372475232923:6f95e05cbd244a8ba2cf97d6bd2b6129_6b276886b6cbaacc5770d0fd.6b278b18b6cbaacc5770d27d.6b278b18b6cbaacc5770d27c:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/20 16:00:24) 屏幕截图 2026-12-23 133204 2132×1394 257 KB 保证视频顺序正常2209372475232923:e138b2c09ce9413db086633556a1205d_6b276886b6cbaacc5770d0fd.6b27915b6077aee3eec182e7.6b27915b6077aee3eec182e6:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/20 16:27:07) 屏幕截图 2026-12-23 133316 1900×1294 339 KB 题库扩充2209372475232923:a1636d87690643a287c21c356bf331a7_6b276886b6cbaacc5770d0fd.6b279ac36077aee3eec1834b.6b279ac36077aee3eec1834a:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/20 17:07:15) 屏幕截图 2026-12-23 134057 2028×944 52.3 KB 编辑ai助教代码2209372475232923:56d80a096e6a4c20adf0b78c6320b84b_6b276886b6cbaacc5770d0fd.6b29f1a7f05c72c521a1df77.6b29f1a7f05c72c521a1df76:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/22 11:42:31) 屏幕截图 2026-12-23 134249 1644×1254 280 KB 修复bug 2209372475232923:82f9eb2c5aa34e7b91e4633c459e05b9_6b276886b6cbaacc5770d0fd.6b2a5e4ccb5172963e728aa1.6b2a5e4ccb5172963e728aa0:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/22 19:26:04) 屏幕截图 2026-12-23 134413 2104×1418 412 KB",
+    "excerpt": "一、个人介绍 基础信息： 我叫罗运豪，中国药科大学药学类大一学生。做这个网站的起点是我表弟化学成绩一直不行，课本看不进去，网课听着走神，题做错了也不知道错在哪。于是就想把\"我理解的化学\"做成一个他愿意主动打开的东西。 我接触 Vibe Coding 大约1个月，此前完全是零基础，没学过任何编程语言，连 HTML 是什么都不知道。整个项目从第一行代码到上线，全部用 TRAE 完成。 开放补充： 我的第一个用户是我表弟，高二。他现在没有系统的学习办法，仅仅靠上课跟着老师，还不一定能听懂。如果没有这个作品，他可能今天会遇到不会的题拍照发班群，运气好有人回，运气不好等到第二天；或者干脆放弃这类题，考试靠蒙。 一个数字： 从零基础到上线，前…",
+    "title": "【化学家教助手】高中生化学学习网站",
+    "postUrl": "https://forum.trae.cn/t/topic/617021"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/1/e/b1e0e0d8e16af75f86141c4caf0f7e48c8912fd9.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/1/e/b1e0e0d8e16af75f86141c4caf0f7e48c8912fd9_2_690x409.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/0/f/60f151c9905945e1ca4f9c47ba49e986e2b715c1.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/0/f/60f151c9905945e1ca4f9c47ba49e986e2b715c1_2_690x426.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/e/4/ae490a147f96bbe1692362639cb9fe756dbe0044.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/e/4/ae490a147f96bbe1692362639cb9fe756dbe0044_2_690x395.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/a/9/da9432f56878bcd493c732530fb2777956ec2f7f.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/a/9/da9432f56878bcd493c732530fb2777956ec2f7f_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/8/0/d80556b2525ce4e0c18579c2a744febae2f95642.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/8/0/d80556b2525ce4e0c18579c2a744febae2f95642_2_690x438.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/8/b/c8b9607cc6338fb3557a5bc333f0a2b17805a5fc.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/8/b/c8b9607cc6338fb3557a5bc333f0a2b17805a5fc_2_690x497.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/d/6/dd6897f59f791a1d3080b8d0c2d72df6c5c45822.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/d/6/dd6897f59f791a1d3080b8d0c2d72df6c5c45822_2_690x417.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/8/4/784935e16e81d5ebf5e4aa8d9b4c1772b6b012f0.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/8/4/784935e16e81d5ebf5e4aa8d9b4c1772b6b012f0_2_690x428.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/0/a/b0af3531506fee13533b17e510f803b258912e77.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/0/a/b0af3531506fee13533b17e510f803b258912e77_2_689x479.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/d/d/6dd120b45c0b455d06ab542c272ce7763f7bb2e5.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/d/d/6dd120b45c0b455d06ab542c272ce7763f7bb2e5_2_690x467.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/f/9/7f9577120d46cc9686a813c9aa741056bd0e64ba.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/f/9/7f9577120d46cc9686a813c9aa741056bd0e64ba_2_690x451.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/7/6/a76f14e53d01e55b04bf27ea2227fba2469c922f.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/7/6/a76f14e53d01e55b04bf27ea2227fba2469c922f_2_690x469.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/0/8/00824242eed9bec6b2b99b0e4bf82ca760abfe54.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/0/8/00824242eed9bec6b2b99b0e4bf82ca760abfe54_2_690x321.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/2/5/725d36bc3239926e2e86abfd97c34822fb17a1ed.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/2/5/725d36bc3239926e2e86abfd97c34822fb17a1ed_2_655x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/0/5/5056a950bda5eb106459c27c974817399003421f.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/0/5/5056a950bda5eb106459c27c974817399003421f_2_690x465.png"
+    ],
+    "videos": [
+      "https://www.bilibili.com/video/BV1TjUSzxEhT/?share_source=copy_web&vd_source=425c1e487e3170d7197aada16b9298bf"
+    ],
+    "experienceLinks": [
+      "https://ocxuniu.github.io/chem/"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617021",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "课本看不进去、网课听着走神，题做错了也不知道错在哪",
+  "extraction": {
+    "problem": {
+      "confidence": "strong",
+      "evidence": "课本看不进去，网课听着走神，题做错了也不知道错在哪",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    },
+    "audience": {
+      "confidence": "strong",
+      "evidence": "选考化学的高中生（高一至高三）",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "把「看网课 → 学知识点 → 刷题巩固 → AI 答疑 → 游戏化复习」五件事收进同一个页面",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    },
+    "technology": {
+      "confidence": "strong",
+      "evidence": "已部署在 GitHub Pages，任何人无需登录、无需安装即可打开",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    }
+  },
+  "audience": "选考化学的高中生（高一至高三），尤其是基础薄弱、需要反复看的学生",
+  "interaction": "把看网课、学知识点、刷题巩固、AI 答疑、游戏化复习五件事收进同一个页面",
+  "technology": "站点部署在 GitHub Pages，无需登录安装即可打开；AI 助教接入通义千问"
+}

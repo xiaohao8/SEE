@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617008,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617008",
+  "sourceUpdatedAt": "2026-12-23T09:36:34.111Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "505c65f3d78c69b86c6133ea2d9695ba736cdb73db2ecc519c4da811eceebcd1",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u3692580699637395",
+  "mediaStatus": {
+    "images": 0,
+    "videos": 0,
+    "experienceLinks": 0,
+    "sourceLinks": 0
+  },
+  "content": {
+    "text": "1.个人介绍 学校+专业：首都师范大学 教育博士 基础信息（可选填）：一线就业教师、想爬虫全国就业数据，助力当前大学生就业，我擅长职业生涯规划和创赛辅导；Vibe Coding / 编程年限不到一年；、特点标签（最爱做Vibe Coding的文科生）； 开放补充： 你第一次意识到ai能极大提升个人的专业场景和深度，结合目前的工作开始思考ai如何赋能具体场景实现，提升工作效率，做个人IP。 你的第一个用户是服务的学生。 如果没有你这个作品，学生对于当前的就业情况认知不够清晰，因此希望通过此项目帮助更多像我的学生们一样迷茫的同学理清思路，找到清晰的职业路径。 2. 产品简介 是什么 ：大学生就业数据智能体平台，解决数据采集和呈现问题； 面向谁 ：核心目标用户是在校大学生，尤其是大三及毕业班学生； 功能 ：1、全国各高校的就业数据爬虫和分析；2、按照高校类别进行分类（综合类、理工类、文科类、公安院校、军队院校、医科院校、艺术院校）；3、分析去央国企、事业单位、公务员、外资企业、民营企业的数据，其中如果是世界500强企业请标注，并可单列一个世界500强企业就业数据；4、分析从业地域（京津冀、长三角、粤港澳、成渝、其他地区）及就业城市，清晰展示各高校就业人员去向占比和全国高校就业人员总体去向占比；5、分析大学生就业人员去产业及行业情况；6、选择栏里面请列举全国所有高校并对其进行分省划分，比如我选择四川省高校，就可出现四川大学、电子科技大学、宜宾学院、成都理工大学、西华大学等院校信息。7、可分析特定高校情况，也可分析特定省份情况，还可分析全国高校情况。 3. 体验地址： 全国大学生就业数据智能体平台.html (95.4 KB) 5. TRAE 实践过程 新建任务，点击模型，选择deepseek v 4.1 flash ,然后思考场景，想实现的功能，反复调整prompt，最终得到demo",
+    "excerpt": "1.个人介绍 学校+专业：首都师范大学 教育博士 基础信息（可选填）：一线就业教师、想爬虫全国就业数据，助力当前大学生就业，我擅长职业生涯规划和创赛辅导；Vibe Coding / 编程年限不到一年；、特点标签（最爱做Vibe Coding的文科生）； 开放补充： 你第一次意识到ai能极大提升个人的专业场景和深度，结合目前的工作开始思考ai如何赋能具体场景实现，提升工作效率，做个人IP。 你的第一个用户是服务的学生。 如果没有你这个作品，学生对于当前的就业情况认知不够清晰，因此希望通过此项目帮助更多像我的学生们一样迷茫的同学理清思路，找到清晰的职业路径。 2. 产品简介 是什么 ：大学生就业数据智能体平台，解决数据采集和呈现问题；…",
+    "title": "全国大学生就业数据智能体平台",
+    "postUrl": "https://forum.trae.cn/t/topic/617008"
+  },
+  "media": {
+    "images": [],
+    "videos": [],
+    "experienceLinks": []
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617008",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "大学生就业数据采集和呈现困难，学生对当前就业情况认知不够清晰",
+  "extraction": {
+    "problem": {
+      "confidence": "strong",
+      "evidence": "大学生就业数据智能体平台，解决数据采集和呈现问题",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    },
+    "audience": {
+      "confidence": "strong",
+      "evidence": "在校大学生，尤其是大三及毕业班学生",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    },
+    "interaction": {
+      "confidence": "medium",
+      "evidence": "选择栏里面请列举全国所有高校并对其进行分省划分",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    },
+    "technology": {
+      "confidence": "medium",
+      "evidence": "选择deepseek v 4.1 flash",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    }
+  },
+  "audience": "在校大学生，尤其是大三及毕业班学生",
+  "interaction": "按省份、高校类别筛选高校，查看央国企、行业、从业地域等就业去向占比分析",
+  "technology": "基于 deepseek v4.1 flash 模型，按任务式 prompt 反复调整生成 demo"
+}

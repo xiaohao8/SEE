@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617103,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617103",
+  "sourceUpdatedAt": "2026-12-23T13:14:30.139Z",
+  "collectedAt": "2026-12-24T02:00:37.009Z",
+  "contentHash": "3a23e581d928b5a653f894712fc4d5143420d348f7e6e95e481819258c0a1b54",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "Ethan2026",
+  "mediaStatus": {
+    "images": 0,
+    "videos": 0,
+    "experienceLinks": 6,
+    "sourceLinks": 7
+  },
+  "content": {
+    "text": "标签：只勾「学习科研」 ｜ 分类：TRAE 大学生创造力大赛专区 原帖（作品介绍 + 演示视频）：【学习科研】Tongzhuo · Vesper（同桌 · 阿念）｜说「我记得」先拿证据，把朋友写进平行宇宙，还能真接管你的电脑 → 【学习科研】Tongzhuo · Vesper（同桌 · 阿念）｜说「我记得」先拿证据，把朋友写进平行宇宙，还能真接管你的电脑 今天给「同桌」推了一版，版本号 v1.4.0 。一句话：以前的它是「一个人打开的工作台」，现在它终于像「同桌」了——能拉同桌一起进来。 这次更新了什么 同桌联通 ：新增 app.html#desk ，两个 Tab。 拼桌大厅 ：匿名留一张卡（在学什么 / 卡在哪 / 我能帮什么 / 想找怎样的同桌 / 怎么搭），看到同频的卡就递一张同桌卡；手机、微信、QQ、邮箱一律不接收不落盘。 同桌契约卡 ：填完我这一半，生成一条 ?card= 链接递过去，对方接住填完，合成一张 #DSK-XXXX 契约，可存成暖纸 PNG。 链接即联通。 双人共演 ：契约卡底部一键生成共演链接——同一个宇宙、同一组外号、同一个 seed，你演第一集，同桌演第二集，视角互换，谢幕多一块同桌合拍卡。 想法拆解导图 （ app.html#desk ）：一句话的问题当根节点，按概念界定 / 影响因素 / 作用机制 / 证据与数据 / 方法与路径 / 争议与边界七个分支铺开；AI 拆不动时有本地兜底，可导出 PNG、一键变同桌卡。 「同桌有戏」内嵌进工作台 （ app.html#plotpal ）：侧栏点开就演，不用跳页， ?embed=1 套了暖纸皮肤；6 大宇宙、240 卡、120 结局、结局票根海报都在。同频教室、错题漂流瓶、本周赌约也一起进了同桌联通这层。 路演模式打开即演 ： ?tour=1 三步每步直接可见（证据卡 / 认错时间线 / 内置演示桌面），不用评委打字、传图、下载 .cmd ；真实接管另附链接，并如实写明仅 Windows。 期末 Boss 炼狱场 （ boss.html ）：134 题，答对口诀暴击、答错讲清为什么错，SM-2 错题精英怪通缉榜。 新演示视频 + 在线播放页 ：约 5 分钟，页面内嵌 <video> ，不再一点就下载。 怎么更新 不用你更新：打开网页刷新一下就是新版（静态资源带版本号，Service Worker 会自动换新缓存）。数据按设备隔离、默认存本机。 怎么体验 官网： https://tongzhuo.traesite.cn/ 打开即演： Tongzhuo · Vesper（同桌 · 阿念）· 学习工作台 拼桌大厅 + 契约卡： Tongzhuo · Vesper（同桌 · 阿念）· 学习工作台 想法拆解导图： Tongzhuo · Vesper（同桌 · 阿念）· 学习工作台 内嵌同桌有戏： Tongzhuo · Vesper（同桌 · 阿念）· 学习工作台 期末 Boss 炼狱： 同桌有戏 PlotPal · 期末 Boss 炼狱场 视频播放页： Tongzhuo · Vesper（同桌 · 阿念）· 3 分钟看完全部更新 主帖（全部截图 / 踩坑 / Session ID）： 【学习科研】Tongzhuo · Vesper（同桌 · 阿念）｜说「我记得」先拿证据，把朋友写进平行宇宙，还能真接管你的电脑 顺手修了什么 路演「三个 0」： ?tour=1 进入即自动注入带「演示数据」徽章的内容，本机已有真实数据就用你的、绝不覆盖； 视频播放：旧链接点开变下载，现在换成 299.995 秒的内嵌播放 + 播放页； 品牌统一：全站与帖子统一写作 Tongzhuo · Vesper（同桌 · 阿念） ；侧边栏地址栏 429 时也能本页打开。 下一步 拼桌池接上同频教室的实时亮灯；双人共演加「第三集 · 旁观视角」；想法导图支持手改节点后再导出。 边界一句 ：真机接管目前只支持 Windows，需要本机跑一次连接器；没连时它老实走演示模式，不假装在控你的电脑。拼桌大厅是匿名摘要，不收任何联系方式。 评论区想听你说 ：这版 6 件事里你最想先试哪个？试出问题直接骂，我改。",
+    "excerpt": "标签：只勾「学习科研」 ｜ 分类：TRAE 大学生创造力大赛专区 原帖（作品介绍 + 演示视频）：【学习科研】Tongzhuo · Vesper（同桌 · 阿念）｜说「我记得」先拿证据，把朋友写进平行宇宙，还能真接管你的电脑 → 【学习科研】Tongzhuo · Vesper（同桌 · 阿念）｜说「我记得」先拿证据，把朋友写进平行宇宙，还能真接管你的电脑 今天给「同桌」推了一版，版本号 v1.4.0 。一句话：以前的它是「一个人打开的工作台」，现在它终于像「同桌」了——能拉同桌一起进来。 这次更新了什么 同桌联通 ：新增 app.html#desk ，两个 Tab。 拼桌大厅 ：匿名留一张卡（在学什么 / 卡在哪 / 我能帮什么…",
+    "title": "【学习科研】Tongzhuo · Vesper（同桌 · 阿念）v1.4.0 更新：同桌联通上线，拼桌大厅 + 契约卡 + 双人共演 + 想法拆解导图",
+    "postUrl": "https://forum.trae.cn/t/topic/617103"
+  },
+  "media": {
+    "images": [],
+    "videos": [],
+    "experienceLinks": [
+      "https://tongzhuo.traesite.cn/",
+      "https://tongzhuo.traesite.cn/app.html?tour=1",
+      "https://tongzhuo.traesite.cn/app.html#desk",
+      "https://tongzhuo.traesite.cn/app.html#plotpal",
+      "https://tongzhuo.traesite.cn/boss.html",
+      "https://tongzhuo.traesite.cn/video.html"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617103",
+    "collectedAt": "2026-12-24T02:00:37.009Z",
+    "method": "public-json-first-post"
+  },
+  "interaction": "拼桌大厅匿名留卡递同桌卡；填契约卡生成链接互填合成契约；一键生成双人共演链接",
+  "technology": "静态网页 app.html，Service Worker 自动换新缓存，AI 拆不动时本地兜底，真机接管仅 Windows",
+  "extraction": {
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "填完我这一半，生成一条 ?card= 链接递过去",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:28.729Z"
+    },
+    "technology": {
+      "confidence": "medium",
+      "evidence": "AI 拆不动时有本地兜底，可导出 PNG",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:28.729Z"
+    }
+  }
+}

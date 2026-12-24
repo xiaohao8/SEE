@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "topicId": 616655,
+  "sourceUrl": "https://forum.trae.cn/t/topic/616655",
+  "sourceUpdatedAt": "2026-12-23T13:58:17.024Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "d03d92784cc6d3d361a2cdaed2d4c19d7441b413705c867beed0d8734ebf829f",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u3053792613119827",
+  "mediaStatus": {
+    "images": 15,
+    "videos": 1,
+    "experienceLinks": 1,
+    "sourceLinks": 17
+  },
+  "content": {
+    "text": "1. 个人介绍 大家好，我在南京传媒学院读国际新闻与传播。 本ENTP 平时喜欢画画，设计人物，自学了基础编程，就尝试把自己的灵感丰富成更有趣的形态。 我们宿舍没电梯。搬宿舍那天，来来回回跑了好几趟，我就想，要是能把这栋楼倒过来，东西不就自己下去了吗 当时光顾着想怎么省劲，忘了楼下还住着人。 后来做游戏的时候，我给楼下那位配了口锅。现在我从楼上扔下去的东西，搞不好还得自己接着。 同学，舍友作为我的第一批用户，在一局接一局的对战、游戏中不亦乐乎，增进了关系，下次宿舍搬家，就不是一个人单枪匹马了。 01-大厅 1280×748 313 KB 2. 产品简介 《楼上！你家掉下来了！》 是个可以和室友挤在一把键盘上玩的网页游戏。 楼上能扔纸箱、水桶、冰箱。楼下可以躲，也可以等东西落到头顶，一锅给它拍回去。 每隔 12 秒，整栋楼翻个面，两个人换位置。 四轮打完，谁剩的心多谁赢。 02-攻守 1280×748 245 KB 我最喜欢看楼下的人原地不动。你抱着冰箱等他跑，他举着锅等你扔。两个人就这么耗着，直到楼翻了。 想直接跟朋友玩，进「匹配对战」选同屏双人。一个人可以跟电脑打，自己挑难度和先攻先守。电脑上，蓝方按 A、D 移动，空格抓投或挥锅。手机上可以拖着扔。 「闯关冒险」有 9 关。推荐先试第二关「今晚吃鱼」。平时看到鱼缸掉下来肯定得躲，这关得往底下跑，接准了能吃上烤鱼。 「乱斗抽签」里有烫手快递、烤鱼争夺、快递员来了和家具大清仓，支持人机和同屏双人。我给快递员加了个小麻烦。送急件的时候，他会半路改地址。眼看就要签收了，还得掉头追。 03-乱斗 1280×748 241 KB 3. 体验地址 下载 HTML 文件，用浏览器打开就能玩。 闯关、人机、同屏和乱斗都能离线玩。跨网快速匹配和好友房目前在联机版内测。 4. 演示视频 搬个宿舍，你扔冰箱？！ ｜ 5. TRAE 实践过程 再设计初 我定玩法，自己上手试，再把具体哪儿别扭写给 TRAE。游戏逻辑、界面交互和联机部署都用到了 TRAE。美术设计则主要是我把关。 image 2560×1600 482 KB 最早我让 TRAE 逐关检查箱子会掉在哪儿，目标能不能达成。后来改成两个人打，检查的重点就变了。比如箱子落到锅边时按下空格，它能不能真的飞回楼上？翻楼之后，刚才负责扔东西的那个人能不能马上接住？ image 2560×1600 407 KB 准备给别人试玩时，我留了两个版本。离线版只用一个文件就能打开。我断网试了第一关，投进纸箱，刷新页面，还能看到通关记录。 06-离线通关 1280×760 44.2 KB 另一个用 TRAE 部署，专门试联机。有次服务断了，「快速匹配」还亮着，点进去只能干等。我让 TRAE 把断线时用不了的入口先收起来，留一个重试按钮。恢复连接后，再分别试排队和进房间。最后用电脑和开着移动网络的手机匹配，两端进了同一局，人物也能动了。 image 2560×1600 481 KB 走过的几个弯路 最初 我对游戏的理解是一个3D乱斗游戏 在实践过程中发现了难度较高，效果不理想，于是主动放弃，整合已有资源，更换为2.5D设计思路，重新设计了玩法。 最后删掉了一大段开场说明。第一关投个箱子，第二关接条鱼，第三关把箱子打回去。玩到这里，该知道的也就差不多了。 TRAE Session ID（会话段） 原型关卡复验与翻楼方案 · 6b115442d9a2a6577ebda23c 主项目开发与断线恢复复测 · 6b114db1d9a2a6577ebda1b4 内测打包与部署 · 6b294fc4fdff1efcd681715c",
+    "excerpt": "1. 个人介绍 大家好，我在南京传媒学院读国际新闻与传播。 本ENTP 平时喜欢画画，设计人物，自学了基础编程，就尝试把自己的灵感丰富成更有趣的形态。 我们宿舍没电梯。搬宿舍那天，来来回回跑了好几趟，我就想，要是能把这栋楼倒过来，东西不就自己下去了吗 当时光顾着想怎么省劲，忘了楼下还住着人。 后来做游戏的时候，我给楼下那位配了口锅。现在我从楼上扔下去的东西，搞不好还得自己接着。 同学，舍友作为我的第一批用户，在一局接一局的对战、游戏中不亦乐乎，增进了关系，下次宿舍搬家，就不是一个人单枪匹马了。 01-大厅 1280×748 313 KB 2. 产品简介 《楼上！你家掉下来了！》 是个可以和室友挤在一把键盘上玩的网页游戏。 楼上能扔…",
+    "title": "楼上！你家掉下来了！校园生活紧张刺激pvp游戏",
+    "postUrl": "https://forum.trae.cn/t/topic/616655"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/8/7/c870bf179aa8257d442f291a8239314abba6bcf7.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/8/7/c870bf179aa8257d442f291a8239314abba6bcf7_2_690x403.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/7/8/07878dac5037fba3a62d0f11fb303d92a330444e.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/7/8/07878dac5037fba3a62d0f11fb303d92a330444e_2_690x403.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/7/b/f7ba034271211a334e3c05fd71358fb63c78e6cc.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/7/b/f7ba034271211a334e3c05fd71358fb63c78e6cc_2_690x403.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/a/3/3a3036a93e2064fcad3876da404e688cc345fb72.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/d/c/4dc7cf52df81552f6ed86398064778a85d92bd5c.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/d/c/4dc7cf52df81552f6ed86398064778a85d92bd5c_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/d/0/5d026f07d63bf4225b0e9b012aebdae5d33924dd.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/d/0/5d026f07d63bf4225b0e9b012aebdae5d33924dd_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/8/8/788a2aad8612817427b5c63d616dd71b6c9be41d.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/8/8/788a2aad8612817427b5c63d616dd71b6c9be41d_2_690x409.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/c/8/7c83f3618e2a4f8388a47d10ea8cfb6a89625ac5.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/c/8/7c83f3618e2a4f8388a47d10ea8cfb6a89625ac5_2_690x431.png"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/8/7/487e1fabfd02d1c14aba08576d8672d398434111.mp4"
+    ],
+    "experienceLinks": [
+      "https://37r4zcjuc0n2v1urh02.traesite.cn/"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/616655",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "宿舍没有电梯，搬宿舍时来来回回跑了好几趟",
+  "extraction": {
+    "problem": {
+      "confidence": "medium",
+      "evidence": "我们宿舍没电梯。搬宿舍那天，来来回回跑了好几趟",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:55.910Z"
+    },
+    "audience": {
+      "confidence": "strong",
+      "evidence": "同学，舍友作为我的第一批用户",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:55.910Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "进「匹配对战」选同屏双人。一个人可以跟电脑打，自己挑难度和先攻先守。电脑上，蓝方按 A、D 移动，空格抓投或挥锅。手机上可以拖着扔。",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:55.910Z"
+    },
+    "technology": {
+      "confidence": "medium",
+      "evidence": "离线版只用一个文件就能打开",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:55.910Z"
+    }
+  },
+  "audience": "同学与舍友（第一批用户）",
+  "interaction": "匹配对战选同屏双人或人机；键盘 A、D 移动，空格抓投或挥锅；手机上拖拽扔物",
+  "technology": "单文件 HTML 离线网页，浏览器打开即玩；联机版经 TRAE 部署"
+}

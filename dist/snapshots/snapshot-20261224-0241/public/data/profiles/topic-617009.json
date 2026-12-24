@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617009,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617009",
+  "sourceUpdatedAt": "2026-12-23T09:36:36.524Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "6023a7958cd7854f482ec3456d151467ee25fcf762a60842169fe36d1ec057de",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u2218183360254851",
+  "mediaStatus": {
+    "images": 21,
+    "videos": 1,
+    "experienceLinks": 0,
+    "sourceLinks": 22
+  },
+  "content": {
+    "text": "StudySync · 能力流协作系统 是一个面向学生团队的 Web 协作系统 它把小组项目里最容易出问题的三件事串成一条可推演、可留痕的流水线： 谁来做（能力匹配分配）、来不来得及（每日延期预测）、来不及怎么办（预案评分处置） 。相比常见待办工具只记录“任务是否完成”，它回答的是“这个人做合适吗、这个节点会不会崩、崩了该怎么救、当时为什么这么决定”。 面向谁 核心用户 ：2-4人的课程设计、毕业设计、竞赛与创新创业团队 典型场景 学生组长：需要公平分工、提前发现延期风险，并能向老师或评委说明分工与决策依据 组员：只关心“我今天该做什么、还剩多少工作量”，不想看宏观报表 需要复盘或答辩的团队：需要历史决策可追溯，而不是靠回忆解释 功能清单 模块 能力 团队与准入 团队制登录；新建团队时自动成为组长；申请加入需组长审批；组长、组员分权 成员档案 后端、数据库、前端、设计、测试、文档六个方向；分为独立做过、愿意尝试、未接触三档；档案锁定，解锁后才能修改 数据管理 新建项目（周期与起始日）；在线维护任务清单；Excel 模板导入（含前置依赖、剩余天数）；按阶段自动生成依赖建议 任务分配 根据技能档位准入、负载均衡和排期覆盖率进行综合评分，自动匹配；只重排未开始且无进度的任务 风险识别与处置 每日推演，按剩余工时预测延期；生成赶工、流转、延期、裁剪四套预案并自动评分；不可行方案得分封顶 40%；必交付项禁止裁剪；一键执行后任务属性真实变更 交付验收 组员上传成果；交付记录分为待复核、已通过、返工；组长验收或撤销完成；验收结果回写按期率 看板与决策 总览看板（按期率、完成数、风险水位、交付完整度、成员负载）；我的决策时间线（谁、何时、因何、方案分），可撤销恢复；组员专属看板 演示推演 演示控制台可调节当前日期，全系统排期、剩余天数、风险实时重算，支持现场答辩推演 用户使用路径 组长主线（7 步） 新建团队 → 完善项目与任务清单（导入或在线编辑）→ 确认成员能力档案 → 一键自动分配 → 每日查看风险清单 → 选择并执行处置预案 → 验收交付成果、复盘决策时间线 组员主线（5 步） 申请加入（组长审批通过）→ 进入我的看板 → 按截止日处理本周任务 → 提交成果等待验收 → 查看组长决策 01-登录与团队准入 1920×1280 152 KB 07-核心流程图 1920×564 91.5 KB 06-组员我的看板 1920×1280 220 KB 05-我的决策时间线 1920×1280 150 KB 04-风险处置预案 1920×1280 221 KB 03-任务分配明细 1920×1280 295 KB 02-总览看板 1920×1280 185 KB StudySync-交互原型.html (455.2 KB) 屏幕截图 2026-12-23 152010 2550×1297 291 KB 屏幕截图 2026-12-23 152301 2559×1525 309 KB 屏幕截图 2026-12-23 152220 2533×1308 342 KB 3717907106768042:49b7a61f10ec4f1d815d0defc2757e09_6b2a3ee83b0fbbd983dc6968.6b2b328dfd26b5ef6705ede5.6b2b328dfd26b5ef6705ede4:TraeWork CN.3.4.15.no_sid.no_ppe.T(2026/12/23 10:31:41) 3717907106768042:14f758e3cf4e4523a794f2f2ba9f43a3_6b2392c147f903da1a8b4058.6b2392c147f903da1a8b405a.6b2392c147f903da1a8b4059:TraeWork CN.3.4.15.no_sid.no_ppe.T(2026/12/17 15:44:01) 3717907106768042:9bef72e5df574796adf805c237260eb7_6b232e803b971ee0f920b519.6b238c3c47f903da1a8b402c.6b238c3c47f903da1a8b402b:TraeWork CN.3.4.15.no_sid.no_ppe.T(2026/12/17 15:16:12)",
+    "excerpt": "StudySync · 能力流协作系统 是一个面向学生团队的 Web 协作系统 它把小组项目里最容易出问题的三件事串成一条可推演、可留痕的流水线： 谁来做（能力匹配分配）、来不来得及（每日延期预测）、来不及怎么办（预案评分处置） 。相比常见待办工具只记录“任务是否完成”，它回答的是“这个人做合适吗、这个节点会不会崩、崩了该怎么救、当时为什么这么决定”。 面向谁 核心用户 ：2-4人的课程设计、毕业设计、竞赛与创新创业团队 典型场景 学生组长：需要公平分工、提前发现延期风险，并能向老师或评委说明分工与决策依据 组员：只关心“我今天该做什么、还剩多少工作量”，不想看宏观报表 需要复盘或答辩的团队：需要历史决策可追溯，而不是靠回忆解释…",
+    "title": "任务风险处置工具",
+    "postUrl": "https://forum.trae.cn/t/topic/617009"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/f/b/2fb44df460db812d8812e9a973e3d32c3e429c92.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/f/b/2fb44df460db812d8812e9a973e3d32c3e429c92_2_690x460.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/d/d/4ddc384c8b88c2f1a6f865f4e36d3966b169fa48.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/d/d/4ddc384c8b88c2f1a6f865f4e36d3966b169fa48_2_690x202.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/9/f/89fdf2366daaf645527b386247379cb55dd94a33.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/9/f/89fdf2366daaf645527b386247379cb55dd94a33_2_690x460.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/f/2/af2495f3abecff04eb06f91fb5035a956e1ccb99.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/f/2/af2495f3abecff04eb06f91fb5035a956e1ccb99_2_690x460.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/3/a/93af00767f02ffa7ad5abb206e5fdda111e48d2f.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/3/a/93af00767f02ffa7ad5abb206e5fdda111e48d2f_2_690x460.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/8/4/f84c6923317b81dddc3c129405aa1bee1943ff55.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/8/4/f84c6923317b81dddc3c129405aa1bee1943ff55_2_690x460.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/f/f/4ff998e2d84ae244e57f5afa1cbc18cfd0b62752.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/f/f/4ff998e2d84ae244e57f5afa1cbc18cfd0b62752_2_690x460.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/5/9/059040b26fbe9dc87c9e76c27e252af64b81aea5.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/c/c/0ccbca0ce191e03f123dc0140ca0704cd64324cb.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/c/c/0ccbca0ce191e03f123dc0140ca0704cd64324cb_2_690x350.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/b/c/6bcf23c3a7308d5c35db4e89045bcecf212821cf.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/b/c/6bcf23c3a7308d5c35db4e89045bcecf212821cf_2_690x411.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/1/d/91d95c4f2718ffc90c9d91a42d7a37900a17fcb3.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/1/d/91d95c4f2718ffc90c9d91a42d7a37900a17fcb3_2_689x356.png"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/0/8/908498f8d97d487b86b31b7cfe2b88cbe760f172.mp4"
+    ],
+    "experienceLinks": []
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617009",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "小组项目里谁来做、来不来得及、来不及怎么办三件事容易失控，缺可推演、可留痕的流水线",
+  "extraction": {
+    "problem": {
+      "confidence": "strong",
+      "evidence": "把小组项目里最容易出问题的三件事串成一条可推演、可留痕的流水线",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    },
+    "audience": {
+      "confidence": "strong",
+      "evidence": "2-4人的课程设计、毕业设计、竞赛与创新创业团队",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "新建团队 → 完善项目与任务清单（导入或在线编辑）→ 确认成员能力档案 → 一键自动分配 → 每日查看风险清单 → 选择并执行处置预案 → 验收交付成果、复盘决策时间线",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    },
+    "technology": {
+      "confidence": "medium",
+      "evidence": "是一个面向学生团队的 Web 协作系统",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    }
+  },
+  "audience": "2-4 人的课程设计、毕业设计、竞赛与创新创业团队",
+  "interaction": "组长新建团队、完善任务清单、确认成员能力档案、一键自动分配，每日查看风险清单并选择执行处置预案，最后验收成果、复盘决策时间线",
+  "technology": "面向学生团队的 Web 协作系统，含后端、数据库、前端"
+}

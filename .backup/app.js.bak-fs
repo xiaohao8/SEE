@@ -1,0 +1,1635 @@
+import { decideJump } from "./lib/gate.js";
+import { highlightNeighborhood } from "./lib/highlight.js";
+import { buildRouteExport, parseRoute, routeLabel } from "./lib/route.js";
+import { layoutIslands } from "./lib/map-layout.js";
+
+const SEA_COLORS = ["track-campus", "track-tech", "track-social", "track-art"];
+const FALLBACK = "https://forum.trae.cn/c/45-category/45";
+const visitedKey = "see-passport-v1";
+function loadVisited() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(visitedKey) || "[]");
+    return new Set(Array.isArray(parsed) ? parsed.filter((value) => Number.isSafeInteger(value) && value > 0) : []);
+  } catch {
+    return new Set();
+  }
+}
+const state = {
+  preview: null,
+  history: null,
+  readAt: new Date().toISOString(),
+  stations: [],
+  relations: [],
+  relationsMeta: null,
+  corrections: null,
+  currentIndex: 0,
+  route: [],
+  mode: "loop",
+  mapView: "relation",
+  mapEntranceView: "",
+  compareSelection: [],
+  compareFilter: { q: "", track: "all", check: "all", edges: "all", experience: "all" },
+  compareSort: "seq",
+  compareProfileLoading: false,
+  visited: loadVisited()
+};
+
+const $ = (selector) => document.querySelector(selector);
+const stationById = () => new Map(state.stations.map((station) => [station.topicId, station]));
+const currentStation = () => state.stations[state.currentIndex];
+const NOT_STATED = "—";
+
+function queueMapEntrance(map, view) {
+  if (!map || map.dataset.entranceView !== view) return;
+  if (map.classList.contains("map-entrance-complete") || map.classList.contains("map-reveal-run")) return;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (map.dataset.entranceView !== view) return;
+      map.classList.add("map-reveal-run");
+      window.setTimeout(() => map.classList.add("map-entrance-complete"), 920);
+    });
+  });
+}
+
+function openTicketDrawer() {
+  document.body.classList.add("ticket-drawer-open");
+  $("#ticket-drawer")?.setAttribute("aria-hidden", "false");
+}
+
+function closeTicketDrawer() {
+  document.body.classList.remove("ticket-drawer-open");
+  $("#ticket-drawer")?.setAttribute("aria-hidden", "true");
+}
+
+function pulseArrival(topicId) {
+  const node = document.querySelector(`#line-map .mini-station[data-topic-id=\"${topicId}\"]`);
+  if (!node) return;
+  node.classList.remove("arrival-pulse");
+  requestAnimationFrame(() => node.classList.add("arrival-pulse"));
+  window.setTimeout(() => node.classList.remove("arrival-pulse"), 760);
+}
+const INTERNAL_DIFF_FIELDS = new Set(["profilePath", "detailAvailable"]);
+const PROFILE_FIELDS = [
+  ["problem", "解决的问题", ["problem", "purpose", "解决的问题"]],
+  ["audience", "面向对象", ["audience", "targetUser", "targetUsers", "面向对象"]],
+  ["interaction", "交互形态", ["interaction", "form", "interactionForm", "交互形态"]],
+  ["barrier", "使用门槛", ["barrier", "access", "usageBarrier", "使用门槛"]],
+  ["technology", "技术与部署", ["technology", "deployment", "tech", "技术与部署"]],
+  ["boundary", "功能边界", ["boundary", "limits", "功能边界"]]
+];
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+}
+
+const TERMS = {
+  indexed: { label: "公开收录 / indexed", text: "作品出现在公开赛区帖中，已收进本次快照。≠ 作者授权、≠ 推荐、≠ 背书。" },
+  printed: { label: "已登图", text: "已收录进 SEE 群岛。不等于作者参与或认可 SEE。" },
+  linkOk: { label: "巡检可达 / linkOk", text: "最近一次巡检中公开原帖 URL 可正常访问（HTTP 200）。≠ 内容一定准确、≠ 作品一定可体验。" },
+  connected: { label: "双向航线 / connected", text: "有公开证据支撑且经核验的创作者互链。当前 0 条 = 尚未核验，不代表现实中不存在。" },
+  similar: { label: "同频换乘 / 文本相似边", text: "算法 tfidf-text-v1 发现两篇公开原帖用词相近，生成的候选。≠ 作者合作、≠ 互相引用。" },
+  heterogeneous: { label: "同题异构", text: "跨不同主题、且有文本证据的候选航线。当前样本为 0，功能保留但暂无可展示的航线。" },
+  diff: { label: "变化报告 / diff", text: "两次公开快照之间公开字段或算法证据的变化。只描述公开信息变了，不判断作品功能是否真的改变。" },
+  passport: { label: "换乘护照", text: "只保存在你这台设备的浏览器里，记录你逛过哪些岛。不会上传、不代表官方认证。" },
+  correction: { label: "纠错 / 更新 / 移除请求", text: "在页面生成一个 JSON 供你留存。公开接收地址尚未配置，下载 ≠ 已提交 ≠ 已受理。" }
+};
+
+const EMPTY = {
+  heterogeneous: "当前只有单一主题「校园生活」，暂无跨海域样本；同题异构功能保留，但不虚构航线。",
+  relation: "当前没有可展示的文本相似候选边；节点仍可在「轨道视图」中浏览。",
+  filter: "没有符合当前筛选的作品——SEE 不会为了凑数隐藏或伪造结果。",
+  experience: "原帖未提供可核验的体验入口——我们不会替你猜。",
+  correction: "公开处理记录 0 条：纠错接收渠道尚未配置，下载不等于已提交或已受理。",
+  missing: "原帖未给，SEE 不推断为事实。"
+};
+
+const TITLE_TRACK_KEYS = ["AI硬件", "学习科研", "校园生活", "社会公益"];
+
+function titlePrefixBucket(title) {
+  const head = String(title || "").replace(/^[\s【\[（(《]+/, "").slice(0, 30);
+  const beforeSeparator = head.split(/[|｜:：]/)[0];
+  const text = beforeSeparator.length >= 2 ? beforeSeparator : head;
+  if (/AI\s*硬件/.test(text)) return "AI硬件";
+  if (text.includes("学习科研")) return "学习科研";
+  if (text.includes("校园生活")) return "校园生活";
+  if (text.includes("社会公益")) return "社会公益";
+  return "";
+}
+
+function candidateEdgeCount(station) {
+  const ids = station?.similarity?.relatedTopicIds;
+  return Array.isArray(ids) ? ids.length : 0;
+}
+
+function experienceState(station) {
+  if (!station?.profileLoaded) return "unknown";
+  if (station?.profile?.collectionStatus !== "ok") return "unknown";
+  return profileExperienceLinks(station).length ? "has" : "none";
+}
+
+function truncateText(value, max = 64) {
+  const text = String(value ?? "");
+  return text.length > max ? `${text.slice(0, max)}…` : text;
+}
+
+function emptyState(message) {
+  return `<p class="empty-state">${escapeHtml(message)}</p>`;
+}
+
+let termSeq = 0;
+function infoMark(key) {
+  const term = TERMS[key];
+  if (!term) return "";
+  const id = `term-${key}-${++termSeq}`;
+  return `<span class="term-wrap"><button type="button" class="term-info" data-term="${key}" aria-expanded="false" aria-controls="${id}" aria-label="数据口径：${escapeHtml(term.label)}" title="${escapeHtml(term.label)}：${escapeHtml(term.text)}">ⓘ</button><span class="term-pop" id="${id}" role="tooltip" hidden>${escapeHtml(term.text)}</span></span>`;
+}
+
+function mountTermMarks(root = document) {
+  root.querySelectorAll("[data-term-mount]").forEach((el) => {
+    if (el.dataset.mounted) return;
+    el.innerHTML = infoMark(el.dataset.termMount);
+    el.dataset.mounted = "1";
+  });
+}
+
+function renderTermsPanel() {
+  const list = $("#term-list");
+  if (!list) return;
+  list.innerHTML = Object.values(TERMS).map((term) => `<div class="term-row"><dt>${escapeHtml(term.label)}</dt><dd>${escapeHtml(term.text)}</dd></div>`).join("");
+}
+
+function setupTerms() {
+  const closeTerms = (except) => {
+    document.querySelectorAll('.term-info[aria-expanded="true"]').forEach((button) => {
+      if (button === except) return;
+      button.setAttribute("aria-expanded", "false");
+      const pop = document.getElementById(button.getAttribute("aria-controls"));
+      if (pop) pop.hidden = true;
+    });
+  };
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest(".term-info");
+    if (button) {
+      event.preventDefault();
+      event.stopPropagation();
+      const pop = document.getElementById(button.getAttribute("aria-controls"));
+      const open = button.getAttribute("aria-expanded") === "true";
+      closeTerms(button);
+      button.setAttribute("aria-expanded", String(!open));
+      if (pop) pop.hidden = open;
+      return;
+    }
+    if (!event.target.closest(".term-pop")) closeTerms();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeTerms();
+  });
+}
+
+function fieldValue(station, keys) {
+  const profile = station?.profile && typeof station.profile === "object" ? station.profile : station;
+  for (const key of keys) {
+    const value = profile?.[key];
+    if (typeof value === "string" && value.trim()) return value.trim();
+    if (Array.isArray(value) && value.length) return value.filter(Boolean).join("、");
+  }
+  return NOT_STATED;
+}
+
+function profileFor(station) {
+  return Object.fromEntries(PROFILE_FIELDS.map(([key, , aliases]) => [key, fieldValue(station, aliases)]));
+}
+
+function archiveStatus(station) {
+  if (station?.indexStatus === "indexed" || station?.status === "indexed" || station?.status === "connected") return "已登图 · 单向公开收录";
+  return "尚未登图";
+}
+
+function connectionStatus(station) {
+  if (station?.connectionStatus === "connected" || station?.status === "connected") return "双向航线 · 证据已核验";
+  return "未完成航道核验";
+}
+
+function profileExperienceLinks(station) {
+  const raw = station?.profile?.media?.experienceLinks;
+  if (!Array.isArray(raw)) return [];
+  return [...new Set(raw.map(safeExternalUrl).filter(Boolean))].slice(0, 5);
+}
+
+function experienceUrl(station) {
+  return safeExternalUrl(station?.experienceUrl || station?.demoUrl || station?.experience?.url) || profileExperienceLinks(station)[0] || null;
+}
+
+function profileImages(station) {
+  const raw = station?.profile?.media?.images;
+  if (!Array.isArray(raw)) return [];
+  const images = raw.map(safeExternalUrl).filter(Boolean);
+  const usable = images.filter((url) => !/(?:\/emoji\/|\b(?:32x32|180x180)\b)/i.test(url));
+  return [...new Set(usable)].slice(0, 6);
+}
+
+function profileVideos(station) {
+  const raw = station?.profile?.media?.videos;
+  if (!Array.isArray(raw)) return [];
+  return [...new Set(raw.map(safeExternalUrl).filter(Boolean))].slice(0, 3);
+}
+
+function mediaLinkLabel(url, index) {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    return `原帖媒体 ${index + 1} · ${host}`;
+  } catch {
+    return `原帖媒体 ${index + 1}`;
+  }
+}
+
+async function loadProfile(station) {
+  if (!station || station.profileLoaded) return;
+  if (!station.profilePath) {
+    station.profileLoaded = true;
+    return;
+  }
+  const candidates = [station.profilePath];
+  if (station.profilePath.startsWith("./profiles/")) candidates.push(`./data/${station.profilePath.slice(2)}`);
+  let loaded = false;
+  for (const candidate of candidates) {
+    try {
+      const response = await fetch(candidate, { cache: "no-store" });
+      if (response.ok) {
+        station.profile = await response.json();
+        loaded = true;
+        break;
+      }
+    } catch { /* 详情失败时保留轻量索引 */ }
+  }
+  // 只有真的取到档案才算已加载；取不到就记一次失败，不再重试，也不谎报完成。
+  station.profileLoaded = loaded;
+  station.profileMissing = !loaded;
+}
+
+function safeExternalUrl(raw) {
+  if (typeof raw !== "string" || !raw.trim()) return null;
+  try {
+    const url = new URL(raw.trim());
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    if (url.username || url.password) return null;
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
+function showToast(message) {
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2800);
+}
+
+function saveVisited() {
+  try { localStorage.setItem(visitedKey, JSON.stringify([...state.visited])); } catch { /* 隐私模式下仍允许继续浏览 */ }
+  renderPassport();
+  renderMap();
+}
+
+function markVisited(station) {
+  if (!station) return;
+  state.visited.add(station.topicId);
+  saveVisited();
+}
+
+function checkText(station) {
+  const stateText = station.check?.state || "unverified";
+  const labels = { ok: `可达 · ${station.check?.httpStatus || 200}`, unverified: "未巡检", unreachable: "不可达", timeout: "巡检超时", invalid: "链接无效" };
+  return labels[stateText] || stateText;
+}
+
+function stationReason(station) {
+  const related = station.similarity?.relatedTopicIds?.length || 0;
+  const heterogeneous = station.heterogeneous?.length || 0;
+  if (state.mode === "hidden") return "按公开帖子时间查看最新发现；收录先后不代表作品质量或推荐顺序。";
+  if (state.mode === "heterogeneous" && heterogeneous) return `同题异构换乘：${heterogeneous} 条跨海域候选，均附共同文本与差异证据。`;
+  if (state.mode === "related" && related) return `同频换乘：从当前作品的标题、摘要与标签中找到 ${related} 个相近站点。`;
+  if (station.seq === 0) return "0 号示范站从公开作品出发；它有自己的位置，不要求其他岛屿变成同一种大陆。";
+  if (station.source === "forum-index") return "来自公开赛区的单向收录；已登图不表示作者参与、推荐或背书。";
+  return "一张来自群岛的公开车票，等待下一位乘客发现它的方向。";
+}
+
+function activeRouteStationIds() {
+  if (state.route.length) return state.route;
+  if (state.mode === "related") return currentStation()?.similarity?.relatedTopicIds || [];
+  if (state.mode === "heterogeneous") return currentStation()?.heterogeneous?.map((item) => item.topicId) || [];
+  if (state.mode === "hidden") {
+    return [...state.stations]
+      .sort((a, b) => (Date.parse(b.publishedAt || "") || -Infinity) - (Date.parse(a.publishedAt || "") || -Infinity) || a.seq - b.seq)
+      .map((station) => station.topicId);
+  }
+  return state.stations.map((station) => station.topicId);
+}
+
+function reasonSourceLabel(station) {
+  if (station.seq === 0) return "0 号示范站 · 从公开作品出发";
+  if (station.source === "forum-index") return "公开赛区索引 forum-index · 单向收录";
+  if (station.source === "seed") return "示范站 seed";
+  return `公开来源 ${station.source || "—"}`;
+}
+
+function renderTicketReason(station) {
+  const url = safeExternalUrl(station.url);
+  const original = url
+    ? `<a href="${FALLBACK}" data-see-target="${escapeHtml(url)}" data-see-topic-id="${station.topicId}">${escapeHtml(url)}</a>`
+    : "原帖地址缺失";
+  const checked = station.lastCheckedAt ? formatDate(station.lastCheckedAt) : "尚未检查";
+  $("#ticket-reason").innerHTML = `
+    <span class="reason-line"><b>当前动线</b>${escapeHtml(stationReason(station))}</span>
+    <span class="reason-line"><b>收录依据</b>${escapeHtml(reasonSourceLabel(station))}</span>
+    <span class="reason-line"><b>公开原帖</b>${original}</span>
+    <span class="reason-line reason-boundary">收录 ≠ 作者授权 / 推荐 / 背书；已登图不代表作者参与或认可 SEE。</span>
+    <span class="reason-line"><b>索引</b>${escapeHtml(archiveStatus(station))} · <b>巡检</b>${escapeHtml(checkText(station))} · <b>最近检查</b>${escapeHtml(checked)}</span>
+    <details class="reason-details"><summary>收录依据与边界</summary>
+      <p>作品只要出现在公开赛区帖，就可能被收进本次公开快照（indexed）。巡检可达只说明公开原帖 URL 能打开，不代表内容准确或作品可体验。如需更正 / 更新 / 移除，请点下方「申请更正 / 更新 / 移除」。</p>
+    </details>`;
+}
+
+function renderTicket() {
+  const station = currentStation();
+  if (!station) return;
+  const profile = profileFor(station);
+  const status = archiveStatus(station);
+  const demo = experienceUrl(station);
+  const theme = station.seeTheme || station.track || "";
+  const trackLabel = station.officialTrack
+    ? `官方赛道：${station.officialTrack}${theme ? ` · SEE 主题：${theme}` : ""}`
+    : (theme ? `SEE 主题：${theme}` : "");
+  // 统一口径：抽不到就整行不出现，保持字段语义完整。
+  const setField = (id, value) => {
+    const node = document.getElementById(id);
+    if (!node) return;
+    const text = value && value !== NOT_STATED ? value : "";
+    node.textContent = text;
+    const row = node.parentElement;
+    const inArchive = row && row.parentElement && row.parentElement.classList.contains("archive-list");
+    if (inArchive) row.hidden = !text;
+    else node.hidden = !text;
+  };
+  $("#ticket-seq").textContent = `NO. ${String(station.seq).padStart(2, "0")}`;
+  $("#ticket-title").textContent = station.title;
+  setField("ticket-summary", station.summary || "");
+  const trackNode = $("#ticket-track");
+  if (trackNode) { trackNode.textContent = trackLabel; trackNode.hidden = !trackLabel; }
+  $("#ticket-status").textContent = status;
+  $("#back-id").textContent = `TOPIC ${station.topicId}`;
+  renderTicketReason(station);
+  setField("ticket-track-official", station.officialTrack || "");
+  setField("ticket-problem", profile.problem);
+  setField("ticket-audience", profile.audience);
+  setField("ticket-interaction", profile.interaction);
+  setField("ticket-barrier", profile.barrier);
+  setField("ticket-technology", profile.technology);
+  setField("ticket-boundary", profile.boundary);
+  $("#ticket-status-detail").innerHTML = `${escapeHtml(status)} ${infoMark("indexed")}；${escapeHtml(connectionStatus(station))} ${infoMark("connected")}`;
+  setField("ticket-tags", station.tags?.length ? station.tags.join(" · ") : "");
+  const profileText = station.profile?.content?.excerpt || "原帖详情尚未进入本地档案。";
+  $("#profile-excerpt").textContent = station.profile?.collectionStatus === "ok" ? profileText : "原帖详情暂不可用，当前保留轻量索引。";
+  renderProfileMedia(station);
+  $("#ticket-check").textContent = `${checkText(station)}${station.check?.reason ? ` / ${station.check.reason}` : ""}`;
+  $("#ticket-checked").textContent = station.lastCheckedAt ? formatDate(station.lastCheckedAt) : "尚未检查";
+  const authorLine = station.author ? `创作者：${station.author}` : "";
+  const authorNode = $("#ticket-author");
+  if (authorNode) { authorNode.textContent = authorLine; authorNode.hidden = !authorLine; }
+  const rideButton = $("#ride-button");
+  rideButton.textContent = demo ? "打开公开体验" : "暂无公开体验入口";
+  rideButton.disabled = !demo;
+  $("#action-hint").textContent = demo
+    ? `${status}；体验入口是否可达取决于最近一次巡检。`
+    : `${status}；${EMPTY.experience} 可以查看原帖证据。`;
+  $("#route-status").textContent = state.route.length ? `速通专列 · ${state.route.length} 站` : state.mode === "loop" ? "自由漫游" : $(".mode-button.active strong")?.textContent || "自由漫游";
+  renderCompare();
+}
+
+function renderProfileMedia(station) {
+  const media = station.profile?.media || { images: [], videos: [], experienceLinks: [] };
+  const images = profileImages(station);
+  const videos = profileVideos(station);
+  const experiences = profileExperienceLinks(station);
+  const mediaCount = (media.images?.length || 0) + (media.videos?.length || 0);
+  $("#profile-media").innerHTML = mediaCount
+    ? `<div class="profile-media-count">原帖公开媒体：${media.images?.length || 0} 张图片 · ${media.videos?.length || 0} 个视频。图片只取安全 HTTP(S) 原帖地址；未复制到 SEE。</div><div class="profile-image-grid">${images.map((url, index) => `<a class="profile-image-link" href="${FALLBACK}" data-see-media-target="${escapeHtml(url)}" data-see-topic-id="${station.topicId}" aria-label="${escapeHtml(mediaLinkLabel(url, index))}"><img loading="lazy" referrerpolicy="no-referrer" src="${escapeHtml(url)}" alt="${escapeHtml(mediaLinkLabel(url, index))}" /><span>${escapeHtml(mediaLinkLabel(url, index))}</span></a>`).join("")}</div>${videos.length ? `<div class="profile-video-links"><span>原帖视频</span>${videos.map((url, index) => `<a href="${FALLBACK}" data-see-media-target="${escapeHtml(url)}" data-see-topic-id="${station.topicId}">查看视频 ${index + 1} ↗</a>`).join(" ")}</div>` : ""}`
+    : "原帖未提供可展示图片或视频。";
+  $("#profile-links").innerHTML = experiences.length
+    ? `<span>公开体验入口</span>${experiences.map((url, index) => `<a href="${FALLBACK}" data-see-media-target="${escapeHtml(url)}" data-see-topic-id="${station.topicId}">体验入口 ${index + 1} ↗</a>`).join(" ")}`
+    : "暂无独立体验入口；原帖地址仍可查看。";
+}
+
+function formatDate(raw) {
+  if (!raw) return NOT_STATED;
+  const date = new Date(raw);
+  return Number.isNaN(date.getTime()) ? NOT_STATED : date.toLocaleString("zh-CN");
+}
+
+function starField(seed, count = 130, width = 1200, height = 760) {
+  let state = (Number(seed) >>> 0) || 1;
+  const next = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+  let out = "";
+  for (let index = 0; index < count; index += 1) {
+    const x = (next() * width).toFixed(1);
+    const y = (next() * height).toFixed(1);
+    const r = (0.3 + next() * 0.85).toFixed(2);
+    const o = (0.06 + next() * 0.32).toFixed(2);
+    out += `<circle class="sky-star" cx="${x}" cy="${y}" r="${r}" opacity="${o}"></circle>`;
+  }
+  for (let index = 0; index < 9; index += 1) {
+    const x = (next() * width).toFixed(1);
+    const y = (next() * height).toFixed(1);
+    out += `<circle class="sky-star sky-star-bright" cx="${x}" cy="${y}" r="1.5" opacity="0.6"></circle>`;
+  }
+  return out;
+}
+
+function compactTitle(raw, max = 14) {
+  const text = String(raw || "").trim().split(/\s*·\s*/)[0].trim();
+  const chars = [...text];
+  return chars.length > max ? `${chars.slice(0, max).join("")}…` : text;
+}
+
+function makeLabelGeo(text, dx, dy, dotPx, px, py, measureText = text) {
+  const estW = [...measureText].reduce((sum, ch) => sum + (ch.charCodeAt(0) > 255 ? 10.5 : 6), 0) + 8;
+  const h = 16;
+  const off = Math.round(dotPx / 2 + 9);
+  let cls; let box;
+  if (Math.abs(dx) > Math.abs(dy) * 0.95) {
+    if (dx >= 0) { cls = "dir-r"; box = { left: px + off, top: py - h / 2, right: px + off + estW, bottom: py + h / 2 }; }
+    else { cls = "dir-l"; box = { left: px - off - estW, top: py - h / 2, right: px - off, bottom: py + h / 2 }; }
+  } else if (dy >= 0) {
+    cls = "dir-b"; box = { left: px - estW / 2, top: py + off, right: px + estW / 2, bottom: py + off + h };
+  } else {
+    cls = "dir-t"; box = { left: px - estW / 2, top: py - off - h, right: px + estW / 2, bottom: py - off };
+  }
+  return { cls, style: `--off:${off}px`, text, box };
+}
+
+function pickNonOverlappingLabels(candidates, obstacles, bounds, limit) {
+  const chosen = new Map();
+  let count = 0;
+  for (const c of candidates) {
+    if (count >= limit && !c.pinned) continue;
+    const box = c.box;
+    if (box.left < 12 || box.top < 10 || box.right > bounds.width - 12 || box.bottom > bounds.height - 10) continue;
+    const hitsLabel = candidates.some((other) => chosen.has(other.id) && box.left < other.box.right + 6 && box.right > other.box.left - 6 && box.top < other.box.bottom + 4 && box.bottom > other.box.top - 4);
+    if (hitsLabel) continue;
+    if ((bounds.fixedBoxes || []).some((fb) => box.left < fb.right + 5 && box.right > fb.left - 5 && box.top < fb.bottom + 4 && box.bottom > fb.top - 4)) continue;
+    const hitsDot = obstacles.some((o) => {
+      if (o.id === c.id) return false;
+      const nx = Math.max(box.left, Math.min(o.x, box.right));
+      const ny = Math.max(box.top, Math.min(o.y, box.bottom));
+      return Math.hypot(o.x - nx, o.y - ny) < o.r + 9;
+    });
+    if (hitsDot) continue;
+    chosen.set(c.id, c);
+    count += 1;
+  }
+  return chosen;
+}
+
+function labelHtml(geo, extraClass = "", fullTitle = geo.text) {
+  return `<span class="node-label ${geo.cls} ${extraClass}" style="${geo.style}" title="${escapeHtml(fullTitle)}" aria-hidden="true">${escapeHtml(geo.text)}</span>`;
+}
+
+function relationDegreeMap() {
+  const degree = new Map();
+  const source = Array.isArray(state.relations) ? state.relations : [];
+  for (const entry of source) {
+    const a = Number(entry?.fromTopicId ?? entry?.from);
+    const b = Number(entry?.toTopicId ?? entry?.to);
+    if (!Number.isSafeInteger(a) || !Number.isSafeInteger(b) || a === b) continue;
+    degree.set(a, (degree.get(a) || 0) + 1);
+    degree.set(b, (degree.get(b) || 0) + 1);
+  }
+  return degree;
+}
+
+function nodeTip(station, extra = "") {
+  const meta = ["NO. " + String(station.seq).padStart(2, "0"), archiveStatus(station), connectionStatus(station), checkText(station), extra].filter(Boolean).join(" · ");
+  return "<span class=\"node-tip\" role=\"tooltip\"><strong>" + escapeHtml(station.title) + "</strong><em>" + escapeHtml(meta) + "</em></span>";
+}
+
+function nodeListCopy(station) {
+  const meta = ["NO. " + String(station.seq).padStart(2, "0"), archiveStatus(station), connectionStatus(station), checkText(station)].join(" · ");
+  return "<span class=\"node-list-copy\"><strong class=\"node-list-title\">" + escapeHtml(station.title) + "</strong><small class=\"node-list-meta\">" + escapeHtml(meta) + "</small></span>";
+}
+
+function renderRelationMap() {
+  const current = currentStation();
+  const map = $("#line-map");
+  if (!map) return;
+  const mapWidth = Math.max(320, Math.round(map.clientWidth || 1200));
+  const mapHeight = Math.max(320, Math.round(map.clientHeight || 620));
+  const compact = mapWidth < 700;
+  const reserve = compact ? 96 : 46;
+  const usableHeight = Math.max(240, mapHeight - reserve);
+  const layout = layoutIslands(state.stations, state.relations, {
+    width: 1200,
+    height: Math.round(1200 * usableHeight / mapWidth),
+    padding: compact ? 48 : 44,
+    iterations: 160
+  });
+  const stationsById = stationById();
+  const nodeById = new Map(layout.nodes.map((node) => [node.topicId, node]));
+  const degrees = relationDegreeMap();
+  const scores = layout.edges.map((edge) => edge.score);
+  const minScore = scores.length ? Math.min(...scores) : 0;
+  const maxScore = scores.length ? Math.max(...scores) : 1;
+  const normScore = (score) => Math.max(0, Math.min(1, (score - minScore) / (maxScore - minScore || 1)));
+  const maxDegree = Math.max(1, ...layout.nodes.map((node) => node.degree));
+  const skeletonCenterX = layout.width / 2;
+  const skeletonCenterY = layout.height * 0.48;
+  const skeletonMaxRadius = Math.hypot(layout.width / 2, layout.height / 2) || 1;
+  const revealDelayFor = (x, y) => Math.min(648, Math.round(Math.min(1, Math.hypot(x - skeletonCenterX, y - skeletonCenterY) / skeletonMaxRadius) * 18) * 36);
+
+  const orderedEdges = [...layout.edges].sort((a, b) => {
+    const edgeRadius = (edge) => {
+      const from = nodeById.get(edge.fromTopicId);
+      const to = nodeById.get(edge.toTopicId);
+      const x = ((from?.x || 0) + (to?.x || 0)) / 2 - layout.width / 2;
+      const y = ((from?.y || 0) + (to?.y || 0)) / 2 - layout.height / 2;
+      return Math.hypot(x, y);
+    };
+    return edgeRadius(a) - edgeRadius(b);
+  });
+  const links = orderedEdges.map((edge, index) => {
+    const from = nodeById.get(edge.fromTopicId);
+    const to = nodeById.get(edge.toTopicId);
+    if (!from || !to) return "";
+    const norm = normScore(edge.score);
+    const color = norm > 0.76 ? "#f3c47c" : "#79d4e6";
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    const length = Math.hypot(dx, dy) || 1;
+    const curvature = 0.15 + (index % 3) * 0.05;
+    const direction = index % 2 ? -1 : 1;
+    const midX = (from.x + to.x) / 2 - (dy / length) * length * curvature * direction;
+    const midY = (from.y + to.y) / 2 + (dx / length) * length * curvature * direction;
+    const d = `M${from.x.toFixed(1)} ${from.y.toFixed(1)} Q${midX.toFixed(1)} ${midY.toFixed(1)} ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
+    const title = `${edge.kind} · score ${edge.score.toFixed(4)} · 共同词：${edge.sharedTerms.join("、") || "未列出"} · 相似边 ≠ 合作`;
+    const delay = revealDelayFor((from.x + to.x) / 2, (from.y + to.y) / 2);
+    return `<path class="relation-link" pathLength="1" data-from="${edge.fromTopicId}" data-to="${edge.toTopicId}" d="${d}" style="--link-o:.12;--link-w:1px;--lc:${color};--edge-delay:${delay}ms"><title>${escapeHtml(title)}</title></path>`;
+  }).join("");
+
+  const nodePx = (node) => ({ x: node.x / layout.width * mapWidth, y: node.y / layout.height * usableHeight });
+  const dotSizeFor = (deg) => Math.round(Math.min(19, 5 + Math.pow(Math.max(0, deg) / maxDegree, 0.85) * 14));
+  const geoById = new Map(layout.nodes.map((node) => {
+    const station = stationsById.get(node.topicId) || {};
+    const fullTitle = String(station.title || "").trim();
+    const shortTitle = compactTitle(fullTitle);
+    const px = nodePx(node);
+    const dy = node.y / layout.height < 0.2 ? 10 : node.y - layout.height * 0.48;
+    return [node.topicId, { ...makeLabelGeo(shortTitle, node.x - layout.width / 2, dy, dotSizeFor(node.degree), px.x, px.y), fullTitle }];
+  }));
+  const labelCandidates = [...layout.nodes]
+    .filter((node) => node.degree > 0)
+    .sort((a, b) => b.degree - a.degree)
+    .slice(0, 6)
+    .map((node) => ({ id: node.topicId, box: geoById.get(node.topicId).box, pinned: false }));
+  const dotObstacles = layout.nodes.map((node) => ({ id: node.topicId, ...nodePx(node), r: dotSizeFor(node.degree) / 2 }));
+  const corePx = { x: mapWidth / 2, y: skeletonCenterY / layout.height * usableHeight };
+  const chosenLabels = pickNonOverlappingLabels(labelCandidates, dotObstacles, {
+    width: mapWidth,
+    height: usableHeight,
+    fixedBoxes: [{ left: corePx.x - 42, top: corePx.y - 42, right: corePx.x + 42, bottom: corePx.y + 42 }]
+  }, compact ? 6 : 6);
+  const islandButtons = layout.nodes.map((node, index) => {
+    const station = stationsById.get(node.topicId);
+    if (!station) return "";
+    const selected = station.topicId === current?.topicId;
+    const degNorm = node.degree / maxDegree;
+    const dotPx = dotSizeFor(node.degree);
+    const tone = degNorm > 0.55 ? { core: "#E8C07A", glow: "rgba(232,192,122,.45)" } : degNorm > 0.25 ? { core: "#C9A46A", glow: "rgba(201,164,106,.36)" } : { core: "#6E8BB0", glow: "rgba(110,139,176,.36)" };
+    const px = node.x / layout.width * 100;
+    const py = node.y / layout.height * usableHeight / mapHeight * 100;
+    const tipPlace = [node.y / layout.height < 0.24 ? "tip-below" : "", px < 20 ? "tip-start" : "", px > 80 ? "tip-end" : ""].filter(Boolean).join(" ");
+    const labelState = chosenLabels.has(node.topicId) ? "label-representative" : "label-expandable";
+    const geo = geoById.get(node.topicId);
+    const label = labelHtml(geo, labelState, geo.fullTitle);
+    const ariaLabel = `NO. ${String(station.seq).padStart(2, "0")} · ${station.title} · ${archiveStatus(station)} · ${checkText(station)} · ${node.degree} 条文本相似候选边`;
+    const delay = revealDelayFor(node.x, node.y);
+    return `<button class="mini-station ${selected ? "current" : ""} ${state.visited.has(station.topicId) ? "visited" : ""} ${tipPlace}" data-topic-id="${station.topicId}" style="--node-x:${px.toFixed(3)}%;--node-y:${py.toFixed(3)}%;--hit-size:32px;--dot-size:${dotPx}px;--dot-core:${tone.core};--dot-glow:${tone.glow};--reveal-delay:${delay}ms" aria-label="${escapeHtml(ariaLabel)}" title="${escapeHtml(station.title)}" aria-pressed="${selected}" aria-current="${selected ? "true" : "false"}" type="button"><i class="node-dot" aria-hidden="true"></i>${label}${nodeTip(station, `${node.degree} 条候选边`)}</button>`;
+  }).join("");
+
+  const relationTotal = layout.edges.length;
+  const isolated = layout.nodes.filter((node) => node.degree === 0).length;
+  const orbitScales = [0.32, 0.62, 0.92];
+  const orbitColors = ["#f0c375", "#62cde2", "#a493f2"];
+  const orbitRings = orbitScales.map((scale, index) => `<ellipse class="orbit-guide relation-orbit-${index}" cx="${skeletonCenterX.toFixed(1)}" cy="${skeletonCenterY.toFixed(1)}" rx="${(layout.width * 0.445 * scale).toFixed(1)}" ry="${(layout.height * 0.445 * scale).toFixed(1)}" style="stroke:${orbitColors[index]}"/>`).join("");
+  const coreTop = (skeletonCenterY / layout.height * usableHeight / mapHeight * 100).toFixed(3);
+  const relationCore = `<div class="orbit-core relation-core" style="top:${coreTop}%" title="SEE · ${state.stations.length} 站" aria-label="SEE · ${state.stations.length} 站" aria-hidden="true"><span class="core-corona"></span><b>SEE</b><small>· ${state.stations.length} 站</small></div>`;
+  const emptyNote = relationTotal ? "" : emptyState(EMPTY.relation);
+  map.innerHTML = `${emptyNote}<svg class="relation-web" viewBox="0 0 ${layout.width} ${layout.height}" preserveAspectRatio="none" style="height:${usableHeight}px" role="img" aria-label="${state.stations.length} 个公开作品节点，${relationTotal} 条文本相似候选边；三条椭圆轨道与中心 SEE 锚点构成群岛骨架；相似边 ≠ 合作"> <g class="relation-skeleton">${orbitRings}</g><g class="relation-links">${links}</g></svg>${relationCore}<div class="island-nodes" role="list" aria-label="作品节点，共 ${layout.nodes.length} 站">${islandButtons}</div><div class="map-caption"><span><i class="map-line-sample"></i>文本相似候选（算法观察，全部未人工核验）· 相似边 ≠ 合作、≠ 互相引用${infoMark("similar")}</span><span>三条椭圆轨道 · 中心 SEE · ${relationTotal} 条候选边 · ${layout.components} 个连通分量 · ${isolated} 站无候选边</span></div>`;
+
+  const linkNodes = [...map.querySelectorAll(".relation-link")];
+  const nodeButtons = [...map.querySelectorAll(".mini-station")];
+  const adjacency = new Map(layout.nodes.map((node) => [node.topicId, new Set()]));
+  linkNodes.forEach((link) => {
+    const from = Number(link.dataset.from);
+    const to = Number(link.dataset.to);
+    adjacency.get(from)?.add(to);
+    adjacency.get(to)?.add(from);
+  });
+  let focusFrame = 0;
+  let pendingFocus = null;
+  const light = (id, on) => {
+    pendingFocus = { id, on };
+    if (focusFrame) return;
+    focusFrame = requestAnimationFrame(() => {
+      focusFrame = 0;
+      const request = pendingFocus;
+      pendingFocus = null;
+      const neighborhood = request.on ? highlightNeighborhood(request.id, adjacency) : { highlighted: new Set(), deemphasized: new Set() };
+      map.classList.toggle("is-focusing", request.on);
+      linkNodes.forEach((link) => {
+        const from = Number(link.dataset.from);
+        const to = Number(link.dataset.to);
+        const hit = request.on && neighborhood.highlighted.has(from) && neighborhood.highlighted.has(to);
+        link.classList.toggle("lit", hit);
+      });
+      nodeButtons.forEach((other) => other.classList.toggle("is-nbr", request.on && neighborhood.highlighted.has(Number(other.dataset.topicId))));
+    });
+  };
+  nodeButtons.forEach((button) => {
+    const id = Number(button.dataset.topicId);
+    const restoreSelection = () => current?.topicId != null && current.topicId !== id ? light(current.topicId, true) : light(id, false);
+    button.addEventListener("pointerenter", () => light(id, true));
+    button.addEventListener("pointerleave", restoreSelection);
+    button.addEventListener("focus", () => light(id, true));
+    button.addEventListener("blur", restoreSelection);
+    button.addEventListener("click", () => selectStation(id));
+  });
+  // 静止态保持整张群岛可见：默认选中的站只用 .current 描边标出，
+  // 不触发邻域聚焦，否则 147 条候选边会被压到 0.03 以下、看起来像没有关系数据。
+  light(-1, false);
+  queueMapEntrance(map, "relation");
+}
+
+function renderOrbitMap(container, stations, options = {}) {
+  if (!container) return;
+  const list = (Array.isArray(stations) ? stations : []).filter((station) => Number.isSafeInteger(Number(station?.topicId))).sort((a, b) => a.seq - b.seq);
+  if (!list.length) { container.innerHTML = emptyState("当前没有可展示的作品节点。"); return; }
+  const selectedId = options.selectedTopicId != null ? Number(options.selectedTopicId) : null;
+  const visited = new Set((options.visitedTopicIds || []).map(Number));
+  const route = new Set((options.routeTopicIds || []).map(Number));
+  const onSelect = typeof options.onSelect === "function" ? options.onSelect : () => {};
+  const mapWidth = Math.max(320, Math.round(container.clientWidth || 1200));
+  const mapHeight = Math.max(320, Math.round(container.clientHeight || 620));
+  const compact = mapWidth < 700;
+  const reserve = compact ? 96 : 46;
+  const usableHeight = Math.max(240, mapHeight - reserve);
+  const W = 1200, H = Math.round(1200 * usableHeight / mapWidth);
+  const cx = W / 2, cy = H * 0.48;
+  const maxRx = W * 0.445, maxRy = H * 0.445;
+  const orbitScales = [0.32, 0.62, 0.92], orbitCount = 3;
+  const degreeMap = relationDegreeMap();
+  const maxDegree = Math.max(1, ...list.map((station) => degreeMap.get(station.topicId) || 0));
+  const orbitTones = [
+    { core: "#f0c375", glow: "rgba(240,195,117,.5)" },
+    { core: "#62cde2", glow: "rgba(98,205,226,.46)" },
+    { core: "#a493f2", glow: "rgba(164,147,242,.42)" }
+  ];
+  const ringColors = ["#f0c375", "#62cde2", "#a493f2"];
+  const defs = "<defs>" + ringColors.map((col, i) => "<linearGradient id=\"ringGrad" + i + "\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0%\" stop-color=\"" + col + "\" stop-opacity=\".14\"/><stop offset=\"45%\" stop-color=\"" + col + "\" stop-opacity=\".34\"/><stop offset=\"100%\" stop-color=\"" + col + "\" stop-opacity=\".78\"/></linearGradient>").join("") + "</defs>";
+  const guideEllipses = orbitScales.map((scale, index) => {
+    const layer = ["orbit-guide-inner", "orbit-guide-middle", "orbit-guide-outer"][index];
+    return "<ellipse class=\"orbit-guide " + layer + "\" cx=\"" + cx + "\" cy=\"" + cy + "\" rx=\"" + (maxRx * scale).toFixed(1) + "\" ry=\"" + (maxRy * scale).toFixed(1) + "\" style=\"stroke:url(#ringGrad" + index + ")\"/>";
+  }).join("");
+  let ticks = "";
+  for (let deg = 0; deg < 360; deg += 4) {
+    const rad = deg * Math.PI / 180;
+    const long = deg % 20 === 0;
+    const rOut = orbitScales[2] * (long ? 1.035 : 1.022);
+    const rIn = orbitScales[2] * 1.012;
+    ticks += "<line class=\"orbit-tick\" x1=\"" + (cx + Math.cos(rad) * maxRx * rIn).toFixed(1) + "\" y1=\"" + (cy + Math.sin(rad) * maxRy * rIn).toFixed(1) + "\" x2=\"" + (cx + Math.cos(rad) * maxRx * rOut).toFixed(1) + "\" y2=\"" + (cy + Math.sin(rad) * maxRy * rOut).toFixed(1) + "\" opacity=\"" + (long ? ".32" : ".16") + "\"/>";
+  }
+  const perOrbit = Math.ceil(list.length / orbitCount);
+  const nodes = list.map((station, index) => {
+    const orbitIndex = Math.min(orbitCount - 1, Math.floor(index / perOrbit));
+    const bucket = list.slice(orbitIndex * perOrbit, (orbitIndex + 1) * perOrbit);
+    const slot = index - orbitIndex * perOrbit;
+    const angle = -Math.PI / 2 + ((slot + 0.5) / Math.max(1, bucket.length)) * Math.PI * 2;
+    const scale = orbitScales[orbitIndex];
+    return { station, orbitIndex, x: cx + Math.cos(angle) * maxRx * scale, y: cy + Math.sin(angle) * maxRy * scale };
+  });
+  const dotSizeFor = (deg) => Math.round(Math.min(16, 7 + Math.pow(Math.max(0, deg) / maxDegree, 0.8) * 9));
+  const nodeScreen = (n) => ({ x: n.x / W * mapWidth, y: n.y / H * usableHeight });
+  const geoById = new Map(nodes.map((n) => {
+    const px = nodeScreen(n), deg = degreeMap.get(n.station.topicId) || 0;
+    const dy = n.y / H < 0.2 ? 10 : n.y - cy;
+    const special = n.station.topicId === 616505 || n.station.topicId === selectedId;
+    return [n.station.topicId, makeLabelGeo(compactTitle(n.station.title, compact ? 7 : 10), special ? 0 : n.x - cx, special ? 120 : dy, dotSizeFor(deg), px.x, px.y)];
+  }));
+  const labelCandidates = [...nodes].sort((a, b) => (b.station.topicId === selectedId ? 1 : 0) - (a.station.topicId === selectedId ? 1 : 0) || (degreeMap.get(b.station.topicId) || 0) - (degreeMap.get(a.station.topicId) || 0)).slice(0, compact ? 12 : 26).map((n) => ({ id: n.station.topicId, box: geoById.get(n.station.topicId).box, pinned: n.station.topicId === selectedId }));
+  const dotObstacles = nodes.map((n) => ({ id: n.station.topicId, ...nodeScreen(n), r: dotSizeFor(degreeMap.get(n.station.topicId) || 0) / 2 }));
+  dotObstacles.push({ id: -1, x: cx / W * mapWidth, y: cy / H * usableHeight, r: 40 });
+  const demoNode = nodes.find((n) => n.station.topicId === 616505);
+  const fixedBoxes = demoNode ? (() => { const dp = nodeScreen(demoNode); return [{ left: dp.x - 30, right: dp.x + 30, top: dp.y - 34, bottom: dp.y - 12 }]; })() : [];
+  const chosenLabels = pickNonOverlappingLabels(labelCandidates, dotObstacles, { width: mapWidth, height: usableHeight, fixedBoxes }, compact ? 3 : 10);
+  const nodeHtml = nodes.map(({ station, orbitIndex, x, y }, index) => {
+    const id = Number(station.topicId), deg = degreeMap.get(id) || 0;
+    const selected = id === selectedId, isDemo = id === 616505;
+    const colors = orbitTones[orbitIndex], dotPx = dotSizeFor(deg);
+    const tipPlace = [y / H < 0.22 ? "tip-below" : "", x / W < 0.2 ? "tip-start" : "", x / W > 0.8 ? "tip-end" : ""].filter(Boolean).join(" ");
+    const classes = ["mini-station", "orbit-" + orbitIndex, selected ? "current" : "", visited.has(id) ? "visited" : "", route.has(id) ? "in-route" : "", isDemo ? "hub" : "", tipPlace].filter(Boolean).join(" ");
+    const label = chosenLabels.has(id) ? labelHtml(geoById.get(id)) : "";
+    const spoken = "NO. " + String(station.seq).padStart(2, "0") + " · " + station.title + " · " + archiveStatus(station) + " · " + connectionStatus(station) + " · " + checkText(station) + " · 星体大小仅表示 " + deg + " 条文本相似候选边，不是推荐评分" + (isDemo ? " · 0 号示范作品，不代表推荐" : "");
+    const delay = Math.min(576, (index % 20) * 30 + (index % 2) * 6);
+    const buttonStyle = "--node-x:" + (x / W * 100).toFixed(3) + "%;--node-y:" + (y / H * usableHeight / mapHeight * 100).toFixed(3) + "%;--hit-size:32px;--dot-size:" + dotPx + "px;--dot-core:" + colors.core + ";--dot-glow:" + colors.glow + ";--reveal-delay:" + delay + "ms";
+    const badge = isDemo ? "<span class=\"node-demo-badge\">0 号示范</span>" : "";
+    return "<button class=\"" + classes + "\" type=\"button\" data-topic-id=\"" + id + "\" style=\"" + buttonStyle + "\" title=\"" + escapeHtml(spoken) + "\" aria-label=\"" + escapeHtml(spoken) + "\" aria-pressed=\"" + selected + "\" aria-current=\"" + (selected ? "true" : "false") + "\"><i class=\"node-dot\" aria-hidden=\"true\"></i>" + label + nodeListCopy(station) + badge + nodeTip(station, deg + " 条候选边") + "</button>";
+  }).join("");
+  const coreTop = (cy / H * usableHeight / mapHeight * 100).toFixed(3);
+  const ux = W / mapWidth, uy = H / usableHeight;
+  const reticles = [40, 58].map((r, i) => "<ellipse class=\"core-reticle reticle-" + i + "\" cx=\"" + cx + "\" cy=\"" + cy + "\" rx=\"" + (r * ux).toFixed(1) + "\" ry=\"" + (r * uy).toFixed(1) + "\"/>").join("");
+  container.innerHTML = "<svg class=\"orbit-rings\" viewBox=\"0 0 " + W + " " + H + "\" preserveAspectRatio=\"none\" style=\"height:" + usableHeight + "px\" aria-hidden=\"true\"><g class=\"star-drift\">" + starField(20261223, 170, W, H) + "</g>" + defs + guideEllipses + ticks + reticles + "</svg><div class=\"orbit-core\" style=\"top:" + coreTop + "%\" aria-hidden=\"true\"><span class=\"core-corona\"></span><b>SEE</b><small>" + list.length + " 站</small></div><div class=\"island-nodes\" role=\"list\" aria-label=\"作品星体节点，共 " + nodes.length + " 站\">" + nodeHtml + "</div><div class=\"map-caption\"><span><i class=\"map-line-sample\"></i>三条轨道按收录顺序分层排列；星点大小 = 文本相似候选边数（非评分）</span><span>" + nodes.length + " 站 · " + orbitCount + " 条椭圆轨道 · 中心 SEE</span></div>";
+  container.querySelectorAll(".mini-station").forEach((button) => button.addEventListener("click", () => onSelect(Number(button.dataset.topicId))));
+  queueMapEntrance(container, "orbit");
+}
+
+function renderMap() {
+  const map = $("#line-map");
+  if (map) {
+    const relation = state.mapView === "relation";
+    const viewChanged = map.dataset.entranceView !== state.mapView;
+    map.dataset.entranceView = state.mapView;
+    map.classList.toggle("relation-islands", relation);
+    map.classList.toggle("orbit-islands", !relation);
+    if (viewChanged) map.classList.remove("map-reveal-run", "map-entrance-complete");
+  }
+  if (state.mapView === "relation") {
+    renderRelationMap();
+    return;
+  }
+  renderOrbitMap($("#line-map"), state.stations, {
+    selectedTopicId: currentStation()?.topicId,
+    visitedTopicIds: [...state.visited],
+    routeTopicIds: state.route,
+    onSelect: selectStation
+  });
+}
+
+function renderDiscovery() {
+  const feed = $("#discovery-feed");
+  if (!feed) return;
+  if (!state.stations.length) {
+    $("#discovery-count").textContent = "0 站公开收录";
+    feed.innerHTML = emptyState(EMPTY.filter);
+    return;
+  }
+  const stations = [...state.stations].sort((a, b) => {
+    const aTime = Date.parse(a.publishedAt || "") || -Infinity;
+    const bTime = Date.parse(b.publishedAt || "") || -Infinity;
+    return bTime - aTime || a.seq - b.seq;
+  }).slice(0, 8);
+  const connected = Number(window.__seeSnapshot?.stats?.connected ?? 0) || 0;
+  $("#discovery-count").textContent = `${state.stations.length} 站公开收录 · ${connected} 双向航线`;
+  feed.innerHTML = stations.map((station, index) => `<article class="discovery-card ${station.topicId === currentStation()?.topicId ? "active" : ""}" data-discovery-id="${station.topicId}"><div class="discovery-index">${String(station.seq).padStart(2, "0")}</div><div class="discovery-body"><div class="discovery-topline"><span>${escapeHtml(titlePrefixBucket(station.title) || "")}</span><time>${station.publishedAt ? escapeHtml(formatDate(station.publishedAt)) : ""}</time></div><h3>${escapeHtml(station.title)}</h3><p>${escapeHtml(station.summary || "")}</p><div class="discovery-meta"><span>${archiveStatus(station)}</span><span>${checkText(station)}</span></div></div></article>`).join("");
+  feed.querySelectorAll("[data-discovery-id]").forEach((card) => card.addEventListener("click", () => selectStation(Number(card.dataset.discoveryId))));
+}
+
+function renderPassport() {
+  const count = state.visited.size;
+  $("#visited-count").textContent = count;
+  $("#passport-stamps").innerHTML = [1, 3, 5].map((threshold) => `<span class="stamp ${count >= threshold ? "active" : ""}" title="${threshold} 站印章">${count >= threshold ? "印" : threshold}</span>`).join("");
+}
+
+function renderRoute() {
+  const map = stationById();
+  const list = $("#route-list");
+  if (!state.route.length) {
+    list.innerHTML = "<li>当前显示按站序浏览</li>";
+    return;
+  }
+  list.innerHTML = state.route.map((id) => `<li>${escapeHtml(map.get(id)?.title || `站点 ${id}`)}</li>`).join("");
+}
+
+function renderHealth(snapshot) {
+  const total = state.stations.length;
+  const officialMissing = state.stations.filter((station) => !station.officialTrack).length;
+  const prefixCounts = new Map(TITLE_TRACK_KEYS.map((key) => [key, 0]));
+  for (const station of state.stations) {
+    const bucket = titlePrefixBucket(station.title);
+    prefixCounts.set(bucket, (prefixCounts.get(bucket) || 0) + 1);
+  }
+  const maxPrefix = Math.max(1, ...prefixCounts.values());
+  const prefixRows = [...prefixCounts.entries()].filter(([label, count]) => label && count > 0).map(([label, count], index) => `<div class="bar-row" title="按标题关键词观察：${escapeHtml(label)} ${count} 站（非官方赛道字段）"><span class="bar-label">${escapeHtml(label)}</span><div class="bar-track"><div class="bar-fill ${["red", "blue", "green", "yellow"][index % 4]}" style="width:${Math.max(3, count / maxPrefix * 100)}%"></div></div><span class="bar-value">${count}</span></div>`).join("");
+  const officialNote = officialMissing >= total
+    ? `本次快照 ${total} 站的官方赛道字段都为空，因此不画官方赛道分布，也不替它们补分类。`
+    : `本次快照有 ${officialMissing}/${total} 站的官方赛道字段为空，不画这些站的官方赛道分布，也不替它们补分类。`;
+  $("#track-bars").innerHTML = `<div class="bars-caption">官方赛道字段</div><p class="bars-note">${officialNote}</p><div class="bars-caption" title="仅按标题关键词观察，非官方赛道归类，可能有个别误判">标题关键词观察（非官方，可能有误判）</div>${prefixRows}`;
+  const labels = { ok: "可达", unverified: "未巡检", unreachable: "不可达", timeout: "巡检超时", invalid: "链接无效" };
+  const states = ["ok", "unverified", "unreachable", "timeout", "invalid"].map((key) => ({ key, count: state.stations.filter((station) => (station.check?.state || "unverified") === key).length }));
+  const maxCheck = Math.max(1, ...states.map((item) => item.count));
+  $("#check-bars").innerHTML = states.map((item) => `<div class="bar-row" title="${labels[item.key]}"><span class="bar-label">${labels[item.key]}</span><div class="bar-track"><div class="bar-fill ${item.key === "ok" ? "green" : item.key === "unverified" ? "yellow" : "blue"}" style="width:${Math.max(3, item.count / maxCheck * 100)}%"></div></div><span class="bar-value">${item.count}</span></div>`).join("");
+  const indexed = Number(snapshot.stats.indexed ?? total) || 0;
+  const connected = Number(snapshot.stats.connected ?? 0) || 0;
+  const linkOk = Number(snapshot.stats.linkOk ?? 0) || 0;
+  const relationStats = state.relationsMeta?.stats || {};
+  const candidate = Number(relationStats.uniqueEdges ?? state.relations.length) || 0;
+  const verified = state.relations.filter((entry) => entry && entry.reviewStatus && entry.reviewStatus !== "candidate").length;
+  const indexedPct = Math.max(0, Math.min(100, (indexed / Math.max(1, total)) * 100));
+  $("#connection-donut").style.background = `conic-gradient(var(--accent) 0 ${indexedPct}%, var(--surface-2) 0)`;
+  $("#connection-donut b").textContent = `${indexed}`;
+  $("#connection-copy").innerHTML = `已登图 indexed ${indexed} ${infoMark("indexed")} · 双向航线 connected ${connected} ${infoMark("connected")} · 候选边 ${candidate} ${infoMark("similar")} · 人工核验 ${verified} · 可达 ${linkOk}/${total} ${infoMark("linkOk")}`;
+  $("#refresh-time").textContent = `快照生成 ${new Date(snapshot.generatedAt).toLocaleString("zh-CN")} · 页面读取 ${new Date(state.readAt).toLocaleString("zh-CN")}`;
+  $("#hero-total") && ($("#hero-total").textContent = snapshot.stats.total);
+  $("#hero-pages") && ($("#hero-pages").textContent = `${linkOk} / ${total}`);
+  $("#hero-connected") && ($("#hero-connected").textContent = connected);
+}
+
+function renderDataScreen(snapshot, diff) {
+  const host = $("#data-screen");
+  if (!host) return;
+  const stats = snapshot?.stats || {};
+  const total = Number(stats.total ?? state.stations.length) || 0;
+  const indexed = Number(stats.indexed ?? state.stations.length) || 0;
+  const linkOk = Number(stats.linkOk ?? 0) || 0;
+  const linkBad = Number(stats.linkBad ?? 0) || 0;
+  const connected = Number(stats.connected ?? 0) || 0;
+  const relationStats = state.relationsMeta?.stats || {};
+  const candidate = Number(relationStats.uniqueEdges ?? state.relations.length) || 0;
+  const directed = Number(state.relationsMeta?.directedCandidates ?? relationStats.candidateLinks ?? candidate) || 0;
+  const verified = state.relations.filter((entry) => entry && entry.reviewStatus && entry.reviewStatus !== "candidate").length;
+  const summary = diff?.summary;
+  const relationDiff = diff?.relations?.summary;
+  const publicDiff = computePublicDiff(summary, diff?.entries);
+  const diffValue = summary ? `+${publicDiff.added} · ${publicDiff.changedPublic} · -${publicDiff.removed}` : "暂无";
+  const diffNote = summary
+    ? `新增 / 公开字段变化 / 移除；状态变化 ${publicDiff.statusChanged}${publicDiff.internalOnlyChanged ? `；${publicDiff.internalOnlyChanged} 条仅内部路径迁移，不计公开变化` : ""}。关系 diff：增 ${Number(relationDiff?.added) || 0} · 变 ${Number(relationDiff?.changed) || 0} · 减 ${Number(relationDiff?.removed) || 0}`
+    : "上一版快照尚未形成可对比报告";
+  const card = (title, value, note, glossKey, warn = false) => {
+    const term = TERMS[glossKey];
+    return `<div class="data-kpi${warn ? " warn" : ""}"><h3>${escapeHtml(title)}<button class="data-info" type="button" aria-expanded="false" aria-label="口径说明：${escapeHtml(term.label)}" title="${escapeHtml(term.label)}：${escapeHtml(term.text)}" data-glossary="${glossKey}">i</button></h3><strong>${value}</strong><small>${note}</small><div class="data-glossary" role="note">${escapeHtml(term.text)}</div></div>`;
+  };
+  host.innerHTML = [
+    card("公开作品 / indexed", String(indexed), `总站数 ${total}；收录 ≠ 作者授权、推荐或背书`, "indexed"),
+    card("巡检可达 / linkOk", `${linkOk} / ${total}`, `linkBad ${linkBad}；可达 ≠ 内容一定准确或作品可体验`, "linkOk"),
+    card("双向航线 / connected", String(connected), "尚未核验，不代表现实中不存在；不得读作已连接", "connected", true),
+    card("候选关系 / edges", String(candidate), `人工核验 ${verified} 条；${directed} 个定向候选；算法 tfidf-text-v1`, "similar"),
+    card("变化报告 / diff", diffValue, diffNote, "diff")
+  ].join("");
+  host.querySelectorAll(".data-info").forEach((button) => button.addEventListener("click", () => {
+    const cardNode = button.closest(".data-kpi");
+    if (!cardNode) return;
+    const open = cardNode.classList.toggle("expanded");
+    button.setAttribute("aria-expanded", String(open));
+  }));
+}
+
+function selectStation(topicId) {
+  const index = state.stations.findIndex((station) => station.topicId === topicId);
+  if (index < 0) return;
+  state.currentIndex = index;
+  $("#line-map")?.setAttribute("data-focus-topic-id", String(topicId));
+  const selectedStation = state.stations[index];
+  renderTicket();
+  loadProfile(selectedStation).then(() => {
+    if (currentStation()?.topicId === selectedStation.topicId) renderTicket();
+  });
+  markVisited(state.stations[index]);
+  $("#ticket").classList.remove("flipped");
+  renderTicket();
+  renderMap();
+  renderDiscovery();
+  renderCorrectionForm();
+  pulseArrival(topicId);
+  openTicketDrawer();
+}
+
+function nextStation() {
+  const ids = activeRouteStationIds();
+  if (!ids.length) return;
+  const currentId = currentStation()?.topicId;
+  const currentPosition = ids.indexOf(currentId);
+  const nextId = ids[(currentPosition + 1 + ids.length) % ids.length];
+  selectStation(nextId);
+}
+
+function jumpToStation() {
+  const station = currentStation();
+  const demo = experienceUrl(station);
+  if (!demo) {
+    showToast("该作品暂无公开体验入口，请查看原帖证据。");
+    return;
+  }
+  window.open(demo, "_blank", "noopener,noreferrer");
+  markVisited(station);
+  showToast("已打开原帖公开体验入口；SEE 未独立巡检此外链。");
+}
+
+function jumpToSource() {
+  const station = currentStation();
+  if (!station?.url) return;
+  const decision = decideJump(station.url, station.check, FALLBACK);
+  if (decision.action === "open") {
+    markVisited(station);
+    window.open(decision.url, "_blank", "noopener,noreferrer");
+    showToast("原帖证据已打开。");
+  } else {
+    showToast(decision.message);
+    window.location.href = decision.url;
+  }
+}
+
+function shareUrlFor(station) {
+  return `${window.location.origin}${window.location.pathname}?from=${encodeURIComponent(station.id)}`;
+}
+
+async function copyBadge() {
+  const station = currentStation();
+  const url = shareUrlFor(station);
+  const markdown = `[SEE 换乘环线 · ${station.title}](${url})`;
+  await navigator.clipboard.writeText(markdown);
+  showToast("专属徽章 Markdown 已复制。");
+}
+
+async function copyRoute() {
+  const ids = state.route.length ? state.route : activeRouteStationIds().slice(0, 3);
+  if (!ids.length) return;
+  const url = `${window.location.origin}${window.location.pathname}?route=${ids.join(",")}`;
+  await navigator.clipboard.writeText(url);
+  showToast("3 站速通专列链接已复制。");
+}
+
+function exportRoute() {
+  const ids = state.route.length ? state.route : activeRouteStationIds().slice(0, 3);
+  if (!ids.length) { showToast("当前没有可导出的路线。"); return; }
+  const payload = buildRouteExport({
+    route: ids,
+    stations: state.stations,
+    snapshotGeneratedAt: window.__seeSnapshot?.generatedAt || null,
+    relations: state.relations,
+    generatedAt: new Date().toISOString()
+  });
+  downloadJson(`see-route-${payload.topicIds.join("-") || "empty"}.json`, payload);
+  showToast("路线 JSON 已下载；文件包含公开来源和快照时间。");
+}
+
+function renderCorrectionForm() {
+  const select = $("#correction-topic");
+  if (!select) return;
+  const currentId = currentStation()?.topicId;
+  select.innerHTML = state.stations.map((station) => `<option value="${station.topicId}" ${station.topicId === currentId ? "selected" : ""}>NO. ${String(station.seq).padStart(2, "0")} · ${escapeHtml(station.title)}</option>`).join("");
+  const entryCount = state.corrections?.entries?.length || 0;
+  const configured = Boolean(state.corrections?.contact?.configured);
+  $("#correction-count").textContent = `公开处理记录 ${entryCount} 条`;
+  const steps = [
+    `① 选作品：${currentStation()?.title || "当前作品"}（${currentId || "未选择"}）`,
+    "② 写请求：选择更正 / 更新 / 移除，填写请求说明；证据链接可选",
+    "③ 下载 JSON：仅在本机生成，不上传网络",
+    configured ? "④ 通过已配置的公开渠道提交，由维护者人工核验" : "④ 公开渠道未配置 → 目前未提交、未受理"
+  ];
+  $("#correction-status").innerHTML = `<ol class="correction-steps">${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}</ol><p class="correction-note">${escapeHtml(entryCount === 0 ? EMPTY.correction : `公开处理记录 ${entryCount} 条。`)}</p>`;
+}
+
+function requestCorrection() {
+  renderCorrectionForm();
+  const station = currentStation();
+  const select = $("#correction-topic");
+  if (station && select) select.value = String(station.topicId);
+  ($("#correction-panel") || document.querySelector(".correction-panel"))?.scrollIntoView({ behavior: "smooth", block: "center" });
+  $("#correction-claim")?.focus({ preventScroll: true });
+  showToast("已定位到纠错面板并预选当前作品；请填写请求说明。");
+}
+
+function exportCorrectionRequest() {
+  const topicId = Number($("#correction-topic")?.value);
+  const station = stationById().get(topicId);
+  const requestType = $("#correction-type")?.value;
+  const claim = $("#correction-claim")?.value.trim();
+  const rawEvidenceUrl = $("#correction-evidence")?.value.trim();
+  const evidenceUrl = rawEvidenceUrl ? safeExternalUrl(rawEvidenceUrl) : null;
+  const requesterNote = $("#correction-note")?.value.trim() || null;
+  if (!station || !["correction", "update", "removal"].includes(requestType) || !claim || (rawEvidenceUrl && !evidenceUrl)) {
+    showToast("请确认作品、请求类型和请求说明；如填写证据链接，需为有效 HTTP(S) URL。");
+    return;
+  }
+  const request = {
+    schemaVersion: 1,
+    kind: "see-correction-request",
+    requestId: globalThis.crypto?.randomUUID?.() || `see-${Date.now()}-${topicId}`,
+    createdAt: new Date().toISOString(),
+    topicId,
+    requestType,
+    claim,
+    evidenceUrl,
+    requesterNote,
+    snapshotGeneratedAt: window.__seeSnapshot?.generatedAt || null,
+    currentStation: { title: station.title, sourceUrl: safeExternalUrl(station.url) },
+    submission: { state: "not-submitted", contactConfigured: Boolean(state.corrections?.contact?.configured) },
+    disclaimer: "此文件仅在本机生成，不会自动发送或建立处理记录；仅填写你同意放入此 JSON 的公开信息。"
+  };
+  downloadJson(`see-correction-${topicId}-${requestType}.json`, request);
+  showToast("请求 JSON 已下载，尚未提交给维护者。");
+}
+
+function exportTicket() {
+  const station = currentStation();
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200; canvas.height = 675;
+  const context = canvas.getContext("2d");
+  context.fillStyle = "#f4ead5"; context.fillRect(0, 0, canvas.width, canvas.height);
+  context.strokeStyle = "#c9b48e"; context.lineWidth = 3; context.strokeRect(35, 35, canvas.width - 70, canvas.height - 70);
+  context.fillStyle = "#80332f"; context.font = "500 22px monospace"; context.fillText("SEE · TRAE CREATIVE LOOP", 75, 95);
+  context.fillStyle = "#2b2924"; context.font = "700 48px serif";
+  const title = station.title.length > 24 ? `${station.title.slice(0, 24)}…` : station.title;
+  context.fillText(title, 75, 210);
+  context.fillStyle = "#766e61"; context.font = "24px sans-serif"; context.fillText(station.summary || "公开参赛作品 · 单向收录保底", 75, 270);
+  context.fillStyle = "#a9483d"; context.font = "500 28px monospace"; context.fillText(`NO. ${String(station.seq).padStart(2, "0")}   TOPIC ${station.topicId}`, 75, 530);
+  const link = document.createElement("a"); link.download = `see-ticket-${station.topicId}.png`; link.href = canvas.toDataURL("image/png"); link.click(); showToast("复古车票分享图已导出。");
+}
+
+function selectedStations() {
+  const byId = stationById();
+  return state.compareSelection.map((id) => byId.get(id)).filter(Boolean);
+}
+
+function compareValue(station, key) {
+  if (key === "title") return station.title || "";
+  if (key === "track") return station.track || "";
+  if (key === "officialTrack") return station.officialTrack || "";
+  if (key === "titleTrack") return titlePrefixBucket(station.title) ? `${titlePrefixBucket(station.title)}（标题观察，非官方）` : "";
+  if (key === "status") return archiveStatus(station);
+  if (key === "check") return checkText(station);
+  if (key === "publishedAt") return station.publishedAt ? formatDate(station.publishedAt) : "";
+  if (key === "experience") return safeExternalUrl(experienceUrl(station)) || "";
+  if (key === "source") return safeExternalUrl(station.url) || "";
+  const raw = profileFor(station)[key];
+  return raw && raw !== NOT_STATED ? raw : "";
+}
+
+function comparePayload(stations = selectedStations()) {
+  const fields = [
+    ["解决的问题", "problem"], ["面向对象", "audience"], ["交互形态", "interaction"],
+    ["使用门槛", "barrier"], ["技术与部署", "technology"], ["功能边界", "boundary"],
+    ["赛道字段（原帖采集）", "track"], ["收录状态", "status"], ["可达性巡检", "check"],
+    ["原帖发布时间", "publishedAt"], ["公开体验入口", "experience"], ["原始证据", "source"]
+  ];
+  const values = Object.fromEntries(fields.map(([label, key]) => [key, stations.map((station) => compareValue(station, key))]));
+  const same = []; const different = []; const omitted = [];
+  for (const [label, key] of fields.slice(0, 9)) {
+    const row = values[key];
+    // 只对照双方都有的字段；任一作品缺值，整行不出现。
+    if (!row.every((value) => typeof value === "string" && value.trim())) {
+      omitted.push(label);
+      continue;
+    }
+    if (new Set(row).size === 1) same.push({ label, value: row[0] });
+    else different.push({ label, values: row });
+  }
+  return {
+    schemaVersion: 1,
+    kind: "see-comparison-ticket",
+    generatedAt: new Date().toISOString(),
+    snapshotGeneratedAt: window.__seeSnapshot?.generatedAt || null,
+    topicIds: stations.map((station) => station.topicId),
+    stations: stations.map((station) => ({ seq: station.seq, topicId: station.topicId, title: station.title, sourceUrl: safeExternalUrl(station.url), experienceUrl: experienceUrl(station), profile: profileFor(station), status: archiveStatus(station), check: station.check || null })),
+    comparison: { same, different, omitted },
+    disclaimer: "结论仅描述可观察字段，不代表质量排名、作者授权或推荐。"
+  };
+}
+
+function computePublicDiff(summary, entries) {
+  const result = {
+    added: Number(summary?.added) || 0,
+    changedPublic: 0,
+    removed: Number(summary?.removed) || 0,
+    statusChanged: Number(summary?.statusChanged) || 0,
+    internalOnlyChanged: 0,
+    entriesPublic: []
+  };
+  const list = Array.isArray(entries) ? entries.filter(Boolean) : [];
+  if (!summary) return result;
+  const changedEntries = list.filter((entry) => entry.type === "changed");
+  if (!changedEntries.length) {
+    result.changedPublic = Number(summary.changed) || 0;
+    result.entriesPublic = list;
+    return result;
+  }
+  let publicChanged = 0;
+  let internalOnly = 0;
+  for (const entry of list) {
+    const fields = Array.isArray(entry.fields) ? entry.fields.filter(Boolean).map(String) : [];
+    const internalOnlyEntry = entry.type === "changed" && fields.length > 0 && fields.every((field) => INTERNAL_DIFF_FIELDS.has(field));
+    if (internalOnlyEntry) {
+      internalOnly += 1;
+      result.entriesPublic.push({ ...entry, internalOnly: true });
+      continue;
+    }
+    if (entry.type === "changed") publicChanged += 1;
+    result.entriesPublic.push(entry);
+  }
+  result.changedPublic = publicChanged;
+  result.internalOnlyChanged = internalOnly;
+  return result;
+}
+
+function diffEntryLabel(entry) {
+  const station = stationById().get(Number(entry?.topicId));
+  if (station) return `NO. ${String(station.seq).padStart(2, "0")} · ${station.title}`;
+  return `TOPIC ${entry?.topicId ?? "未列出"}`;
+}
+
+function renderDiffEntries(diff, publicDiff = computePublicDiff(diff?.summary, diff?.entries)) {
+  const note = $("#diff-note");
+  if (!note) return;
+  let host = $("#diff-detail");
+  if (!host) {
+    host = document.createElement("details");
+    host.id = "diff-detail";
+    host.className = "diff-detail";
+    note.insertAdjacentElement("afterend", host);
+  }
+  const list = Array.isArray(diff?.entries) ? diff.entries.filter(Boolean) : [];
+  if (!diff?.summary || !list.length) {
+    host.hidden = true;
+    host.innerHTML = "";
+    return;
+  }
+  host.hidden = false;
+  const groups = [
+    ["added", "新增", publicDiff.added],
+    ["changed", "字段变化", publicDiff.changedPublic],
+    ["removed", "移除", publicDiff.removed]
+  ].map(([type, label, count]) => {
+    const items = list.filter((entry) => entry.type === type);
+    if (!items.length) return "";
+    const rows = items.map((entry) => {
+      const fields = Array.isArray(entry.fields) ? entry.fields.filter(Boolean).map(String) : [];
+      const fieldText = fields.length
+        ? fields.map((field) => INTERNAL_DIFF_FIELDS.has(field) ? `${field}（内部字段·不计公开变化）` : field).join("、")
+        : "未列出字段";
+      return `<li><span>${escapeHtml(diffEntryLabel(entry))}</span><small>${escapeHtml(fieldText)}</small></li>`;
+    }).join("");
+    const internalNote = type === "changed" && publicDiff.internalOnlyChanged ? `（另 ${publicDiff.internalOnlyChanged} 条仅内部字段，不计公开变化）` : "";
+    return `<details class="diff-group"><summary>${label} ${count} 条${internalNote}</summary><ul>${rows}</ul></details>`;
+  }).join("");
+  host.innerHTML = `<summary>查看差异明细</summary><div class="diff-detail-body">${groups || "<p>本轮没有可展示的差异明细。</p>"}</div>`;
+}
+
+function renderDiff(diff) {
+  const summary = $("#diff-summary");
+  const time = $("#diff-time");
+  const note = $("#diff-note");
+  if (!summary || !time || !note) return;
+  if (!diff || !diff.summary) {
+    time.textContent = "暂无基准";
+    summary.innerHTML = "<span>首次快照或暂无变化报告</span>";
+    note.textContent = "下一次成功 refresh 后会生成可追溯的新增、字段变化、移除报告；当前没有上一版快照可比对。";
+    renderDiffEntries(null);
+    return;
+  }
+  const item = diff.summary;
+  const relationDiff = diff.relations?.summary;
+  const publicDiff = computePublicDiff(item, diff.entries);
+  const firstSnapshot = !diff.previousGeneratedAt && !(item.changed || 0) && !(item.removed || 0);
+  time.textContent = diff.previousGeneratedAt ? `对比 ${formatDate(diff.previousGeneratedAt)}` : (firstSnapshot ? "首次建档" : "对比上一版");
+  const chips = [
+    ["新增", publicDiff.added],
+    ["字段变化", publicDiff.changedPublic],
+    ["移除", publicDiff.removed],
+    ["状态变化", publicDiff.statusChanged]
+  ].map(([label, value]) => `<span><b>${value}</b>${label}</span>`).join("");
+  const relationChip = relationDiff
+    ? `<span class="diff-rel" title="关系 diff 描述候选边的增减；多数为浮点分值抖动，不表示作者关系变化"><b>关系</b>新增 ${Number(relationDiff.added) || 0} · 变化 ${Number(relationDiff.changed) || 0} · 移除 ${Number(relationDiff.removed) || 0}</span>`
+    : "";
+  summary.innerHTML = chips + relationChip;
+  const changedTotal = publicDiff.added + publicDiff.changedPublic + publicDiff.removed + publicDiff.statusChanged;
+  note.textContent = firstSnapshot
+    ? `首次建档：本轮把 ${diff.entries?.length || item.baseline || 0} 项纳入基线，不表示突然新增。只描述公开字段变化，不判断作品功能是否真的改变。`
+    : publicDiff.internalOnlyChanged
+      ? `本轮无公开字段变化：${publicDiff.internalOnlyChanged} 条 changed 仅涉及内部路径迁移，不计入公开变化；新增 ${publicDiff.added} / 移除 ${publicDiff.removed} / 状态变化 ${publicDiff.statusChanged}。只描述公开字段变化，不判断作品功能是否真的改变。`
+      : changedTotal
+        ? `本轮记录 ${publicDiff.changedPublic} 项公开字段变化（新增 ${publicDiff.added} / 变化 ${publicDiff.changedPublic} / 移除 ${publicDiff.removed}）。只描述公开字段变化，不判断作品功能是否真的改变。`
+        : "本轮没有观察到公开字段或状态变化；只描述公开字段变化，不判断功能改变。";
+  renderDiffEntries(diff, publicDiff);
+}
+
+function compareFilteredStations() {
+  const filter = state.compareFilter;
+  const query = filter.q.trim().toLowerCase();
+  const list = state.stations.filter((station) => {
+    if (filter.track !== "all" && titlePrefixBucket(station.title) !== filter.track) return false;
+    if (filter.check !== "all" && (station.check?.state || "unverified") !== filter.check) return false;
+    const edges = candidateEdgeCount(station);
+    if (filter.edges === "has" && edges <= 0) return false;
+    if (filter.edges === "none" && edges > 0) return false;
+    if (filter.experience !== "all" && experienceState(station) !== filter.experience) return false;
+    if (query) {
+      const haystack = `${station.title || ""} ${station.summary || ""}`.toLowerCase();
+      if (!haystack.includes(query)) return false;
+    }
+    return true;
+  });
+  return sortCompareStations(list);
+}
+
+function sortCompareStations(list) {
+  const result = [...list];
+  const collator = new Intl.Collator("zh-Hans-CN", { sensitivity: "base", numeric: true });
+  switch (state.compareSort) {
+    case "title":
+      result.sort((a, b) => collator.compare(a.title || "", b.title || ""));
+      break;
+    case "published":
+      result.sort((a, b) => (Date.parse(b.publishedAt || "") || -Infinity) - (Date.parse(a.publishedAt || "") || -Infinity));
+      break;
+    case "edges":
+      result.sort((a, b) => candidateEdgeCount(b) - candidateEdgeCount(a));
+      break;
+    default:
+      result.sort((a, b) => a.seq - b.seq);
+  }
+  return result;
+}
+
+async function ensureCompareProfiles() {
+  const queue = state.stations.filter((station) => !station.profileLoaded && !station.profileMissing && station.profilePath);
+  if (!queue.length) return;
+  state.compareProfileLoading = true;
+  renderCompareTools();
+  const pending = [...queue];
+  const workers = Array.from({ length: 6 }, async () => {
+    while (pending.length) {
+      const station = pending.shift();
+      try {
+        await loadProfile(station);
+      } catch { /* 单站失败按未判定处理，不伪造无入口 */ }
+    }
+  });
+  await Promise.all(workers);
+  state.compareProfileLoading = false;
+  renderCompare();
+}
+
+function buildOptionHtml(options, current) {
+  return options.map(([value, label]) => `<option value="${escapeHtml(value)}"${value === current ? " selected" : ""}>${escapeHtml(label)}</option>`).join("");
+}
+
+function buildFilterSelect(name, label, options, current) {
+  return `<label>${escapeHtml(label)}<select data-compare-filter="${escapeHtml(name)}" aria-label="${escapeHtml(label)}筛选">${buildOptionHtml(options, current)}</select></label>`;
+}
+
+function buildSortSelect(options, current) {
+  return `<label>排序<select id="compare-sort" aria-label="对照排序">${buildOptionHtml(options, current)}</select></label>`;
+}
+
+function buildCompareToolbarHtml() {
+  const filter = state.compareFilter;
+  const checkOptions = [["all", "全部"], ["ok", "可达"], ["unverified", "未巡检"], ["unreachable", "不可达"], ["timeout", "超时"], ["invalid", "无效"]];
+  return `<div class="compare-toolbar"><input id="compare-search" class="compare-search" type="search" placeholder="搜索标题 / 摘要…" value="${escapeHtml(filter.q)}" autocomplete="off" aria-label="搜索要对照的作品"><div class="compare-selects">${buildFilterSelect("track", "标题关键词（非官方）", [["all", "全部"], ...TITLE_TRACK_KEYS.map((key) => [key, key])], filter.track)}${buildFilterSelect("check", "巡检", checkOptions, filter.check)}${buildFilterSelect("edges", "候选边", [["all", "全部"], ["has", "有候选边"], ["none", "无候选边"]], filter.edges)}${buildFilterSelect("experience", "体验入口", [["all", "全部"], ["has", "有体验入口"], ["none", "无体验入口"]], filter.experience)}${buildSortSelect([["seq", "站序（默认）"], ["title", "标题（中文）"], ["published", "发布时间新→旧"], ["edges", "候选边多→少"]], state.compareSort)}</div><div class="compare-tool-meta"><span id="compare-filter-count"></span><span id="compare-exp-note"></span><span id="compare-selection-warn" class="compare-warn"></span></div></div>`;
+}
+
+function renderCompareTools(rebuild = false) {
+  const host = $("#compare-tools");
+  if (!host) return;
+  if (rebuild || !host.querySelector(".compare-toolbar")) host.innerHTML = buildCompareToolbarHtml();
+  const filtered = compareFilteredStations();
+  const countNode = $("#compare-filter-count");
+  if (countNode) countNode.textContent = `符合筛选 ${filtered.length} / ${state.stations.length} 站`;
+  const experienceNode = $("#compare-exp-note");
+  if (experienceNode) {
+    const loaded = state.stations.filter((station) => station.profileLoaded).length;
+    const total = state.stations.length;
+    experienceNode.textContent = state.compareProfileLoading
+      ? `正在读取档案…（${loaded}/${total}）`
+      : loaded >= total
+        ? `全部 ${total} 站的档案都已整理，体验入口按原帖公开链接判定。`
+        : `档案 ${loaded}/${total} 站已整理，其余只展示标题与原帖链接，不猜体验入口。`;
+  }
+  const warnNode = $("#compare-selection-warn");
+  if (warnNode) {
+    const filteredIds = new Set(filtered.map((station) => station.topicId));
+    const hidden = state.compareSelection.filter((id) => !filteredIds.has(id)).length;
+    warnNode.innerHTML = hidden
+      ? `已选 ${hidden} 站不在当前筛选，仍保留参与对照 <button type="button" class="link-button" data-compare-action="drop-hidden">移除这些已选</button>`
+      : "";
+  }
+}
+
+function renderComparePicker() {
+  const picker = $("#compare-picker");
+  if (!picker) return;
+  const filtered = compareFilteredStations();
+  const selected = new Set(state.compareSelection);
+  if (!filtered.length) {
+    picker.innerHTML = emptyState(EMPTY.filter);
+    return;
+  }
+  picker.innerHTML = filtered.map((station) => {
+    const experience = experienceState(station);
+    const experienceLabel = experience === "has" ? "有体验入口" : experience === "none" ? "无体验入口" : "体验未判定";
+    return `<label class="compare-option"><input type="checkbox" data-compare-id="${station.topicId}"${selected.has(station.topicId) ? " checked" : ""}><span><strong>${escapeHtml(station.title)}</strong><small>${["NO. " + String(station.seq).padStart(2, "0"), titlePrefixBucket(station.title), checkText(station), `候选边 ${candidateEdgeCount(station)}`, experienceLabel].filter(Boolean).join(" · ")}</small></span></label>`;
+  }).join("");
+}
+
+function compareCell(station, key) {
+  const value = compareValue(station, key);
+  if (!value) return "<td></td>";
+  const shown = escapeHtml(truncateText(value, 70));
+  if ((key === "source" || key === "experience") && safeExternalUrl(value)) {
+    return `<td><a href="${FALLBACK}" data-see-topic-id="${station.topicId}" data-see-target="${escapeHtml(value)}" title="${escapeHtml(value)}">${shown}</a></td>`;
+  }
+  return `<td title="${escapeHtml(value)}">${shown}</td>`;
+}
+
+function renderCompareResult() {
+  const stations = selectedStations();
+  const countNode = $("#compare-count");
+  if (countNode) countNode.textContent = stations.length ? `已选 ${stations.length} / 3 站` : "选择 2～3 站";
+  const output = $("#compare-output");
+  if (!output) return;
+  if (stations.length < 2) {
+    output.innerHTML = '<p class="empty-state">请选择至少 2 站，生成并排对照。</p>';
+    $("#compare-meta").textContent = "";
+    return;
+  }
+  const payload = comparePayload(stations);
+  const candidates = [
+    ["解决的问题", "problem"], ["面向对象", "audience"], ["交互形态", "interaction"], ["使用门槛", "barrier"], ["技术与部署", "technology"], ["功能边界", "boundary"], ["官方赛道字段", "officialTrack"], ["标题关键词观察（非官方）", "titleTrack"], ["收录状态", "status"], ["可达性巡检", "check"], ["原帖发布时间", "publishedAt"], ["公开体验入口", "experience"], ["原始证据", "source"]
+  ];
+  // 只保留每张票都有值的字段；缺失字段整行不出现，不写占位。
+  const rows = candidates.filter(([, key]) => stations.every((station) => compareValue(station, key)));
+  if (!rows.length) {
+    output.innerHTML = `<p class="empty-state">这 ${stations.length} 站目前没有共同可对照的公开字段。换一组作品，或直接打开原帖查看。</p>`;
+    $("#compare-meta").textContent = `基于快照 ${window.__seeSnapshot?.generatedAt ? formatDate(window.__seeSnapshot.generatedAt) : "—"} 生成；已选 ${stations.length} 站。`;
+    return;
+  }
+  const table = `<div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>观察维度</th>${stations.map((station) => `<th><span>NO. ${String(station.seq).padStart(2, "0")}</span>${escapeHtml(station.title)}</th>`).join("")}</tr></thead><tbody>${rows.map(([label, key]) => `<tr><th>${label}</th>${stations.map((station) => compareCell(station, key)).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const basis = '<p class="compare-basis">对照口径：只列出这几站都有的公开字段，缺的字段不出现，也不替原帖补写；同赛道不等于同类作品。</p>';
+  const sameRows = rows.filter(([, key]) => new Set(stations.map((station) => compareValue(station, key))).size === 1);
+  const diffRows = rows.filter(([, key]) => new Set(stations.map((station) => compareValue(station, key))).size > 1);
+  const same = sameRows.map(([label, key]) => `<b>${label}</b>：${escapeHtml(truncateText(compareValue(stations[0], key), 80))}`).join("；");
+  const different = diffRows.map(([label, key]) => `<b>${label}</b>：${stations.map((station, index) => `NO.${String(station.seq).padStart(2, "0")}=${escapeHtml(truncateText(compareValue(station, key), 60))}`).join(" / ")}`).join("；");
+  const findings = [
+    same ? `<div><span>相同点</span><p>${same}</p></div>` : "",
+    different ? `<div><span>差异点</span><p>${different}</p></div>` : ""
+  ].join("");
+  output.innerHTML = `${basis}${table}${findings ? `<div class="compare-findings">${findings}</div>` : ""}`;
+  $("#compare-meta").textContent = `基于快照 ${window.__seeSnapshot?.generatedAt ? formatDate(window.__seeSnapshot.generatedAt) : "—"} 生成；共 ${state.stations.length} 站，已选 ${stations.length} 站；结论仅描述可观察字段，不代表质量排名。`;
+}
+
+function renderCompare() {
+  renderCompareTools();
+  renderComparePicker();
+  renderCompareResult();
+}
+
+function downloadJson(filename, value) {
+  const blob = new Blob([JSON.stringify(value, null, 2)], { type: "application/json;charset=utf-8" });
+  const link = document.createElement("a");
+  link.download = filename; link.href = URL.createObjectURL(blob); link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 0);
+}
+
+function safeRender(name, renderFn) {
+  try {
+    renderFn();
+    return true;
+  } catch (error) {
+    console.error(`[SEE] render ${name} failed`, error);
+    return false;
+  }
+}
+
+function renderAll(views) {
+  for (const view of views) {
+    safeRender(view.name, view.fn);
+  }
+}
+
+function exportCompare() {
+  const stations = selectedStations();
+  if (stations.length < 2) { showToast("请先选择至少 2 站。"); return; }
+  downloadJson(`see-compare-${stations.map((station) => station.topicId).join("-")}.json`, comparePayload(stations));
+  showToast("对照 JSON 已导出。");
+}
+
+function printCompare() {
+  if (selectedStations().length < 2) { showToast("请先选择至少 2 站。"); return; }
+  document.body.classList.add("print-compare");
+  window.print();
+  setTimeout(() => document.body.classList.remove("print-compare"), 500);
+}
+
+function bindEvents() {
+  const handleNodeKey = (event) => {
+    const node = event.target.closest(".mini-station");
+    if (!node) return;
+    if (event.key === "Escape") {
+      closeTicketDrawer();
+      return;
+    }
+    if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
+      event.preventDefault();
+      selectStation(Number(node.dataset.topicId));
+    }
+  };
+  document.addEventListener("keydown", handleNodeKey);
+  document.addEventListener("click", (event) => {
+    const mediaLink = event.target.closest("a[data-see-media-target]");
+    if (mediaLink) {
+      event.preventDefault();
+      const target = safeExternalUrl(mediaLink.dataset.seeMediaTarget);
+      if (!target) { showToast("该媒体链接不是安全 HTTP(S) URL。"); return; }
+      window.open(target, "_blank", "noopener,noreferrer");
+      showToast("已打开原帖媒体/公开体验链接；SEE 未独立巡检此目标。");
+      return;
+    }
+    const link = event.target.closest("a[data-see-target]");
+    if (!link) return;
+    event.preventDefault();
+    const station = stationById().get(Number(link.dataset.seeTopicId)) || currentStation();
+    const rawTarget = link.dataset.seeMediaTarget || link.dataset.seeTarget;
+    const decision = decideJump(rawTarget, station?.check, FALLBACK);
+    if (decision.action === "open") window.open(decision.url, "_blank", "noopener,noreferrer");
+    else window.location.href = decision.url;
+  });
+  $("#ticket-drawer-close")?.addEventListener("click", closeTicketDrawer);
+  $("#ticket").addEventListener("click", (event) => {
+    if (event.target.closest("a,button,summary,details,.term-info,.term-pop")) return;
+    $("#ticket").classList.toggle("flipped");
+  });
+  $("#ticket").addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); $("#ticket").classList.toggle("flipped"); } });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && document.body.classList.contains("ticket-drawer-open")) {
+      event.preventDefault();
+      closeTicketDrawer();
+      $("#ticket-drawer-close")?.focus({ preventScroll: true });
+    }
+  });
+  $("#ride-button").addEventListener("click", jumpToStation);
+  $("#source-button").addEventListener("click", jumpToSource);
+  $("#skip-button").addEventListener("click", nextStation);
+  $("#request-correction")?.addEventListener("click", requestCorrection);
+  $("#copy-badge").addEventListener("click", () => copyBadge().catch(() => showToast("复制失败，请手动复制页面地址。")));
+  $("#copy-route").addEventListener("click", () => copyRoute().catch(() => showToast("复制失败，请手动复制页面地址。")));
+  $("#export-route")?.addEventListener("click", exportRoute);
+  $("#export-correction")?.addEventListener("click", exportCorrectionRequest);
+  $("#export-ticket").addEventListener("click", exportTicket);
+  $("#export-compare").addEventListener("click", exportCompare);
+  $("#print-compare").addEventListener("click", printCompare);
+  $("#reset-passport").addEventListener("click", () => { state.visited.clear(); saveVisited(); showToast("换乘印章护照已重置。"); });
+  $("#share-page").addEventListener("click", () => { if (selectedStations().length >= 2) printCompare(); else copyBadge().catch(() => showToast("复制失败，请手动复制页面地址。")); });
+  document.querySelectorAll("[data-map-view]").forEach((button) => button.addEventListener("click", () => {
+    state.mapView = button.dataset.mapView;
+    document.querySelectorAll("[data-map-view]").forEach((item) => item.classList.toggle("active", item === button));
+    renderMap();
+  }));
+  document.querySelectorAll(".mode-button").forEach((button) => button.addEventListener("click", () => {
+    state.mode = button.dataset.mode;
+    document.querySelectorAll(".mode-button").forEach((item) => item.classList.toggle("active", item === button));
+    if (state.mode === "heterogeneous") {
+      const heterogeneousTotal = state.stations.reduce((count, station) => count + (station.heterogeneous?.length || 0), 0);
+      if (!heterogeneousTotal) showToast(EMPTY.heterogeneous);
+    }
+    renderTicket();
+    renderMap();
+  }));
+  document.addEventListener("input", (event) => {
+    if (event.target?.id !== "compare-search") return;
+    state.compareFilter.q = event.target.value;
+    renderComparePicker();
+    renderCompareResult();
+    renderCompareTools();
+  });
+  document.addEventListener("change", (event) => {
+    const filterNode = event.target.closest("[data-compare-filter]");
+    if (filterNode) {
+      state.compareFilter[filterNode.dataset.compareFilter] = filterNode.value;
+      if (filterNode.dataset.compareFilter === "experience" && filterNode.value !== "all") ensureCompareProfiles();
+      renderComparePicker();
+      renderCompareResult();
+      renderCompareTools();
+      return;
+    }
+    if (event.target.id === "compare-sort") {
+      state.compareSort = event.target.value;
+      renderComparePicker();
+      renderCompareResult();
+      return;
+    }
+    const checkbox = event.target.closest("input[data-compare-id]");
+    if (!checkbox) return;
+    const id = Number(checkbox.dataset.compareId);
+    if (checkbox.checked) {
+      if (state.compareSelection.length >= 3) { checkbox.checked = false; showToast("最多选择 3 站。"); return; }
+      if (!state.compareSelection.includes(id)) state.compareSelection.push(id);
+    } else {
+      state.compareSelection = state.compareSelection.filter((item) => item !== id);
+    }
+    renderCompareResult();
+    renderCompareTools();
+  });
+  document.addEventListener("click", (event) => {
+    const action = event.target.closest("[data-compare-action]");
+    if (!action) return;
+    if (action.dataset.compareAction === "drop-hidden") {
+      const visibleIds = new Set(compareFilteredStations().map((station) => station.topicId));
+      state.compareSelection = state.compareSelection.filter((id) => visibleIds.has(id));
+      renderCompare();
+    }
+  });
+  setupTerms();
+}
+
+async function boot() {
+  bindEvents();
+  let snapshot;
+  let offlineSnapshot = false;
+  try {
+    const response = await fetch("./data/stations.json", { cache: "no-store" });
+    if (!response.ok) throw new Error(`快照读取失败（HTTP ${response.status}）`);
+    snapshot = await response.json();
+  } catch (error) {
+    snapshot = window.SEE_INLINE_SNAPSHOT || window.__SEE_BOOTSTRAP__;
+    offlineSnapshot = Boolean(snapshot);
+    if (!snapshot) throw error;
+  }
+  let diff = window.SEE_INLINE_DIFF || null;
+  let preview = null;
+  let relations = [];
+  let relationsMeta = null;
+  let corrections = null;
+  try {
+    const [diffResponse, previewResponse, relationsResponse, correctionsResponse, historyResponse] = await Promise.all([
+      fetch("./data/diff.json", { cache: "no-store" }),
+      fetch("./data/preview.json", { cache: "no-store" }),
+      fetch("./data/relations.json", { cache: "no-store" }),
+      fetch("./data/corrections.json", { cache: "no-store" }),
+      fetch("./data/patrol-history.json", { cache: "no-store" })
+    ]);
+    if (diffResponse.ok) diff = await diffResponse.json();
+    if (previewResponse.ok) preview = await previewResponse.json();
+    if (relationsResponse.ok) {
+      const data = await relationsResponse.json();
+      relations = Array.isArray(data) ? data : (Array.isArray(data.entries) ? data.entries : (Array.isArray(data.relations) ? data.relations : []));
+      relationsMeta = Array.isArray(data) ? { entries: data } : data;
+    }
+    if (correctionsResponse.ok) corrections = await correctionsResponse.json();
+    if (historyResponse.ok) state.history = await historyResponse.json();
+  } catch {
+    preview = null;
+  }
+  window.__seeSnapshot = snapshot;
+  state.preview = preview;
+  state.relations = relations;
+  state.relationsMeta = relationsMeta;
+  state.corrections = corrections;
+  state.stations = snapshot.stations || [];
+  state.route = parseRoute(window.location.search, new Set(state.stations.map((station) => station.topicId)));
+  const from = new URLSearchParams(window.location.search).get("from");
+  if (state.route.length) state.currentIndex = state.stations.findIndex((station) => station.topicId === state.route[0]);
+  else if (from) state.currentIndex = Math.max(0, state.stations.findIndex((station) => station.id === from));
+  else state.currentIndex = 0;
+  if (state.currentIndex < 0) state.currentIndex = 0;
+  if (state.currentIndex >= state.stations.length) state.currentIndex = 0;
+  await loadProfile(currentStation());
+  safeRender("renderTicket", renderTicket);
+  safeRender("markVisited", () => markVisited(currentStation()));
+  safeRender("snapshotStatus", () => {
+    const checkedTimes = state.stations.map((station) => station.lastCheckedAt).filter(Boolean).map((value) => new Date(value).getTime()).filter(Number.isFinite);
+    const latestChecked = checkedTimes.length ? new Date(Math.max(...checkedTimes)).toISOString() : null;
+    $("#snapshot-status").textContent = offlineSnapshot
+      ? `离线快照 · ${snapshot.stats.total} 站 · 生成于 ${formatDate(snapshot.generatedAt)}`
+      : snapshot.degraded ? `沿用上一版快照：${snapshot.degradedReason}` : `${snapshot.stats.total} 站公开快照 · connected ${snapshot.stats.connected}（尚未核验）`;
+    $("#snapshot-generated").textContent = formatDate(snapshot.generatedAt);
+    $("#snapshot-scope").textContent = `公开赛区前 ${snapshot.source?.pagesFetched || 0} 页 · ${snapshot.stats?.total || 0} 站`;
+    const patrolEntry = state.history?.entries?.at(-1);
+    $("#snapshot-checked").textContent = patrolEntry?.generatedAt ? `最近成功巡检 ${formatDate(patrolEntry.generatedAt)}` : "尚无独立巡检记录";
+    $("#snapshot-note").textContent = offlineSnapshot
+      ? "当前使用随发布包附带的离线快照；恢复网络后可打开原帖和体验入口。"
+      : snapshot.degraded
+      ? `本次采集失败，当前沿用上一版正式索引：${snapshot.degradedReason}`
+      : `这是 ${snapshot.stats.total} 站的公开快照，页面不会在浏览时临时抓取论坛${preview?.stations?.length ? `；另有 ${preview.stations.length} 站处于预览状态，未计入本次快照` : ""}。`;
+  });
+  renderAll([
+    { name: "renderPassport", fn: renderPassport },
+    { name: "renderMap", fn: renderMap },
+    { name: "renderDiscovery", fn: renderDiscovery },
+    { name: "renderTicket", fn: renderTicket },
+    { name: "renderRoute", fn: renderRoute },
+    { name: "renderHealth", fn: () => renderHealth(snapshot) },
+    { name: "renderDiff", fn: () => renderDiff(diff) },
+    { name: "renderDataScreen", fn: () => renderDataScreen(snapshot, diff) },
+    { name: "renderCorrectionForm", fn: renderCorrectionForm },
+    { name: "mountTermMarks", fn: mountTermMarks },
+    { name: "renderTermsPanel", fn: renderTermsPanel }
+  ]);
+}
+
+boot().catch((error) => {
+  console.error("[SEE] boot failed", error);
+  const status = $("#snapshot-status");
+  if (status) status.textContent = "快照读取失败，请回到 TRAE 分类页。";
+  showToast("快照读取失败，请稍后重试或检查本地静态托管。");
+});

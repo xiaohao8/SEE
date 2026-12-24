@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.screenshots/
+.backup/
+.trae-html-share-packages/
+*.log

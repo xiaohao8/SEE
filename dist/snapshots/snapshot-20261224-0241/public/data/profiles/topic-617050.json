@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617050,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617050",
+  "sourceUpdatedAt": "2026-12-23T11:14:39.625Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "86d3542d4500db37e81985dc26ff87da2a34e610a8a323d2c9ee6b1a36a9b35d",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u3168106314472425",
+  "mediaStatus": {
+    "images": 46,
+    "videos": 0,
+    "experienceLinks": 3,
+    "sourceLinks": 49
+  },
+  "content": {
+    "text": "1.个人介绍 我是首都师范大学人工智能专业的硕士研究生，平时主要做多模态情感计算和大模型应用。我对全栈开发和 AI 智能体都很感兴趣。我从小就喜欢琢磨，一件大家习惯了的事，换个做法会不会更方便。本科开始学编程以后，有了想法就喜欢自己写出来试试。用 Vibe Coding 做项目也有一年多了，前端页面、后端服务和模型接入我都喜欢自己上手。之前我参与过心理辅助咨询与情绪分析系统的开发，主要负责大模型对话和语音模块。我还做过一个帮人查论文、读论文的研究助手，叫“学术鸮”。其中的论文检索部分参加了“华为杯”第八届中国研究生人工智能创新大赛，拿到了全国三等奖。 为什么做朵朵屋 最近我和女朋友都快毕业了，论文、实验、找工作，哪一件都得花时间。她这段时间压力也挺大，有时晚上躺下了还在想白天的事。我就想，能不能做个可爱的小宠物，让她睡前随时能找它聊几句。她是朵朵屋的第一个用户。现在我自己也在用，实验室里也有同学在试。前后花了大概两个星期，改了很多版。大家边用边提意见，我能直接去看他们觉得别扭的地方，省了不少自己来回猜、反复改的时间。 2. 产品简介 朵朵屋是我用 TRAE 开发并部署的 AI 宠物陪伴网站，主要给学习、毕业和求职压力比较大的同学用。可以自己选一只宠物，给它取名、换装，平时想聊的时候打开网页就行。我最在意的是，隔几天再打开一个新对话，它还记不记得上次聊过的事。比如找工作，从投简历到面试再到等结果，可能要聊上好几周。如果每次都得重新介绍一遍自己的情况，聊起来就挺累的。 聊天界面与宠物互动 左边可以搜索和切换伙伴。中间上方留给宠物，下面是对话和输入框。聊天时宠物会眨眼，点它一下也会有小动作。右边围着宠物的一圈小图标，可以直接切换表情。 image 1280×720 72.2 KB 图 1 朵朵屋的聊天主页。下文的聊天内容均为模拟演示，未使用试用者的私人记录 我的心情和宠物的表情 输入框旁边的“我的心情”是给自己选的，有开心、平静、难过、焦虑、生气和疲惫六种。也可以直接打字告诉它自己最近在烦什么，希望它先听自己说，还是想一起想想办法。宠物会根据聊天内容回应。 右边调的是宠物自己的表情。比如我今天很焦虑，但希望朵朵安安静静地听我讲，就可以把自己的心情选成“焦虑”，再把朵朵换成“倾听”。 说话的风格也可以单独选。喜欢轻快一点的可以选朵朵式，想找一个文静点的伙伴可以选姐姐式。六种外观都可以搭配这两种风格。 长期记忆 跟同一只宠物开一段新对话，它还能记得之前聊过的一些习惯和偏好。具体记了什么，可以在“管理记忆”里直接看到。记得不准确的地方可以自己改，也可以暂停使用或删除某一条。 image 1280×720 66.2 KB 图 2 记忆管理。图中这条记录来自演示对话，内容是组会前习惯去操场走两圈。 为了看看记忆有没有起作用，我在公开版里新开了一个对话，只问练开场之前通常会做什么。问题里没提操场，也没说要走几圈。这次朵朵把两个细节都答出来了。 图片 1280×720 55.7 KB 图 3 新对话中的实际回复。每位伙伴的跨会话记忆都可以单独开启或关闭。 创建伙伴和日常聊天 点左上角的加号，可以给伙伴起名字、选形象和说话风格。下图里我把新伙伴叫作“姐姐”，选了姐姐式，外观用的是绿色的苔苔。以后想换个风格聊天，点左边的名字就能切换，不用重新创建。 图片 1280×720 58.9 KB 图 4 创建伙伴时可以分别选择聊天风格和宠物形象。 每个伙伴可以有多段对话。要继续上次的话题，可以回到原来的聊天记录。要聊件新的事，就在同一个伙伴下面开一段新对话。 image 1280×720 72.8 KB 图 5 姐姐式的回复示例。聊天区上方给宠物留了一块位置，方便随时点它互动。 宠物衣橱 衣橱里有八套现成的搭配，也可以自己一件件选。比如苔苔的“花园午后”，头顶是一只小瓢虫，脸上有半框眼镜和小雏菊贴。只喜欢其中一两件的话，其他的可以换掉。 图片 1280×720 53.2 KB 图 6 衣橱试戴。中间看整体效果，右边挑帽子、眼镜和脸贴。 选好后点保存，回到聊天页就能看到刚换的装扮。试到一半离开，页面会问要不要保存，也可以继续试戴或者放弃这次改动。 image 1280×720 75.6 KB 图 7 保存后返回聊天页，刷新页面仍保留刚才选的配饰。 日历回顾 有时候只记得上周面试完那天聊了很多，具体在哪个对话里、当时用了什么词，一下子想不起来。遇到这种情况，按日期找会方便一些。 图片 1280×720 53.3 KB 图 8 日历回顾。图中选中的是 12 月 23 日，当天和朵朵聊了两段，和姐姐聊了一段。 点左侧的日历，聊过天的日期下面会显示一两个宠物头像。用月份旁边的箭头可以往前翻，点“今天”就能回到当天。 选好日期后，右边的“这一天”会显示当天的聊天摘要。“聊过的伙伴”按宠物整理，能看到当天找过谁、分别聊了几段。 如果一天里跟同一只宠物聊了好几次，可以往下看“相关会话”。每段都有一小段说明，点进去就能回到那次聊天，看到当时的完整问答。 记忆和数据设置 日历里保留的是原来的对话。要是有件事以后不想让宠物再提起，可以单独删掉那条长期记忆，之前说过的话仍然能在聊天记录里找到。 设置里还可以导出数据。本地使用时，可以在“模型配置”里选择模型服务并测试连接。 贴纸形象与表情 朵朵是一朵淡蓝色的小云。最早几只宠物的眼睛都画得很像，缩到聊天窗口里就更难区分了。后来又改了眼睛和眉毛的画法，朵朵现在有 16 种表情。 image 1380×896 99.7 KB 苔苔的 8 种表情 image 1344×458 57.3 KB 八套装扮 朵朵有三套，另外五只宠物各有一套。试穿整套时，宠物的表情也会跟着换。 image 1324×622 112 KB 单件试戴和整套效果 每只宠物有 6 件头饰、6 副眼镜和 6 款脸贴，合计 108 件。下图是苔苔的三件配饰单独戴上和搭在一起的效果。 image 1320×296 90.3 KB 3. 体验地址： https://37rcovyj5ikgnyxcate.traesite.cn/ 通过 TRAE 一键部署，打开链接就能体验。每位访客每天有 30 条免费对话额度，额度内不用填个人 API Key。公开版按浏览器区分访客，清除 Cookie、换浏览器或服务重新部署后，之前的记录可能无法找回。 4. 演示视频 抖音视频链接： 1.28 FhB:/ :0pm y@t.rr 11/24 朵朵屋｜一款拥有长期记忆的 AI 宠物陪伴应用 针对当代年轻人在学习、工作和日常生活中的情绪压力，我使用 TRAE 开发了朵朵屋，一款集智能对话、情感陪伴、宠物养成与心情记录于一体的 AI 宠物陪伴网站。 目前主要实现了以下功能： 个性化宠物：设计了六种不同的宠物形象，支持性格设定、动态表情和互动动画。 自由换装：提供帽子、眼镜、面部装饰等多种配饰，打造专属的宠物形象。 智能对话与长期记忆：宠物能够结合用户的情绪和历史记忆进行个性化交流，即使开启新的对话，也能记住曾经分享过的内容。 心情日历：记录每日心情与陪伴经历，生成对话摘要，方便随时回顾。 整个项目历时两周，经过多轮界面设计、角色形象调整和交互优化，希望能够为用户提供一个轻松、有趣且具有持续陪伴感的情绪交流空间。 本作品正在参加 TRAE AI 全国大学生创造力大赛，欢迎大家体验并提出建议！ 作品体验地址 https://37rcovyj5ikgnyxcate.traesite.cn/ 大赛报名地址 https://www.trae.cn/ai-creativity # TRAE全国大学生创造力大赛 @TRAE.ai https://v.douyin.com/Q9q7pTURWZA/ 复制此链接，打开Dou音搜索，直接观看视频！ 5. TRAE 实践过程 session-id：3168106314472425:bb906e31d7704fa682bcdaf1a3702887_6b041c20046dbe91a96aa5f0.6b044d79046dbe91a96aa630.6b044d79046dbe91a96aa62f:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/11/23 23:28:10) image 1896×1594 408 KB session-id：3168106314472425:714d97d21e714d899cefb6315aa1b48e_6b0ec05f7987d00478cab176.6b26eaa01525e7817fe36f3f.6b26eaa01525e7817fe36f3e:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/20 05:35:44) image 1954×1564 318 KB session-id：3168106314472425:b69985f526d343958ce709fd1fd3ad21_6b0ec05f7987d00478cab176.6b1d8f136ebf54f5a5188e45.6b1d8f136ebf54f5a5188e44:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/13 03:14:43) image 1908×1564 390 KB session-id： 3168106314472425:5e051ae1e85e4e60b238442537114898_6b0ec05f7987d00478cab176.6b296692116829bbc06d9670.6b296692116829bbc06d966f:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/22 02:49:06) image 1932×1588 418 KB 一开始我在 TRAE 里整理了项目需求。聊天要能分伙伴、分会话，宠物要有自己的形象和性格，之前聊过的内容要能按日期找回来。先把这些定下来，再把聊天页、创建伙伴和衣橱逐个做出来。 第一版我只说了想要一个可爱一点的宠物聊天界面。做出来以后，左边有头像，中间有聊天框，页面很空，宠物在里面也不显眼。下面是当时保留下来的界面。 image 1280×720 70.5 KB 我后来发现，“可爱一点”这几个字对改界面帮助不大。到底是小云朵画得不好看，还是宠物太小、聊天区太空，得把这几件事分开说。 界面和宠物形象是怎么改的 我自己上网看了很多聊天网站、宠物应用和卡通贴纸，也请 AI 帮忙找设计参考。比如 BoardUI，我喜欢它把会话列表放在左边、表情围着角色排在右边的做法。给 TRAE 发参考图时，我会标出来具体想借鉴哪一块，再说朵朵屋要改成什么样。 比如新建伙伴，早期只能填名字、选性格。我希望自己挑宠物的样子，就把六种形象也放进了同一个窗口。现在想让一朵小云用姐姐的口吻说话，创建时就可以选好。 图片 1280×720 32.1 KB 早期的新建窗口 图片 1280×720 58.9 KB 增加外观和说话风格选择后 衣橱改动也挺大。早期打开是个空页面。后来加了整套试穿、单件搭配和保存预览，宠物放在中间，选一副眼镜就能看到戴上是什么样。 图片 1280×720 15.9 KB 早期的衣橱 图片 1280×720 53.2 KB 现在的衣橱和试戴预览 宠物最初有的太亮，有的颜色发灰，几只放在一起，眼睛也都长得差不多。最后选了带点纸张颗粒、边缘有厚度的贴纸风格。改完还得缩到头像那么小看一眼，看看不同表情能不能认出来。 眼镜的位置反复调了好几版 眼镜特别容易跑偏。比如苔苔睁着眼时，镜框看着正好。换成笑脸，眼睛弯起来了，原来的位置就不太合适。有时候在衣橱里看着没问题，回到聊天页一眨眼，又能看出镜框偏了一点。 后来我把同一副眼镜、同一套装扮下的八个表情都截了图，放在一起对照。哪张偏高了，哪张镜腿碰到眼角了，就把那张图和具体位置标给 TRAE，让它按对应的表情调整。 image 1290×526 82.3 KB 其他配饰也有类似的问题。下面是点点的奶油小旗，换成“安静”以后，旗杆几乎贴到了眼角。后来发现画小旗时没用上当前的表情，所以之前专门给闭眼状态调的位置一直没生效。 image 750×390 36.2 KB 来回改了这么多版，现在这几只放在一起，我对整体效果挺满意。最省时间的做法就是把有问题的那一张图挑出来，说明是哪只宠物、哪副眼镜、哪个表情。TRAE 改完，我再照着原来的操作试一遍。 记忆测试和公开部署 我用同一组模拟对话检查了三个地方。先在管理记忆里确认它记住了什么，再开一段空白对话，问一个没把答案写在问题里的问题。最后从日历点回原来的聊天，看看能不能找到那段原话。 本地一直是自己用，准备把网站发给别人试，才需要考虑访客之间怎么区分。后来我让 TRAE 把每位访客的宠物、聊天记录、记忆和免费额度分开，再通过一键部署更新网站。现在打开链接就可以先试聊。",
+    "excerpt": "1.个人介绍 我是首都师范大学人工智能专业的硕士研究生，平时主要做多模态情感计算和大模型应用。我对全栈开发和 AI 智能体都很感兴趣。我从小就喜欢琢磨，一件大家习惯了的事，换个做法会不会更方便。本科开始学编程以后，有了想法就喜欢自己写出来试试。用 Vibe Coding 做项目也有一年多了，前端页面、后端服务和模型接入我都喜欢自己上手。之前我参与过心理辅助咨询与情绪分析系统的开发，主要负责大模型对话和语音模块。我还做过一个帮人查论文、读论文的研究助手，叫“学术鸮”。其中的论文检索部分参加了“华为杯”第八届中国研究生人工智能创新大赛，拿到了全国三等奖。 为什么做朵朵屋 最近我和女朋友都快毕业了，论文、实验、找工作，哪一件都得花时间。…",
+    "title": "朵朵屋-AI 宠物陪伴网站",
+    "postUrl": "https://forum.trae.cn/t/topic/617050"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/b/f/4bf0e2c958808e577d47ab9f356ea3d56bcef207.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/b/f/4bf0e2c958808e577d47ab9f356ea3d56bcef207_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/1/8/918a6d51c1d02b8c250f3519abb7a06218cd893e.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/1/8/918a6d51c1d02b8c250f3519abb7a06218cd893e_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/9/0/e9059e592ddf2b4646d4aacbef5eb1316614c803.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/9/0/e9059e592ddf2b4646d4aacbef5eb1316614c803_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/3/d/53d8845a12fbd6f4d914c2c8bf8572708e47cdb3.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/3/d/53d8845a12fbd6f4d914c2c8bf8572708e47cdb3_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/2/4/c24bd22ab2c02e83b13f60ae8a39d833334f9fee.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/2/4/c24bd22ab2c02e83b13f60ae8a39d833334f9fee_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/2/0/f202fc8bdceb13bc284d55b7116d6eae9831b2b1.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/2/0/f202fc8bdceb13bc284d55b7116d6eae9831b2b1_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/7/f/f7fafbb4ef56ca6d861704f20e2303d8d0de0698.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/7/f/f7fafbb4ef56ca6d861704f20e2303d8d0de0698_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/6/2/c62da64ba3f0ac05e3a57f854e53f39bb251cc98.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/6/2/c62da64ba3f0ac05e3a57f854e53f39bb251cc98_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/e/0/9e057a37efeb930b8306fb527bfa991fbd68b9d7.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/e/0/9e057a37efeb930b8306fb527bfa991fbd68b9d7_2_690x448.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/d/5/3d5a151b908a26b5b3e419a26e7b9e1a6d822990.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/d/5/3d5a151b908a26b5b3e419a26e7b9e1a6d822990_2_689x235.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/d/1/5d1d41ecb1ec161c0f523817238f21ba55ec6d78.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/d/1/5d1d41ecb1ec161c0f523817238f21ba55ec6d78_2_690x324.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/1/3/913c04b43c842bf5c44c8456b9b478a97b1dfda9.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/1/3/913c04b43c842bf5c44c8456b9b478a97b1dfda9_2_690x154.png",
+      "https://forum.trae.cn/images/emoji/twitter/paw_prints.png?v=15",
+      "https://forum.trae.cn/images/emoji/twitter/artist_palette.png?v=15",
+      "https://forum.trae.cn/images/emoji/twitter/speech_balloon.png?v=15",
+      "https://forum.trae.cn/images/emoji/twitter/date.png?v=15",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/1/b/f1b3290f556ac083e43d6ffb5d15732dd97f5118.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/1/b/f1b3290f556ac083e43d6ffb5d15732dd97f5118_2_594x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/b/6/3b66c1b70499611a98efa9fb3535285f1f3eabd0.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/b/6/3b66c1b70499611a98efa9fb3535285f1f3eabd0_2_624x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/b/e/4bec5f9a8c585d163e35b2644cf66802a36e7e39.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/b/e/4bec5f9a8c585d163e35b2644cf66802a36e7e39_2_609x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/8/3/783a65d808455fa884c69a39d3d002f95c92fc88.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/8/3/783a65d808455fa884c69a39d3d002f95c92fc88_2_608x499.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/0/f/a0f3033c7ad49154ae23fe38cddfeeb92eb1fcb8.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/0/f/a0f3033c7ad49154ae23fe38cddfeeb92eb1fcb8_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/f/9/0f990d2b532903f2634ebe980cbeee95592a6652.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/f/9/0f990d2b532903f2634ebe980cbeee95592a6652_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/1/6/71690fe851533deb6f33b62ca7c4c8b2294d2d26.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/1/6/71690fe851533deb6f33b62ca7c4c8b2294d2d26_2_690x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/f/8/4f8cded84ce0bb82af8f242f48ce4fbca8f93b50.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/f/8/4f8cded84ce0bb82af8f242f48ce4fbca8f93b50_2_689x281.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/a/6/5a66074a77a51740c2274724c6cc5182c55abfa1.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/a/6/5a66074a77a51740c2274724c6cc5182c55abfa1_2_690x358.jpeg"
+    ],
+    "videos": [],
+    "experienceLinks": [
+      "https://37rcovyj5ikgnyxcate.traesite.cn/",
+      "https://www.trae.cn/ai-creativity",
+      "https://v.douyin.com/Q9q7pTURWZA/"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617050",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "学习、毕业和求职压力大，睡前有事压着想倾诉；新对话记不住上次聊过的内容，每次要重新介绍",
+  "extraction": {
+    "problem": {
+      "confidence": "medium",
+      "evidence": "她这段时间压力也挺大，有时晚上躺下了还在想白天的事",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:19.522Z"
+    },
+    "audience": {
+      "confidence": "strong",
+      "evidence": "主要给学习、毕业和求职压力比较大的同学用",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:19.522Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "可以自己选一只宠物，给它取名、换装，平时想聊的时候打开网页就行",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:19.522Z"
+    },
+    "technology": {
+      "confidence": "medium",
+      "evidence": "我用 TRAE 开发并部署的 AI 宠物陪伴网站",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:19.522Z"
+    }
+  },
+  "audience": "学习、毕业和求职压力比较大的同学",
+  "interaction": "选一只宠物取名换装，打开网页聊天，可选心情与说话风格；长期记忆跨会话保留，可按日历回顾历史对话",
+  "technology": "TRAE 开发并一键部署的 AI 宠物陪伴网站，浏览器端按访客区分"
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617022,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617022",
+  "sourceUpdatedAt": "2026-12-23T09:55:12.242Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "4247bf382fc435051017c90229ad8694626ba2179ef5f37ceed8a92ae00a8fba",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u1897074127013848",
+  "mediaStatus": {
+    "images": 8,
+    "videos": 1,
+    "experienceLinks": 1,
+    "sourceLinks": 10
+  },
+  "content": {
+    "text": "1.个人介绍 学校+专业：广东轻工职业技术大学，合成生物技术专业。 基础信息：我是一名喜欢探索AI应用的大学生，擅长把生物健康知识和网页开发结合。 标签：尝试用AI做适老化健康科普的工科学生。 开发补充：一次和家里长辈聊天，长辈刷短视频看到五花八门的健康说法，分不清真假，想查慢性病饮食禁忌却点进一堆广告，那一刻我意识到需要一个干净、易懂的健康科普工具。 我的第一个用户是我的奶奶，她之前只能靠刷短视频、打电话问我，碎片信息混杂，很难分辨对错。 如果没有这个网站，她依旧会在短视频里零散看健康内容，容易被不实养生谣言误导。 项目前后投入约 22 小时，迭代 8 个版本，奶奶说：“字大、看得明白，不用到处翻视频了。” 2.产品简介 是什么：这是一个网页端老年人关爱健康科普网站，面向老人提供无广告、通俗化的健康科普与AI健康咨询服务。 面向谁：核心用户是中老年长辈，尤其是独居、不擅长辨别网络健康谣言、希望简单查询慢性病、日常养生知识的老人；场景：在家随手打开浏览器，查询饮食、用药、基础健康常识。 功能： 1. 适老化首页：大字版布局，无繁杂弹窗广告，导航清晰； ​ 2. 健康科普专区：整理慢性病、日常饮食、用药安全等科普内容； ​ 3. AI健康问答助手：用通俗口语回答老人健康疑问，规避专业晦涩术语； ​ 4. 健康小知识卡片，方便快速浏览； 使用路径：打开网站 → 选择科普板块或直接提问 → 阅读文字内容 3261a7f13920c55b99ecf73fcb3260a6 1294×566 49.4 KB 3.体验地址 健康同行智能助手 · AI 健康科普公益平台 4.演示视频【trae大学生大赛投稿】 https://www.bilibili.com/video/BV1vWUrzmEpB/?share_source=copy_web&vd_source=b0f32380bc2acfd0804ee503883e84fd 5.TRAE实践过程 e97e2214fc9804f82bfd19ba43fbcd16 1440×900 82.3 KB 37259bff287a02f0c902ed45f91eea51 1440×900 81.1 KB 53614aeed2966d9b131dc4ac4c0070cf 1440×900 82.5 KB 803077407376848:3b81d1f9eec34de9852b7bbfe72dba01_6b10fe169c3b18c9f5a7bbe4.6b10fe169c3b18c9f5a7bbe9.6b10fe169c3b18c9f5a7bbe8:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/3 13:28:54) 803077407376848:eba4c903f74f4c71b1df6a2799596fa8_6b10fe169c3b18c9f5a7bbe4.6b1105249c3b18c9f5a7bd7d.6b1105249c3b18c9f5a7bd7c:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/3 13:59:00) 803077407376848:e68c3c0617424c52bf7dfc41c1666156_6b10fe169c3b18c9f5a7bbe4.6b20bed70dba59b4efa63fb1.6b20bed70dba59b4efa63fb0:TraeWork CN.3.4.42.no_sid.no_ppe.T(2026/12/15 12:15:19)",
+    "excerpt": "1.个人介绍 学校+专业：广东轻工职业技术大学，合成生物技术专业。 基础信息：我是一名喜欢探索AI应用的大学生，擅长把生物健康知识和网页开发结合。 标签：尝试用AI做适老化健康科普的工科学生。 开发补充：一次和家里长辈聊天，长辈刷短视频看到五花八门的健康说法，分不清真假，想查慢性病饮食禁忌却点进一堆广告，那一刻我意识到需要一个干净、易懂的健康科普工具。 我的第一个用户是我的奶奶，她之前只能靠刷短视频、打电话问我，碎片信息混杂，很难分辨对错。 如果没有这个网站，她依旧会在短视频里零散看健康内容，容易被不实养生谣言误导。 项目前后投入约 22 小时，迭代 8 个版本，奶奶说：“字大、看得明白，不用到处翻视频了。” 2.产品简介 是什么…",
+    "title": "健康同行智能助手（AI 公益健康服务网站）",
+    "postUrl": "https://forum.trae.cn/t/topic/617022"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/2/8/d2897888dfb873752e4b82f1ecfb6a2af4c5e955.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/2/8/d2897888dfb873752e4b82f1ecfb6a2af4c5e955_2_690x301.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/f/4/ff48a50d93f621bbd3327412334609b6da6b30d0.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/f/4/ff48a50d93f621bbd3327412334609b6da6b30d0_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/8/d/38d253c529c962e57f5add63a6ab198103d468fc.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/8/d/38d253c529c962e57f5add63a6ab198103d468fc_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/a/4/6a45eec04ee6278a85352f8590f399a0940a276b.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/a/4/6a45eec04ee6278a85352f8590f399a0940a276b_2_690x431.png"
+    ],
+    "videos": [
+      "https://www.bilibili.com/video/BV1vWUrzmEpB/?share_source=copy_web&vd_source=b0f32380bc2acfd0804ee503883e84fd"
+    ],
+    "experienceLinks": [
+      "https://37ng4tq3w19i2mczak0.traesite.cn/"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617022",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "长辈刷短视频看到五花八门的健康说法分不清真假，想查慢性病饮食禁忌却点进一堆广告",
+  "extraction": {
+    "problem": {
+      "confidence": "strong",
+      "evidence": "长辈刷短视频看到五花八门的健康说法，分不清真假，想查慢性病饮食禁忌却点进一堆广告",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    },
+    "audience": {
+      "confidence": "strong",
+      "evidence": "核心用户是中老年长辈，尤其是独居、不擅长辨别网络健康谣言、希望简单查询慢性病、日常养生知识的老人",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "打开网站 → 选择科普板块或直接提问 → 阅读文字内容",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    },
+    "technology": {
+      "confidence": "medium",
+      "evidence": "这是一个网页端老年人关爱健康科普网站",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.476Z"
+    }
+  },
+  "audience": "中老年长辈，尤其是独居、不擅长辨别网络健康谣言、想简单查询慢性病与日常养生知识的老人",
+  "interaction": "打开网站 → 选择科普板块或直接提问 → 阅读文字内容",
+  "technology": "网页端老年人关爱健康科普网站，内置 AI 健康问答助手"
+}

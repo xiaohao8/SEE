@@ -1,0 +1,24 @@
+{
+  "sorting": {
+    "count": 59,
+    "seqFirst": "社会公益|安家 · 基于AIGC与Three.js及3D建模的居家适老化设计改造工具",
+    "titleFirst": "《60!》游戏开发项目",
+    "publishedFirst": "《60!》游戏开发项目",
+    "titleDiffers": true,
+    "publishedDiffers": true
+  },
+  "experience": {
+    "count": "符合筛选 7 / 59 站",
+    "visible": 7,
+    "note": "体验入口依据已加载档案判定：59/59 站已加载，其余记为未判定，不编造"
+  },
+  "hidden": {
+    "selected": "已选 2 / 3 站",
+    "warn": "已选 2 站不在当前筛选，仍保留参与对照 移除这些已选",
+    "pickerCount": 0,
+    "emptyState": true
+  },
+  "downloads": [
+    "see-correction-616505-update.json"
+  ]
+}

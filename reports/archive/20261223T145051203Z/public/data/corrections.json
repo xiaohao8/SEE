@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "kind": "see-corrections-registry",
+  "publishedAt": "2026-12-23T13:45:56.712Z",
+  "contact": {
+    "configured": false,
+    "url": null,
+    "email": null,
+    "note": "公开纠错入口尚未配置；当前页面只能下载请求 JSON，不能声称请求已提交。"
+  },
+  "policy": {
+    "requestTypes": ["correction", "update", "removal"],
+    "requiredFields": ["topicId", "requestType", "claim", "evidenceUrl"],
+    "handling": "请求需要由维护者人工核验；未配置公开联系地址前，不产生自动处理状态。"
+  },
+  "entries": []
+}

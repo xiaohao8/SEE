@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617045,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617045",
+  "sourceUpdatedAt": "2026-12-23T11:14:32.930Z",
+  "collectedAt": "2026-12-23T14:46:43.262Z",
+  "contentHash": "cd6abfa5a5192cb41f06375fd90ef8454aec9322badccff1f0cb2845ef61f8a2",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": null,
+  "mediaStatus": {
+    "images": 9,
+    "videos": 1,
+    "experienceLinks": 2,
+    "sourceLinks": 19
+  },
+  "content": {
+    "text": "TRAE 官方中文社区 校园生活｜「攻略路线」—— 把小红书攻略一键变成能走的路 TRAE 大学生创造力大赛专区 校园生活 u3326502498998488 2026 年12 月 23 日 11:14 1 1. 个人介绍 讨厌红楼梦，福州大学信管，25级。 我是一名信管的大学生，平时爱在小红书收藏探店和旅游攻略，但真出门时，要从攻略里一个个扒地点、再手动查地图规划路线，特别费劲。于是我想：能不能上传攻略截图，AI 直接帮我识别所有地点，一键生成一条能走的路？这就是「攻略路线」的起点。 2. 产品简介 - 是什么：一个 Web 工具，把小红书探店/旅游攻略截图，自动识别成地点清单，在高德地图上生成一条按顺序串联的路线，并附 AI 行程单，可直接分享给朋友。 - 面向谁：爱收藏攻略、但懒得自己规划路线的大学生和年轻出游人群。 - 功能： 1. 上传多张攻略截图 → 多模态大模型直接看图，自动提取地点（OCR 兜底） 2. 地点定位 + 手动纠正（候选 POI 列表） 3. 起点/终点/途经点自由排序、增删，多日行程拆分 4. 一键生成高德路线（内嵌地图）+ 分享链接 5. 预计用时（步行/骑行/驾车逐段精算） 6. AI 行程单（每天时间轴 + 停留时长 + 标签 + 人均消费） 7. 账号系统：注册登录、行程云端保存、分享给他人、转存到自己的账号 - 核心创新点：不是简单 OCR 文字识别，而是用多模态视觉大模型直接\"看懂\"攻略截图（文字 + 配图 + 排版），错别字自动纠正、漏识别更少。 3. 体验地址 - 一键部署公开体验链接（HTML 交互原型）： https://gonglue-route.traesite.cn - 完整 Flask 版源码： https://github.com/oceansea1/map_tool 4. 演示视频 5. TRAE 实践过程 本项目从 0 到 1 全程由 TRAE 对话驱动完成：需求 → 截图识别（OCR → 多模态升级）→ 定位 → 路线 → 行程单 → 账号系统 → 部署，每一步都通过 TRAE 实现。 - 开发关键步骤截图（≥3 张）： 1.识别/定位功能 image 969×720 45 KB 2.路线生成 + 预计用时 image 968×799 67.4 KB 3：账号系统 + 一键部署 image 968×746 80.8 KB - 关键任务 Session ID（≥3 个）： 1. 6b1d6a250efe748b1df1f4e8 2. 6b1a52b5267c126c80fc1346 3. 6b1ab976267c126c80fc1557 1 个赞 首页 类别 准则 由 Discourse 提供技术支持，启用 JavaScript 以获得最佳体验",
+    "excerpt": "TRAE 官方中文社区 校园生活｜「攻略路线」—— 把小红书攻略一键变成能走的路 TRAE 大学生创造力大赛专区 校园生活 u3326502498998488 2026 年12 月 23 日 11:14 1 1. 个人介绍 讨厌红楼梦，福州大学信管，25级。 我是一名信管的大学生，平时爱在小红书收藏探店和旅游攻略，但真出门时，要从攻略里一个个扒地点、再手动查地图规划路线，特别费劲。于是我想：能不能上传攻略截图，AI 直接帮我识别所有地点，一键生成一条能走的路？这就是「攻略路线」的起点。 2. 产品简介 - 是什么：一个 Web 工具，把小红书探店/旅游攻略截图，自动识别成地点清单，在高德地图上生成一条按顺序串联的路线，并附 AI…",
+    "title": "校园生活｜「攻略路线」—— 把小红书攻略一键变成能走的路"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/1X/d9765b8b97a534fd27692b53d6a606609b015051_2_32x32.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/1X/d9765b8b97a534fd27692b53d6a606609b015051_2_180x180.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/8/c/d8c2dbad0e0db1317d3a7150836263c0c368c08e.webp",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/d/d/2ddb55fe801b6c3989b8180faa1854433cf9f180.webp",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/e/a/0ea98474863d3978945ce0b41633193e2c789780.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/8/a/98ae51f244356bbd664e41ac92f8fadac959964c.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/8/c/d8c2dbad0e0db1317d3a7150836263c0c368c08e_2_672x500.webp",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/d/d/2ddb55fe801b6c3989b8180faa1854433cf9f180_2_605x500.webp",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/e/a/0ea98474863d3978945ce0b41633193e2c789780_2_648x500.jpeg"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/3/d/f3d95cc144070175b2681b17029b554dcf32ed11.mp4"
+    ],
+    "experienceLinks": [
+      "https://gonglue-route.traesite.cn",
+      "https://github.com/oceansea1/map_tool"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617045",
+    "collectedAt": "2026-12-23T14:46:43.262Z",
+    "method": "public-html"
+  }
+}

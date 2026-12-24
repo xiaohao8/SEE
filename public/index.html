@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0E14">
+
+  <meta name="description" content="SEE 是一座诚实的公开作品群岛：收录可回源的公开作品，保留快照、巡检和证据边界。">
+  <meta property="og:title" content="SEE · 诚实的公开作品群岛">
+  <meta property="og:description" content="公开作品群岛：每条记录可回原帖复核，联络关系由共用词算出来。">
+  <!-- siteUrl 为空时 og:image 保留相对路径；siteUrl 非空后由 scripts/lib/site-meta.mjs 拼为绝对地址 -->
+  <meta property="og:image" content="assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SEE · 诚实的公开作品群岛首页">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>SEE · ARCHIPELAGO</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css?v=66424c71">
+  <link rel="stylesheet" href="styles-legibility.css?v=7">
+  <link rel="stylesheet" href="styles-immersive.css?v=5">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./">SEE <span>诚实的公开作品群岛 / ARCHIPELAGO</span></a>
+    <div class="top-actions">
+      <button class="primary-button blindbox-top-btn" data-blindbox="station" type="button">开盲盒</button>
+      <button class="quiet-button" id="jump-intake" type="button">分享作品</button>
+      <button class="quiet-button" id="share-page" type="button">分享当前作品</button>
+      <button class="quiet-button" id="reset-passport" type="button">重置浏览记录</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero hero-archipelago">
+      <div class="hero-copy">
+        <p class="eyebrow">SEE · 公开作品群岛 / PUBLIC SNAPSHOT · <span id="snapshot-day">—</span></p>
+        <h1>让小作品出现，<br><em>让认真做的东西被看见。</em></h1>
+        <p class="hero-lede">你可能觉得自己的作品没人看。这里已经有 <span id="lede-count">100</span> 个和你一样的人，把作品放在了岛上。每条记录都能回到原帖复核：不是排行榜，是一张可以自己加人的地图。</p>
+        <p class="hero-principle">作品可以很小，也值得被看见。</p>
+        <div class="hero-meta">
+          <span id="snapshot-status">公开作品快照 · 正在发现</span>
+          <span id="live-status" class="live-status" role="status" aria-live="polite">正在连接论坛公开主题…</span>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="快照统计">
+        <div><strong id="hero-total">100</strong><span>公开作品 <i data-term-mount="indexed"></i></span></div>
+        <div><strong id="hero-pages">100 / 100</strong><span>公开链接 <i data-term-mount="linkOk"></i></span></div>
+        <div><strong id="hero-connected">0</strong><span>发现记录</span></div>
+        <div class="hero-stamp"><span class="stamp-label">看见作品</span><strong class="stamp-count"><span id="visited-count">0</span></strong><div class="stamp-row" id="passport-stamps" aria-label="已看作品"></div><small>已看作品 · 仅存本机</small></div>
+      </div>
+    </section>
+
+    <section class="snapshot-strip panel" aria-label="快照信息">
+      <div><span>已发布快照</span><strong id="snapshot-generated">读取中…</strong></div>
+      <div><span>扫描范围</span><strong id="snapshot-scope">公开赛区前 4 页 · 100 站</strong></div>
+      <div><span>最近更新</span><strong id="snapshot-checked">读取中…</strong></div>
+      <p id="snapshot-note">页面优先尝试浏览器直接读取论坛公开主题；失败时保留站内快照。</p>
+    </section>
+
+
+    <section class="line-map-panel panel network-panel" aria-labelledby="map-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE ISLANDS / 100 WORKS / INDEXED</p><h2 id="map-title">公开作品群岛</h2></div>
+        <div class="map-view-tabs" role="tablist" aria-label="地图视图"><button class="map-view-button active" data-map-view="orbit" type="button">轨道视图</button><button class="map-view-button" data-map-view="relation" type="button">关系视图</button></div>
+      </div>
+      <p class="section-lede">这里展示近期出现的公开作品。点击节点查看作品详情与原帖来源。</p>
+      <div class="map-context" aria-label="地图图例"><span><i class="legend-dot legend-core"></i>SEE</span><span><i class="legend-dot legend-island"></i>公开作品</span><span><i class="legend-dot legend-visited"></i>已看见</span><span class="map-context-note">点击节点查看作品详情</span></div>
+      <div class="map-track-legend" id="map-track-legend" aria-label="赛道图例"></div>
+      <div class="line-map orbit-islands" id="line-map" role="group" aria-label="SEE 公开作品群岛地图"></div>
+    </section>
+
+    <section class="discovery-panel panel" aria-labelledby="discovery-title">
+      <div class="section-heading"><div><p class="eyebrow">DISCOVERY FLOW / LATEST FOUND</p><h2 id="discovery-title">最近被发现的作品</h2></div><span id="discovery-count">100 站公开收录</span></div>
+      <div id="discovery-feed" class="discovery-feed"></div>
+    </section>
+
+    <section class="intake-panel panel" id="intake-panel" aria-labelledby="intake-heading">
+      <div class="section-heading"><div><p class="eyebrow">SHARE A SMALL WORK</p><h2 id="intake-heading">分享作品链接</h2></div><span id="intake-count">本机 0 条作品</span></div>
+      <p class="intake-lede">作品先在本机出现。点击分享可生成带作品信息的 SEE 链接，别人打开即可看见。</p>
+      <form class="intake-form" id="intake-form" autocomplete="off">
+        <label for="intake-title-input">作品标题<input id="intake-title-input" required maxlength="120" placeholder="作品叫什么"></label>
+        <label for="intake-url">原帖链接<input id="intake-url" type="url" required placeholder="https://forum.trae.cn/t/topic/…"></label>
+        <label for="intake-summary">一句话简介<textarea id="intake-summary" rows="2" maxlength="400" placeholder="简单介绍作品"></textarea></label>
+        <label for="intake-tags">标签<input id="intake-tags" placeholder="顿号或逗号分隔，最多 8 个"></label>
+        <label for="intake-author">作者（可选）<input id="intake-author" maxlength="40" placeholder="昵称或队名"></label>
+        <label for="intake-demo">体验入口（可选）<input id="intake-demo" type="url" placeholder="https://…"></label>
+      <button class="primary-button" id="intake-submit" type="submit">让作品出现</button>
+      <button class="secondary-button intake-share" id="intake-share" type="button">分享最近一条作品</button>
+    </form>
+    <div class="intake-sync">
+      <a class="primary-button" id="intake-forum" href="https://forum.trae.cn/c/45-category/45" target="_blank" rel="noopener noreferrer">去论坛发作品帖 ↗</a>
+      <button class="secondary-button" id="intake-sync" type="button">同步公开赛区</button>
+    </div>
+    <small class="intake-sync-note">参赛作品先发到公开赛区；SEE 再从论坛公开主题同步发现。本机表单只生成分享链接，不会直接改公开快照。</small>
+    <section class="github-panel" aria-labelledby="github-submit-title">
+      <p class="eyebrow">GITHUB SUBMISSIONS</p>
+      <h3 id="github-submit-title">让作品进入公开索引</h3>
+      <p>通过 GitHub 提交后由维护者审核，公开展示前会进入作品索引。</p>
+      <div class="github-actions">
+        <a class="primary-button" href="https://github.com/xiaohao8/SEE/issues/new?template=work.yml&amp;labels=work-submission" target="_blank" rel="noopener noreferrer">提交作品到 GitHub ↗</a>
+        <a class="secondary-button" href="https://github.com/xiaohao8/SEE/issues/new?template=update.yml&amp;labels=work-update" target="_blank" rel="noopener noreferrer">更新作品 / 联系维护者 ↗</a>
+        <button class="secondary-button" id="refresh-github" type="button">刷新 GitHub 作品</button>
+      </div>
+      <p class="github-status" id="github-status" role="status" aria-live="polite">正在读取 GitHub 公开作品索引…</p>
+    </section>
+    <p class="intake-status" id="intake-status" role="status" aria-live="polite" tabindex="-1">还没有分享的作品。</p>
+      <div class="intake-list-head"><strong>本机作品</strong></div>
+      <ul id="intake-list" class="intake-list"></ul>
+    </section>
+
+    <section class="ride-grid">
+
+      <aside class="side-column">
+        <section class="panel work-discovery-panel">
+          <p class="eyebrow">WORK DISCOVERY</p><h2>作品发现</h2>
+          <p class="work-discovery-copy">不排序、不评分，先让作品出现。浏览器会尝试读取论坛公开主题，页面快照作为备用。</p>
+          <button class="primary-button full" id="refresh-live" type="button">刷新公开作品</button>
+          <button class="secondary-button full" id="share-current-work" type="button">分享当前作品</button>
+          <button class="secondary-button full" id="source-button-side" type="button">打开当前原帖</button>
+        </section>
+        <section class="panel github-panel" aria-labelledby="github-side-title">
+          <p class="eyebrow">OPEN ON GITHUB</p><h2 id="github-side-title">提交与更新</h2>
+          <p>作品提交后由维护者审核，公开展示前会进入作品索引。</p>
+          <div class="github-actions github-actions-stack">
+            <a class="primary-button full" href="https://github.com/xiaohao8/SEE/issues/new?template=work.yml&amp;labels=work-submission" target="_blank" rel="noopener noreferrer">提交作品到 GitHub ↗</a>
+            <a class="secondary-button full" href="https://github.com/xiaohao8/SEE/issues/new?template=update.yml&amp;labels=work-update" target="_blank" rel="noopener noreferrer">更新作品 / 联系维护者 ↗</a>
+          </div>
+          <p class="github-status" aria-hidden="true">GitHub 公开索引随页面后台更新</p>
+        </section>
+        <section class="panel mode-panel">
+          <p class="eyebrow">A SMALL WORK TO SEE</p><h2>随手发现</h2>
+          <button class="primary-button full" data-blindbox="station" type="button">随机抽一件作品</button>
+          <p class="blindbox-note">不按热度排序，抽到谁就看谁；抽过的本轮不会重复。</p>
+        </section>
+      </aside>
+    </section>
+
+    <section class="panel blindbox-direct-panel" id="blindbox-panel" aria-labelledby="blindbox-title">
+      <div class="section-heading"><div><p class="eyebrow">OPEN A RANDOM ISLAND</p><h2 id="blindbox-title">不知道看什么？交给盲盒</h2></div><span class="blindbox-progress" id="blindbox-progress">本轮 0 / 100</span></div>
+      <p class="compare-lede">从 100 件公开作品里随机落一件，抽过的先不重复；这一轮抽完会自动重洗，重新来过。</p>
+      <div class="blindbox-result" id="blindbox-result" role="status" aria-live="polite">
+        <p class="blindbox-placeholder">还没开盒——按下面「开一盒」，让随机替你挑一件。</p>
+      </div>
+      <div class="blindbox-actions">
+        <button class="primary-button" id="blindbox-draw" data-blindbox="station" type="button">开一盒</button>
+        <button class="secondary-button" id="blindbox-ticket" type="button" disabled>在观察舱里看</button>
+        <a class="secondary-button" id="blindbox-source" hidden target="_blank" rel="noopener noreferrer">打开原帖 ↗</a>
+        <button class="secondary-button" id="blindbox-reset" type="button">重开一轮</button>
+      </div>
+    </section>
+
+
+
+
+    <section class="pool-footer"><span>公开作品索引 · 让小作品出现、被看见</span><span>作品详情可回到原帖核实</span><a href="https://forum.trae.cn/c/45-category/45">浏览论坛公开作品 ↗</a></section>
+
+    <div id="legacy-dom-compat" hidden aria-hidden="true">
+      <div id="diff-time"></div><div id="diff-summary"></div><div id="diff-note"></div>
+      <div id="data-screen"></div><div id="track-bars"></div><div id="check-bars"></div><div id="connection-donut"><b></b></div><div id="connection-copy"></div><div id="refresh-time"></div>
+      <div id="correction-panel" class="correction-panel"><div id="correction-count"></div><div id="correction-status"></div></div><select id="correction-topic"></select><select id="correction-type"></select><textarea id="correction-claim"></textarea><input id="correction-evidence"><textarea id="correction-note"></textarea><button id="export-correction"></button>
+      <div id="term-list"></div><div id="route-list"></div><div id="direct-source-link"></div>
+      <div id="compare-count"></div><div id="compare-meta"></div><div id="compare-output"></div><div id="compare-picker"></div><div id="compare-tools"></div>
+      <input id="intake-import"><div id="intake-preview"></div>
+    </div>
+  </main>
+
+  <!-- 作品观察舱：body 直下，不能放回 section 或 main.shell（前者让 fixed 抽屉渲染到屏幕外，后者被层叠上下文困住被胶囊坞盖住） -->
+  <article class="ticket-wrap" id="ticket-drawer" role="dialog" aria-modal="true" aria-labelledby="ticket-title" aria-hidden="true" inert>
+    <button class="ticket-drawer-close" id="ticket-drawer-close" type="button" aria-label="关闭作品详情">关闭 ×</button>
+    <div class="ticket" id="ticket" tabindex="0">
+      <div class="ticket-front">
+        <div class="ticket-topline"><span>作品详情</span><span id="ticket-seq">作品 00</span></div>
+        <div class="ticket-route"><div><small>作品详情</small><h2 id="ticket-title">社会公益｜安家 · 居家适老化设计改造工具</h2></div></div>
+        <p id="ticket-summary"></p>
+        <p id="ticket-author" class="ticket-author"></p>
+        <div class="ticket-footer"><span id="ticket-track"></span><span id="ticket-status">公开收录</span></div>
+        <small class="ticket-hint-line">点击查看作品详情</small>
+      </div>
+      <div class="ticket-back">
+        <div class="ticket-topline"><span>作品详情</span><span id="back-id">公开作品</span></div>
+        <h3>原帖来源与发现相近作品</h3>
+        <div id="ticket-reason" class="ticket-reason">原帖来源与作品发现信息。</div>
+        <div id="ticket-relations" class="ticket-relations" aria-live="polite"></div>
+        <div class="archive-list"><div><span>官方赛道</span><strong id="ticket-track-official"></strong></div><div><span>解决的问题</span><strong id="ticket-problem"></strong></div><div><span>面向对象</span><strong id="ticket-audience"></strong></div><div><span>交互形态</span><strong id="ticket-interaction"></strong></div><div><span>使用门槛</span><strong id="ticket-barrier"></strong></div><div><span>技术与部署</span><strong id="ticket-technology"></strong></div><div><span>功能边界</span><strong id="ticket-boundary"></strong></div><div><span>收录状态</span><strong id="ticket-status-detail">公开收录</strong></div><div><span>可达性巡检</span><strong id="ticket-check">未巡检</strong></div><div><span>上次检查</span><strong id="ticket-checked">尚未检查</strong></div><div><span>标签</span><strong id="ticket-tags"></strong></div></div><div class="profile-detail"><span>原帖详情</span><p id="profile-excerpt"></p><div id="profile-media" class="profile-media"></div><div id="profile-links" class="profile-links"></div></div>
+        <small>点一下回到正面</small>
+      </div>
+    </div>
+    <p class="ticket-keep">它会一直在这儿，你随时可以回来。</p>
+    <div class="ticket-actions">
+      <button class="primary-button" id="ride-button" type="button">打开体验</button>
+      <button class="secondary-button" id="ticket-source-button" type="button">打开原帖</button>
+    </div>
+    <p class="hint" id="action-hint" role="status">作品体验入口与原帖来源。</p>
+  </article>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data/stations-inline.js"></script>
+
+  <script src="data/diff-inline.js"></script>
+
+  <script type="module" src="app.js?v=fe6483b9"></script>
+  <script type="module" src="motion.js?v=5"></script>
+</body>
+</html>
+

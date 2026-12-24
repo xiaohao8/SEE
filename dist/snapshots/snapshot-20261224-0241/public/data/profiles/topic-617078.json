@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617078,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617078",
+  "sourceUpdatedAt": "2026-12-23T11:27:31.015Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "59db701c426251431a0674c042a33190c4506f8b86e7fe29efc6d305e15fe322",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u3665127442486586",
+  "mediaStatus": {
+    "images": 27,
+    "videos": 0,
+    "experienceLinks": 1,
+    "sourceLinks": 28
+  },
+  "content": {
+    "text": "个人介绍 大家好，我是 范炜彬 ，福州大学软件工程专业的大一学生，班级宣传委员。 学校+专业 ：福州大学 · 软件工程（2026级本科） 创作灵感 ：刚进入大学，我和身边的同学一样，开始关注实习和未来的求职。聊得多了会发现，大家真正焦虑的不是「没有岗位」，而是 面对一个岗位，不知道它到底适不适合自己、自己还差什么、接下来该先补什么 。招聘信息里写满了要求，却很少有人把它翻译成一份属于我自己的行动清单。于是我想做一个工具，帮大家把岗位和要求「看透一点」，再做决定。 我擅长什么 ：平时喜欢折腾前端和 AI 工具，愿意把一个想法从原型做成真正能用的产品。这次比赛也是我第一次完整地用 TRAE 从 0 到 1 做出并上线一个 Web 应用。 开放补充 ： 我意识到这件事需要有人做，是在和同学一起翻招聘软件的时候：岗位很多，但看完只剩下焦虑，还是不知道该投哪个、先补什么。 职镜的第一个用户就是我自己，以及身边的同班同学。以前我们只能凭感觉海投，或者把岗位要求一条条抄下来和自己的能力对照，既费时间也不直观。 如果没有职镜，我们今天大概还是继续「凭感觉投」：看到一个岗位，翻两遍要求，犹豫一下，然后关掉。 这次作品在 TRAE 里经历了 3 轮连续迭代 + 1 次自检修复 ，从 21 个文件的首版，做到岗位对比、AI 决策报告、求职作战室和可编辑画像，最终通过 TRAE 一键部署上线。 产品简介 是什么 ：职镜 JobLens 是一款面向大学生的 求职决策助手 Web 应用 ，围绕「看岗位 → 算匹配 → 给建议 → 做对比 → 管进度」形成完整闭环，回答三个问题： 这个岗位值不值得投？我还差什么？下一步怎么准备？ 面向谁 ：正在找实习、准备秋招/春招的在校大学生；尤其是不知道自己的能力与岗位差距、面对多个岗位难以取舍、投递过程缺乏管理的同学。 核心功能与使用路径 ： 动态首页 ：渐变光斑、旋转轨道与悬浮小图标组成第一眼界面；搜索框支持热门搜索词与关键词建议，输入目标岗位即可实时匹配。 岗位库 ：内置 5000 条模拟岗位数据（岗位名、公司、城市、薪资、学历要求、五维能力要求），支持城市、学历、匹配度筛选，卡片按匹配度排序，并用薄荷绿标出命中优势、橙色标出能力缺口。 五维匹配报告 ：从视觉审美、交互体验、技术实现、用户研究、表达复盘五个维度，逐项对标岗位门槛，一眼看清自己站在哪里。 AI 决策建议与一键决策报告 ：根据用户画像与岗位要求自动生成 3 条可执行建议，并生成包含匹配结论、优势项、缺口、建议与投递行动清单的完整报告，支持一键复制文本或下载 .txt 文件。 多岗位并排对比 ：最多选择 3 个岗位，并排比较薪资、学历与五维要求，用条形图与雷达图高亮差异与最优项，并结合用户画像给出「更推荐哪一个」的结论和理由。 可编辑个人画像 ：点击「我的画像」，可修改姓名、学校届别、目标岗位与五维能力自评；保存后全站匹配分、排序、报告与对比结论实时联动，并持久化在浏览器本地。 求职作战室（我的） ：投递看板按「收藏 / 已投递 / 面试中 / Offer」管理岗位并记录阶段时间；四段渐变投递漏斗、能力短板排行、按短板自动生成的每周行动清单，以及本地数据导出 / 导入备份。 体验细节 ：蓝紫主色搭配青、薄荷、珊瑚、琥珀点缀；圆角卡片、微动效、页面过渡、快捷键「/」聚焦搜索、Esc 关闭弹窗、移动端底部 Tab 适配。 产品截图 ： 职镜 JobLens 动态首页 1440×1000 142 KB 岗位库：按匹配度排序，薄荷绿命中、橙色缺口 1440×1000 217 KB 五维匹配报告与 AI 决策建议 1440×1000 145 KB 一键生成 AI 决策报告，可复制或下载 1440×1000 107 KB 多岗位并排对比：雷达图、薪资学历对比与画像推荐结论 1440×1000 142 KB 我的 · 求职作战室：投递漏斗、能力短板与每周行动清单 1440×1000 126 KB 体验地址 在线体验（TRAE 一键部署 · 所有人可见 · 公开访问） ： 37rhszf9jdcvg7hcdgy.traesite.cn 职镜 JobLens · 把岗位看透一点 职镜 JobLens · 面向大学生的求职决策助手：输入岗位关键词，看清五维能力匹配、命中优势与能力缺口。 无需注册或登录，打开即可体验；所有数据保存在浏览器本地，可在「我的 → 数据与备份」中导出、导入或重置。 演示视频 《职镜 JobLens 产品演示视频》（约 2 分 04 秒，1280×720，含中文旁白与章节字幕）： 职镜JobLens_演示视频|video 视频完整演示了：动态首页与岗位搜索 → 岗位库匹配度排序 → 五维匹配报告 → AI 决策建议与一键决策报告 → 多岗位对比 → 可编辑个人画像 → 求职作战室（投递看板、每周行动清单、数据备份）的完整流程。 TRAE 实践过程 整个作品在赛事期间由 TRAE 从 0 到 1 开发完成，共经历 3 个关键任务 + 1 次自检修复部署。 ① 从 0 到 1 生成首版（任务 1） 我用一段完整需求描述了产品定位、页面结构、数据模型与视觉风格。TRAE 从空目录开始生成 21 个文件（Vite + React 单前端项目，包含 5000 条模拟岗位数据、匹配算法、五个页面与组件库），自动安装依赖、启动 dev server，并用浏览器自检了搜索、岗位库、详情页、收藏、我的页、筛选面板与 390px 移动端适配。 在 TRAE 输入第一轮需求，TRAE 从 0 到 1 生成首版 1365×824 54.1 KB TRAE 自动运行项目并用浏览器自检首版功能 1365×824 71.1 KB ② 岗位对比 + AI 决策报告（任务 2） 第二轮迭代要求保持原有视觉风格，新增岗位对比页（最多 3 个岗位、条形/雷达对比、最优项高亮、画像推荐结论）、详情页 AI 决策建议、一键决策报告弹窗与复制/下载能力。TRAE 修改 13 个文件、新增 2 个组件，并在浏览器中实测了「勾选 3 个岗位 → 对比页 → 决策报告 → 复制文本」。 第二轮迭代：TRAE 正在编写岗位对比与决策报告 1365×824 72.9 KB ③ 画像可编辑 + 求职作战室（任务 3） 第三轮迭代把「我的」页升级为求职作战室：投递看板阶段流转、能力短板排行、每周行动清单、数据导入导出；同时新增画像编辑抽屉，让五维能力自评变化实时联动全站匹配度。TRAE 完成了 6 个新文件、27 个文件修改，并完成浏览器实测：改画像 → 首页匹配分变化 → 收藏/投递 → 看板标记约面 → 勾选行动项 → 导出数据。 第三轮迭代完成总结与浏览器实测结果 1365×824 102 KB ④ 自检修复与重新部署 我在体验时发现：全局 .page 的 pageIn 动画带有 transform 且 fill: both，会让使用 position: fixed 的决策报告弹窗被偏移到页面下方。我把动画改为纯透明度过渡后，让 TRAE 重新执行构建并重新部署；线上新版本已确认包含修复后的 CSS。 修复弹窗定位后重新构建并重新部署成功，所有人可见 1365×824 145 KB 关键任务对话 Session ID （共 3 个）： 6b2b9f123e2bd86b4921435c —— 任务 1：从 0 到 1 生成职镜首版 6b2ba29f3e2bd86b49214448 —— 任务 2：岗位对比 + AI 决策建议与决策报告 6b2ba58b3e2bd86b49214574 —— 任务 3：可编辑画像 + 求职作战室 + 一键部署 踩坑与心得 ： 一次给清核心需求 + 视觉风格 + 验收方式，TRAE 的首版完成度会高很多；迭代时明确「不要破坏已有功能」，返工更少。 AI 自己生成的页面，最好还是人工走一遍真实流程：弹窗定位这个 bug 就是我在体验时发现的，修复后重新构建部署即可。 把匹配算法、数据、UI 分层拆成独立文件后，后续加对比页、画像、作战室都很顺。 职镜 JobLens，把岗位看透一点，再做决定。 欢迎各位评审和同学体验并提出建议！",
+    "excerpt": "个人介绍 大家好，我是 范炜彬 ，福州大学软件工程专业的大一学生，班级宣传委员。 学校+专业 ：福州大学 · 软件工程（2026级本科） 创作灵感 ：刚进入大学，我和身边的同学一样，开始关注实习和未来的求职。聊得多了会发现，大家真正焦虑的不是「没有岗位」，而是 面对一个岗位，不知道它到底适不适合自己、自己还差什么、接下来该先补什么 。招聘信息里写满了要求，却很少有人把它翻译成一份属于我自己的行动清单。于是我想做一个工具，帮大家把岗位和要求「看透一点」，再做决定。 我擅长什么 ：平时喜欢折腾前端和 AI 工具，愿意把一个想法从原型做成真正能用的产品。这次比赛也是我第一次完整地用 TRAE 从 0 到 1 做出并上线一个 Web 应用…",
+    "title": "校园生活｜职镜 JobLens——大学生求职决策助手，把岗位看透一点",
+    "postUrl": "https://forum.trae.cn/t/topic/617078"
+  },
+  "media": {
+    "images": [
+      "https://forum.trae.cn/images/emoji/twitter/waving_hand.png?v=15",
+      "https://forum.trae.cn/images/emoji/twitter/bullseye.png?v=15",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/2/9/c293eb68640001cf2e9d6c05024a33011adcdf05.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/2/9/c293eb68640001cf2e9d6c05024a33011adcdf05_2_690x479.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/7/6/876ca0c396b2548921095c855109d4b255474429.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/7/6/876ca0c396b2548921095c855109d4b255474429_2_690x479.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/0/7/107f92986b3b1183271fccf21b46fdec0d4f937a.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/0/7/107f92986b3b1183271fccf21b46fdec0d4f937a_2_690x479.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/e/0/3e0b510c42264848396a13824b042e4bebf60485.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/e/0/3e0b510c42264848396a13824b042e4bebf60485_2_690x479.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/8/5/985ce65fd5bce4355792dd00041c2dda4fc53a7c.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/8/5/985ce65fd5bce4355792dd00041c2dda4fc53a7c_2_690x479.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/5/c/b5c8d77e4c7edf1c2573f43ed765e423c9d4307f.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/5/c/b5c8d77e4c7edf1c2573f43ed765e423c9d4307f_2_690x479.jpeg",
+      "https://forum.trae.cn/images/emoji/twitter/link.png?v=15",
+      "https://forum.trae.cn/images/emoji/twitter/clapper_board.png?v=15",
+      "https://forum.trae.cn/images/emoji/twitter/hammer_and_wrench.png?v=15",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/3/2/f32f3a829944957faecc06e22ee65a15732710d2.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/3/2/f32f3a829944957faecc06e22ee65a15732710d2_2_690x416.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/b/6/cb69843fdb524efba602ecd3130a59e5a045154e.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/b/6/cb69843fdb524efba602ecd3130a59e5a045154e_2_690x416.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/3/5/635cae715dcace9c14d028f67564f647d160ce89.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/3/5/635cae715dcace9c14d028f67564f647d160ce89_2_690x416.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/f/2/bf2c60e05430d2514fe62b65a45ddb5ce4a4cc5c.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/f/2/bf2c60e05430d2514fe62b65a45ddb5ce4a4cc5c_2_690x416.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/f/8/df89a9330f74a610f2eded650ed6a892d317a387.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/f/8/df89a9330f74a610f2eded650ed6a892d317a387_2_690x416.png"
+    ],
+    "videos": [],
+    "experienceLinks": [
+      "https://37rhszf9jdcvg7hcdgy.traesite.cn/"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617078",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "凭感觉海投或逐条抄岗位要求对照能力，费时不直观，也看不出岗位适不适合自己、还差什么、先补什么",
+  "extraction": {
+    "problem": {
+      "confidence": "strong",
+      "evidence": "以前我们只能凭感觉海投，或者把岗位要求一条条抄下来和自己的能力对照，既费时间也不直观。",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:19.522Z"
+    },
+    "audience": {
+      "confidence": "strong",
+      "evidence": "正在找实习、准备秋招/春招的在校大学生",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:19.522Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "围绕「看岗位 → 算匹配 → 给建议 → 做对比 → 管进度」形成完整闭环",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:19.522Z"
+    },
+    "technology": {
+      "confidence": "strong",
+      "evidence": "Vite + React 单前端项目",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:19.522Z"
+    }
+  },
+  "audience": "正在找实习、准备秋招/春招的在校大学生",
+  "interaction": "看岗位→算匹配→给建议→做对比→管进度，形成求职决策闭环",
+  "technology": "Vite + React 单前端 Web 应用，TRAE 一键部署上线，数据存浏览器本地"
+}

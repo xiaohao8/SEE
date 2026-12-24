@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "topicId": 614667,
+  "sourceUrl": "https://forum.trae.cn/t/topic/614667",
+  "sourceUpdatedAt": "2026-12-23T13:51:51.071Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "c0936b9a31d8fe16290a2dfecb5c5018dbe556a4dcc52752bda3c6d11e3129a8",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "默默想念蓝紫海",
+  "mediaStatus": {
+    "images": 34,
+    "videos": 1,
+    "experienceLinks": 3,
+    "sourceLinks": 39
+  },
+  "content": {
+    "text": "点这里，直接挑战第三关「报告验收」 两份实验报告，贴了同一张波形图。 150 Hz 的干扰，要求至少压低 30 dB，图上压低了 53.33 dB 。 130 Hz 的有用信号，最多允许损失 1 dB，图上只损失了 0.385 dB 。 两个数都合格。可这张图只截了 0.2 秒 。 要是验收整次实验，你会签字吗？ 可以先进去选一次，点「锁定首答」，再展开共同片段，把蓝框往左拖到头。想自己试的，先别往下看，视频里有剧透。 66 秒原声演示。想看白瓷示波器，从 00:06 开始。想看普中 51 开发板和两台手机的实测，直接拖到 00:48。 我把选框往左挪了 0.1 秒 53.33 dB 掉到了 18.16 dB。 信号没换，滤波器也没动。原图从 9.800 秒开始截，刚好漏掉了干扰冒出来、滤波器还没来得及把它压下去的那一小段。 同一段仿真波形，200 毫秒选框在 101 个位置的测量结果 1440×960 49.1 KB 两份记录有 0.3 秒完全一样。那看到 18.16 dB，就该把两份报告都打回去吗？ 点「打开两份原件」，从干扰出现一直量到它结束，答案就分开了。 按整次干扰验收 干扰衰减 ≥ 30 dB 目标损失 ≤ 1 dB 结论 短记录，持续 0.3 秒 21.68 dB 0.37 dB 不通过 长记录，持续 1 秒 32.14 dB 0.38 dB 通过 再把验收要求改几个字， 任意连续 0.2 秒都得达标 。 刚才能签的长记录，这下也签不了了。1 秒里能放下这个选框的位置有 801 个，开头连续 35 个都没过。相邻两窗有 199 个点相同，所以这也不能算成 35 次故障。 我找了位同学试用，告诉对方第三关在哪儿，没教怎么做。过了一会儿，手机上收到一张截图。图里展开了第一次选「判整次失败」的记录，下面跟着一句话。 居然还能这样啊，难怪自己实验有时候找不到理由 同学同意公开的匿名截图在评论区 。我做「保留首答」的时候，就希望做完题还能回头看看，当时自己到底信了哪张图。 1. 个人介绍 我是广州应用科技学院 2024 级电子信息工程专业的本科生。最早想用这个网站的人就是我自己。 上《通信原理》实验五，我把 1 kHz 和 3 kHz 的信号叠在一起，采样率从 9 kHz 降到 5 kHz，原来在 3 kHz 的峰跑到了 2 kHz。 02-实验五真实示波器照片 1920×579 297 KB 当时拍下的实验台。左边用 9 kHz 采样，右边用 5 kHz。黄色是输入，蓝色是恢复输出。 等我回去写报告，盯着照片突然想到，如果送进去的本来就是 2 kHz，光凭右边这张图，我怎么知道？ 那时候特别想回实验室再拧一下旋钮。后来我把这道题做进了「课堂复现」。把采样率从 5 kHz 拉回 9 kHz，就能看到原本穿过同一组采样点的两条曲线，在哪儿分开了。 “说是诊断，后面就变成做实验了。”这是《通信原理》老师看完早期版本给我的反馈。老师还建议把滤波前后的差别量出来，让几种算法在同一段数据上比。 03-三位任课老师真实反馈 1920×994 357 KB 现在，手里有数据就进「分析信号」，想跟着做一遍就进「信号实验」。第一次接触可以选「刚接触，带我做」。遇到生词，点旁边的问号。手机上点一下波形，手松开，读数还在。 2. 产品简介 ScopeDoctor 示波诊室是我做的一个网页信号实验台。 不用装软件，也不用登录。可以直接玩示例，也可以拿自己的 CSV、麦克风或串口数据来试。信号在浏览器本地处理。 把噪声拧小一点，心电的尖峰还剩多少？ 打开白瓷示波器 ，先把旋钮调到 32 Hz，再往左拧到 8 Hz。先盯着屏幕上那几个尖峰，再看下面两个数。 白瓷示波器 · 截止频率 32 Hz 1440×900 174 KB 32 Hz 时，50 Hz 的工频干扰减少了 62.4% ，心电尖峰还保留着原来 91.0% 的高度。拧到 8 Hz，干扰倒是少了 97.5% ，尖峰却只剩 42.4% 。 工频干扰和心电峰高随截止频率的变化 1440×964 58.5 KB 点「试一题」，能不能找个位置，让干扰至少减少 70%，峰高还能保留 85%？两项都过了，试试「再难一点」。 想先看一遍，点首页的「30 秒速览」。心率为什么会误报、单精度误差能有多大、采样率怎么影响结果、云台为什么跟不上，四幕都能暂停，点「打开当前实验」就能接着自己调。 波形看着干净，怎么还不让我用？ 从首页点「开始分析」，再点「试用示例」。我给一段 10 秒的仿真信号加了点干扰，只加在最后 1 秒。 CSV、示例、麦克风与串口四个信号来源 1440×900 121 KB 切到「时频图」，20 Hz 的线从头到尾都在，150 Hz 的亮斑只在最右边。点一下亮斑，就能回到对应的时间段。 末秒示例 · 时频图中最右侧的亮斑 1440×900 220 KB 我把 20 Hz 选成要保留的频率，拿两套方案处理同一段信号。一套专门压 150 Hz，另一套直接把低通截止频率调到 10 Hz。 只看干扰衰减，后者有 48.31 dB ，比前者的 31.82 dB 还好。可它在 20 Hz 处的响应已经到了 −12.3 dB ，远低于我设的 −1 dB 保护线。点「采用」时，网页会把它拦下来。 同一个滤波器，干扰时间短一半会怎样？ 进「方案压力测试」，选「试用示例（基准）」，点「帮我找反例」。固定 150 Hz 陷波，Q 设成 10，只改变末尾干扰持续的时间。 同一组参数，只改变干扰持续时间 1440×893 26.4 KB 持续 1 秒，压低 32.14 dB 。缩短到半秒，只剩 26.12 dB 。再缩到 0.3 秒，只剩 21.68 dB 。干扰越短，开头还没压下去的那一截，占比就越大。 工作台上的 31.82 dB 和这里的 32.14 dB 为什么不同？工作台自动选中了 8.961–10.000 秒，测的是 149.99 Hz。压力测试重新生成信号，从干扰出现的那一刻开始量，测的是 150 Hz。 在「信号实验」里，还可以把干扰从 150 Hz 改成 151 Hz。只差 1 Hz，这套方案的衰减就从 32.14 dB 掉到 16.41 dB 。可以带着这组参数进「探索滤波器」，边调边看波形怎么变。 拿自己的 CSV，也能找出一段没过的波形吗？ 我换了一份仿真 CSV，采样率 2 kHz，要保留 40 Hz，用 240 Hz 陷波压干扰。选中的 0.8 秒整段测下来，衰减 34.77 dB ，过了 30 dB 这条线。 让 200 毫秒的选框每次往前挪一个采样点。 1,201 个位置里，24 个没过。 外部仿真 CSV 逐窗复查，相邻两窗只差 0.5 毫秒 1440×1120 61.4 KB 从样本 8023 开始，衰减是 29.57 dB。换成 8024，变成了 30.08 dB。就差一个点， 0.5 毫秒 。 新版的「逐窗找反例」可以直接拿自己的 CSV 来试。 点「开始分析」→「打开 CSV」，确认采样率，设好滤波参数。 进「比较方案」，点「编辑」，填好区间、目标频率和干扰频率。 点「分段复查」→「逐窗找反例」，填窗长和验收要求，再点「检查全部窗口」。同样是 200 毫秒，采样率 1 kHz 填 200 点，2 kHz 填 400 点。 打开「复查卡」。碰到相邻两窗结论相反，点「回到这两窗看波形」。也能把每一窗的读数导出来自己算。 这里我特意让程序先把整段信号从头滤一遍，再移动选框测量。要是每挪一次都重启滤波器，每个窗口都会凭空多出一段启动过程。 手边没有文件也能试。第三关里展开「用原始 CSV 自己复现」，两份原始输入都可以下载，里面没放答案。 把手边的开发板和手机接进来 08-真机硬件串口与声波双实拍 1920×873 273 KB 普中 51 开发板。 STC89C52RC 配板载 XPT2046，每秒采 50 个点，串口 9600 bps。网页收到了 0 到 4.998 V 的变化，我再把这段波形送进工作台看突变。 两台手机。 一台外放 440 Hz 和 2000 Hz 的双音，另一台打开网页用麦克风采集，频谱上读到 440 Hz 和 2003.9 Hz。 做单片机课设时，还能把滤波方案导出成 CMSIS-DSP 代码。编译和电脑上的数值对照结果放在第 5 节。 3. 体验地址 打开示波诊室 · 直接挑战报告验收 · 重做我的通信原理实验五 4. 演示视频 66 秒原声演示放在帖子开头，想挑着看可以直接拖到这几个地方。 时间 画面 00:00 这份报告，你签吗？ 00:06 拧动白瓷示波器，拖开拉帘，看仿真心率从误报 242 回到 72 00:21 找到最后一秒的干扰，再看系统为什么拦住方案 B 00:36 跑压力测试，用 CSV 逐窗复查 00:48 普中 51 开发板串口采集、两台手机测双音 5. TRAE 实践过程 我在本机用 TRAE 写滤波算法和单元测试，后来又用它做了课堂盲诊、白瓷示波器首页和分析工作台。下面放了 15 条关键任务记录和 6 张开发截图。 我最常做的一件事，是拿一个明知道容易出错的例子，看看程序会怎么答。 频谱上明明有峰，为什么程序说没有？ 采样率恰好是 6 kHz 时，3 kHz 的分量落在频谱最右端。切到矩形窗，寻峰循环刚好跳过了最后一格。补上这个端点后，我用 17 档采样率分别测了 Hann 窗和矩形窗，把这 34 组留作回归测试。 对准了最高的格子，为什么还没滤干净？ 心电仿真里的 50 Hz 干扰，离它最近的频谱格在 49.80 Hz。直接把一个很窄的陷波对准格子中心，心率一度误检成 96 BPM。后来用峰顶和两边的点估计频率，读数才回到 72 BPM。 在电脑上算得好好的，换成单精度会怎样？ 心电样例里，原来那级 0.7 Hz 二阶高通的单精度最大偏差是 3.52×10⁻⁴，超过了 10⁻⁴ 的验收线。换成两级一阶高通，各自对照对应的 SciPy 参考结果，最大偏差降到 3.43×10⁻⁶。换了结构，还得重新看频率响应。原方案那次超差，我也留在了验真账本里。 30 秒速览的第二幕，单精度误差和验收线 1440×900 86.6 KB 首页「30 秒速览」第二幕。虚线是同一条验收上限，橙色超了，绿色在上限以内。 导出的四级浮点方案，用 Keil armcc 5.04 编译，Cortex-M3 目标下 0 错误、0 警告。再在电脑上跑 CMSIS 4.1.0 的 C 源码，把 4,000 个样本和网页单精度仿真逐点比较，DF1 和 DF2T 的最大偏差分别是 4.80×10⁻⁹ 和 1.43×10⁻⁶。 关键任务 Session ID 2026-12-10 · 早期底座与实验五复现 2804214658769060:cc4335fb85594186a138e6b8f9b45f56_6b1a31a8b7e42cd9b31047fd.6b1a82f7b7e42cd9b310516e.6b1a82f7b7e42cd9b310516d:TraeWork CN.3.4.36.no_sid.no_ppe.T(2026/12/10 18:46:15) 2026-12-10 · 界面升级与交互迭代 2804214658769060:a2ab6d6654de4d3e91165c0bc4c271a4_6b1a87edb7e42cd9b3105322.6b1a8dd9b7e42cd9b3105415.6b1a8dd9b7e42cd9b3105414:TraeWork CN.3.4.36.no_sid.no_ppe.T(2026/12/10 19:32:41) 2026-12-10 · 方案比较、实验单与首轮重构 2804214658769060:3f7c5794e4984ae88df3c967f9b45f56_6b1a95d210ddaf64f6803cec.6b1a95d210ddaf64f6803cee.6b1a95d210ddaf64f6803ced:TraeWork CN.3.4.36.no_sid.no_ppe.T(2026/12/10 20:06:42) 2026-12-10 · 双端布局打磨与修复 2804214658769060:34a2ea1a679c4111acf9584351c75294_6b1a9ef710ddaf64f6803dab.6b1a9ef710ddaf64f6803dad.6b1a9ef710ddaf64f6803dac:TraeWork CN.3.4.36.no_sid.no_ppe.T(2026/12/10 20:45:43) 2026-12-10 · 30 秒速览与首日收口 2804214658769060:68f3914ae6064d538f6078f79ac44faa_6b1aaca010ddaf64f6803e97.6b1aaca010ddaf64f6803e99.6b1aaca010ddaf64f6803e98:TraeWork CN.3.4.36.no_sid.no_ppe.T(2026/12/10 21:44:00) 2026-12-11 · 4A–7B 工程深度与视觉动效收口 2804214658769060:7d20fae9155a40a18250f93c378103d4_6b1be1bcd58e249e09c62adb.6b1be1bcd58e249e09c62add.6b1be1bcd58e249e09c62adc:TraeWork CN.3.4.36.no_sid.no_ppe.T(2026/12/11 19:42:52) 2026-12-13 · 9E–9F 处方压力测试与反例诊断 2804214658769060:2212d002aea9408fb56692f80b357921_6b1e323be1d653aa3d3f0e7e.6b1e323be1d653aa3d3f0e80.6b1e323be1d653aa3d3f0e7f:TraeWork CN.3.4.36.no_sid.no_ppe.T(2026/12/13 13:50:51) 2026-12-14 · 10A 首页入口与引导系统 2804214658769060:0841cb6381d843879370e346c3f82cc5_6b1fcd2d47e98d7c3db8b646.6b1fe304c36ccf57e0d778b5.6b1fe304c36ccf57e0d778b4:TraeWork CN.3.4.36.no_sid.no_ppe.T(2026/12/14 20:37:24) 2026-12-15 · 10B 雾银工作台、立体波形与终检 2804214658769060:f38692548ed44b4f8cad5b2e8b258dff_6b1febcdc36ccf57e0d779f9.6b20d0ec6a37b49eb47c0501.6b20d0ec6a37b49eb47c0500:TraeWork CN.3.4.36.no_sid.no_ppe.T(2026/12/15 13:32:29) 2026-12-17 · V1.0.1 边界热修（6 kHz 临界点、第二关依据判分与 151 Hz 跳转） 2804214658769060:2ff21ac24f0f4820924f5b3008f17863_6b236a02290d8ad98c01e187.6b236a02290d8ad98c01e189.6b236a02290d8ad98c01e188:TraeWork CN.3.4.37.no_sid.no_ppe.T(2026/12/17 12:50:10) 2026-12-17 · V1.0.1 A 批：零小字旗舰首页与新手/老手分流 2804214658769060:fe1644eaf40843718ccb16735c4b10bf_6b23a8b988296e733e8ac059.6b23ae5288296e733e8ac129.6b23ae5288296e733e8ac128:TraeWork CN.3.4.37.no_sid.no_ppe.T(2026/12/17 17:41:38) 2026-12-17 · V1.0.1 B1 批：聚光灯引导引擎、新手攻略与前 10 步 2804214658769060:ce0d8819505d4e2db743765984880dca_6b23b0ea88296e733e8ac19e.6b23dc0488296e733e8ac4d9.6b23dc0488296e733e8ac4d8:TraeWork CN.3.4.37.no_sid.no_ppe.T(2026/12/17 20:56:36) 2026-12-17 · V1.0.1 B2 批：实验、探索、课堂后 9 步引导与弹层衔接 2804214658769060:ca852bc9ee54402d854feeb454d236f4_6b23edad88296e733e8ac5fe.6b23edad88296e733e8ac600.6b23edad88296e733e8ac5ff:TraeWork CN.3.4.37.no_sid.no_ppe.T(2026/12/17 22:11:57) 2026-12-18 · V1.0.1 C 批：12 术语大白话辞典、30 秒速览重写、触屏锁点与终版收口 2804214658769060:337a6e609f014ee8a45cff981ce66f25_6b2491e2649da0e0c2f0595f.6b24923ac2a0f2724b4cbb63.6b24923ac2a0f2724b4cbb62:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/18 09:54:02) 2026-12-20 · 白瓷界面调整（TRAE 中国版） 2804214658769060:0cade6d6c5894326b1e2944701ef620b_6b27b3251a60896f6e5a989b.6b27b3251a60896f6e5a989d.6b27b3251a60896f6e5a989c:TraeWork CN.3.4.38.no_sid.no_ppe.T(2026/12/20 18:51:17) TRAE 开发全窗口截图 白瓷首页开发与验收，右边是 1440 × 900 的首屏 TRAE 本机开发 · 白瓷示波器首页与五档尺寸验收 1920×1378 453 KB 信号计算与第一批单元测试 09-TRAE截图1-M1内核单测 1625×1370 163 KB Z 平面和 CMSIS 导出联调 10-TRAE截图2-M3导出联调 1617×1363 308 KB 把实验五和示波器实拍接进课堂 11-TRAE截图3-课堂实验五 1472×1258 133 KB 工作台和测试记录 12-TRAE截图4-10B终检全绿 1024×739 101 KB 新手引导、术语解释和触屏读数 13-TRAE截图5-V1.0.1终版收口 1024×742 53 KB 最后想问问做过 第三关 的朋友，你第一次选了什么？后来是哪一次读数，让你改了主意？",
+    "excerpt": "点这里，直接挑战第三关「报告验收」 两份实验报告，贴了同一张波形图。 150 Hz 的干扰，要求至少压低 30 dB，图上压低了 53.33 dB 。 130 Hz 的有用信号，最多允许损失 1 dB，图上只损失了 0.385 dB 。 两个数都合格。可这张图只截了 0.2 秒 。 要是验收整次实验，你会签字吗？ 可以先进去选一次，点「锁定首答」，再展开共同片段，把蓝框往左拖到头。想自己试的，先别往下看，视频里有剧透。 66 秒原声演示。想看白瓷示波器，从 00:06 开始。想看普中 51 开发板和两台手机的实测，直接拖到 00:48。 我把选框往左挪了 0.1 秒 53.33 dB 掉到了 18.16 dB。 信号没换，滤波器也…",
+    "title": "学习科研｜ScopeDoctor 示波诊室 · 选框挪了 0.1 秒，这份滤波报告你还签吗？",
+    "postUrl": "https://forum.trae.cn/t/topic/614667"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/1/3/d13b5e87072a0a0e2dd1e7fabd28cdd8a4d7caf0.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/0/7/40781d26e67d579d6ea0b6232c78521691d1da89.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/0/7/40781d26e67d579d6ea0b6232c78521691d1da89_2_690x460.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/2/6/d269eb27f884d288c3971a952b1f1774e652f034.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/2/6/d269eb27f884d288c3971a952b1f1774e652f034_2_690x208.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/c/b/bcbb260c4e4de848f4234d40dc5104e8a501842b.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/c/b/bcbb260c4e4de848f4234d40dc5104e8a501842b_2_690x357.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/3/7/d37de4d84bd30e4739987f830181c43a5cca62df.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/3/7/d37de4d84bd30e4739987f830181c43a5cca62df_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/b/0/5b0eba1a5a8dedff0fcfdad881b6ecbdd486fe03.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/b/0/5b0eba1a5a8dedff0fcfdad881b6ecbdd486fe03_2_690x462.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/9/9/1997c09d67d00b3f6fdab8c925a1527c1eb65265.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/9/9/1997c09d67d00b3f6fdab8c925a1527c1eb65265_2_690x431.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/8/0/18055cbfd1ac99228c6d2deb6c701d75231a98ab.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/8/0/18055cbfd1ac99228c6d2deb6c701d75231a98ab_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/c/1/2c16b45cec14ff7c78eba3489e0a7bbf2580a672.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/d/1/fd16d523d6c5c122569e7a2685250510edf70254.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/d/1/fd16d523d6c5c122569e7a2685250510edf70254_2_642x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/f/3/ef3849c1d406fef6e74a6eee362b63eeafdd108e.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/f/3/ef3849c1d406fef6e74a6eee362b63eeafdd108e_2_690x313.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/0/f/70fed71a1934e648e6ae96ba0907a4ab97411698.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/0/f/70fed71a1934e648e6ae96ba0907a4ab97411698_2_690x431.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/a/6/aa67a40dc7e63cb181adeab67e6e85cfa050e546.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/a/6/aa67a40dc7e63cb181adeab67e6e85cfa050e546_2_690x495.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/0/b/60b5c6af68995d62dcad0dd67b16b2276cfb86b3.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/0/b/60b5c6af68995d62dcad0dd67b16b2276cfb86b3_2_593x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/0/b/00b97c995fb38fbe88dd199294c85d9516dfd032.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/0/b/00b97c995fb38fbe88dd199294c85d9516dfd032_2_593x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/1/8/41831bf64807071f33f0c03853e6e7cd96ad9e70.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/1/8/41831bf64807071f33f0c03853e6e7cd96ad9e70_2_585x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/3/9/c3941483ba072071856261db597a91c483931389.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/3/9/c3941483ba072071856261db597a91c483931389_2_690x497.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/6/c/66cb4bfbe2e7023ee2118e7cadd8f34165c68204.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/6/c/66cb4bfbe2e7023ee2118e7cadd8f34165c68204_2_690x499.png"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/8/7/a8722693fef68b9917daadb61a34574bdefa78ee.mp4"
+    ],
+    "experienceLinks": [
+      "https://hd.cjh7891.xyz/?view=classroom&clinic=report",
+      "https://hd.cjh7891.xyz/",
+      "https://hd.cjh7891.xyz/?view=classroom&fs=5000"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/614667",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "滤波报告只截 0.2 秒就签字，选框位置可能骗过指标；单凭一张波形图判断不了信号来源",
+  "extraction": {
+    "problem": {
+      "confidence": "strong",
+      "evidence": "两个数都合格。可这张图只截了 0.2 秒。",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:55.910Z"
+    },
+    "audience": {
+      "confidence": "medium",
+      "evidence": "我找了位同学试用，告诉对方第三关在哪儿，没教怎么做。",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:55.910Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "手里有数据就进「分析信号」，想跟着做一遍就进「信号实验」。",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:55.910Z"
+    },
+    "technology": {
+      "confidence": "medium",
+      "evidence": "信号在浏览器本地处理",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:55.910Z"
+    }
+  },
+  "audience": "做信号实验、写实验报告的同学",
+  "interaction": "有数据进「分析信号」，想跟着做进「信号实验」；可导入 CSV、麦克风或串口数据，拖选框逐窗复查",
+  "technology": "网页端，信号在浏览器本地处理；支持 CSV、麦克风、串口接入，可导出 CMSIS-DSP 代码"
+}

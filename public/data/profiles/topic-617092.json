@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617092,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617092",
+  "sourceUpdatedAt": "2026-12-23T11:52:34.917Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "88afc8277e0dd75e1c9c770b5ea624fcbe20d5575c42a06c2c37d4832334c71f",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u2957053686718707",
+  "mediaStatus": {
+    "images": 32,
+    "videos": 0,
+    "experienceLinks": 0,
+    "sourceLinks": 32
+  },
+  "content": {
+    "text": "一、个人介绍 我是史双通，河北师范大学软件工程专业 2025 级学生。 这个项目不是从「想做个校园产品」开始的，是从一件小事开始的。宿舍门坏了，打开特别费劲，而且门锁也坏了，我去宿管那里报修，过了很长时间没人管。后来自己去维修处追问到底该找谁，才慢慢理清楚：报修没有入口，工单没有记录，派给谁了不知道，修没修也不知道，造成了很大困扰，效率很慢。在学校内很多学生会找很多软件去看课表，但是会有很多烦人的广告，困扰着同学们，所以我也做了课表的部分，还有在校园内遇到很多小的事情，没有渠道去询问，因此我接入了大模型和一些常见问题，以便利同学们。 我就是这个产品的第一个用户。后来给室友和同专业的同学用，他们反馈的问题也都差不多——不是没人管，是「不知道现在归谁管」。 二、产品简介 产品名称：智汇校园AI助手。 产品形态：前后端分离的 Web 系统，电脑和手机浏览器都能用。 解决什么问题：把校园里散落在微信群、电话、纸质表里的报修和课表，做成一条可追溯的线上流程。核心是把「谁在管、管到哪一步」变得可见。 面向谁：高校学生、维修人员、学校管理员、超级管理员四类角色，数据按角色和所属学校隔离。 完整功能清单： 1. 隐患报修闭环：学生上报（分类/位置/描述/现场照片）→ 按分类自动派单 → 维修人员接单 → 记录维修进度 → 上传完工照片 → 学生端时间轴完整回溯 2. 管理员手动指派：「其他」类工单不参与自动派单，由学校管理员手动分配 3. 双端课表：共享课与个人选课双层模型，支持容量控制与时间冲突检测，电脑端表格视图与手机端周视图自适应 4. 基础数据：专业年级库、课程库，支持 Excel 批量导入并逐行校验反馈错误行 5. 人员管理：学生、维修人员、管理员三类账号管理与 Excel 批量导入 6. AI 事务问答：接入大模型回答校园事务问题，服务不可用时自动降级回退 使用路径：选择学校 + 学号登录 → 工作台 → 按角色进入对应功能模块。 技术栈：Spring Boot 3.2 + JDK 21 + MyBatis-Plus + MySQL 8，Vue 3 + Vite 5 + Element Plus。 三、体验地址 交互式可体验的 HTML 文件，已打包为 zip 上传在帖子附件中。 智汇校园体验原型.zip (15.0 KB) 使用方式：下载解压后双击 index.html，即可在浏览器中直接运行，无需安装、无需启动服务、无需联网。 内置三个角色快捷登录入口，可以完整走一遍「学生上报 → 管理员派单 → 维修接单 → 记录进度 → 完工 → 学生查看时间轴」的闭环，也能切换课表的电脑表格视图与手机周视图。 （说明：此原型为可交互演示版，线上完整版为 Spring Boot + Vue 3 前后端分离架构，部署于本地环境运行。） 四、演示视频 B 站公开链接：https://www.bilibili.com/video/BV138UDzvE44/智汇校园管理智能体｜作品演示 视频按「项目大致简介 → 登录 → 学生上报隐患 → 管理员派单 → 维修人员接单 → 记录进度 → 完成维修上传完工照片 → 学生端查看时间轴 → 双端课表 → 四级权限 → AI 问答」的顺序，完整演示了产品的核心流程与亮点。 五、TRAE 实践过程 开发阶段 阶段一 · 前后端工程初始化：从零搭建 Spring Boot 3.2 + JDK 21 后端骨架、Vue 3 + Vite 前端工程、Maven 依赖与目录分层，首次编译即通过。 屏幕截图 2026-12-23 172339 1292×1618 157 KB 屏幕截图 2026-12-23 172449 1340×1584 150 KB 阶段二 · 前后端接口对接：按业务模块定义 REST 接口与统一返回结构，前端封装请求层与错误处理，登录、用户、课程等接口逐一对通。 屏幕截图 2026-12-23 172517 1362×1562 197 KB 屏幕截图 2026-12-23 172909 1920×1182 94 KB 阶段三 · 隐患工单业务：打通上报 → 自动派单 → 接单 → 进度记录 → 完工 → 学生端时间轴的全链路，包含图片上传与流转日志。 屏幕截图 2026-12-23 172528 1342×1574 159 KB 屏幕截图 2026-12-23 172944 3120×1802 447 KB 屏幕截图 2026-12-23 173240 1920×1191 257 KB 屏幕截图 2026-12-23 173952 3094×1776 347 KB 屏幕截图 2026-12-23 174007 3114×1800 315 KB 屏幕截图 2026-12-23 174024 3120×1814 315 KB 阶段四 · 接入 DeepSeek API：封装大模型调用服务，处理超时与异常回退，密钥通过环境变量注入而非硬编码，模型不可用时降级为兜底话术。 屏幕截图 2026-12-23 172807 1354×1586 215 KB 屏幕截图 2026-12-23 173013 3112×1770 268 KB 阶段五 · 接口级鉴权：新增拦截器统一拦截 /api/**，做 token 校验与四级角色校验，实测 401 / 403 / 200 三种返回。 屏幕截图 2026-12-23 172625 1338×1388 175 KB 阶段六 · 课表双层改造：课表从「专业年级共享」升级为「共享课 + 个人选课」双层模型，新增学生选课关联表、容量控制与时间冲突检测。 屏幕截图 2026-12-23 172835 1340×1536 163 KB 屏幕截图 2026-12-23 173003 3120×1790 383 KB 屏幕截图 2026-12-23 173416 1920×1083 312 KB 关键任务对话 Session ID 1. 前后端工程初始化 151063160684628:693f7489ba4c49fd90bba1f59e0993d3_6b10c649d9e93d72a74f4bab.6b10c649d9e93d72a74f4bad.6b10c649d9e93d72a74f4bac:TRAE CN.3.4.42.no_sid.no_ppe.T(2026/12/3 09:30:49) 2. 前后端接口对接 151063160684628:785ce100586349479618fc4731dfd4e3_6b10c649d9e93d72a74f4bab.6b10d574d9e93d72a74f4ceb.6b10d574d9e93d72a74f4cea:TRAE CN.3.4.42.no_sid.no_ppe.T(2026/12/3 10:35:32) 3. 隐患工单业务 151063160684628:257900942c47486488b1b67064d63795_6b10c649d9e93d72a74f4bab.6b10d79fd9e93d72a74f4d08.6b10d79fd9e93d72a74f4d07:TRAE CN.3.4.42.no_sid.no_ppe.T(2026/12/3 10:44:47) 4. 接入 DeepSeek API 151063160684628:7fa9c2a37d3d4adc8c58e0ffe32038b1_6b10c649d9e93d72a74f4bab.6b164daef7ebf12f62e829b0.6b164daef7ebf12f62e829af:TRAE CN.3.4.42.no_sid.no_ppe.T(2026/12/7 14:09:50) 5. 接口级鉴权 151063160684628:ef314d82e3764a77b7e107aff3debaad_6b10c649d9e93d72a74f4bab.6b1265ae6db4a2bdd99677b3.6b1265ae6db4a2bdd99677b2:TRAE CN.3.4.42.no_sid.no_ppe.T(2026/12/4 15:03:10) 6. 课表双层模型改造 151063160684628:1737025ca09443b8818219987bc4edb7_6b10c649d9e93d72a74f4bab.6b2b833317a214854cb508fe.6b2b833317a214854cb508fd:TRAE CN.3.4.42.no_sid.no_ppe.T(2026/12/23 16:15:47) 遇到的两个坑 第一个是鉴权拦截器最初在判断白名单之前就拦截了未登录请求，导致 /api/college/schools 这类公开接口全部返回 401，连登录页的学校下拉都拉不出来。后来改成先判断匿名白名单、再校验 token，顺序调过来才通。这件事让我意识到拦截顺序本身就是业务逻辑的一部分。 第二个是 AI 问答一直提示「服务暂时不可用」，前端登录一切正常，排查了很久才发现是自己启动时漏了环境变量，模型密钥为空。补上环境变量注入后恢复。这让我改成把密钥统一走环境变量，而不是写死在配置文件里。 现在AI时代，学会用好AI很重要，很幸运有TRAE这个平台能够让我们来训练我们的这种能力。",
+    "excerpt": "一、个人介绍 我是史双通，河北师范大学软件工程专业 2025 级学生。 这个项目不是从「想做个校园产品」开始的，是从一件小事开始的。宿舍门坏了，打开特别费劲，而且门锁也坏了，我去宿管那里报修，过了很长时间没人管。后来自己去维修处追问到底该找谁，才慢慢理清楚：报修没有入口，工单没有记录，派给谁了不知道，修没修也不知道，造成了很大困扰，效率很慢。在学校内很多学生会找很多软件去看课表，但是会有很多烦人的广告，困扰着同学们，所以我也做了课表的部分，还有在校园内遇到很多小的事情，没有渠道去询问，因此我接入了大模型和一些常见问题，以便利同学们。 我就是这个产品的第一个用户。后来给室友和同专业的同学用，他们反馈的问题也都差不多——不是没人管，是…",
+    "title": "校园生活 | 智汇校园管理智能体：覆盖报修派单、维修闭环与双端课表的 AI 校园事务一体化平台",
+    "postUrl": "https://forum.trae.cn/t/topic/617092"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/2/b/02b3139888bf3a677469222c35c3c529f6032c10.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/2/b/02b3139888bf3a677469222c35c3c529f6032c10_2_399x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/f/f/8ff1fb8e5d0776d4f472178222a29e3a0239baab.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/f/f/8ff1fb8e5d0776d4f472178222a29e3a0239baab_2_422x499.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/d/7/ad7edcfc4f2ee80763aa738e6f40f64ca5b0a206.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/d/7/ad7edcfc4f2ee80763aa738e6f40f64ca5b0a206_2_435x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/9/3/293b2cfe22b42a5035d5947452eb9562291c0b29.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/9/3/293b2cfe22b42a5035d5947452eb9562291c0b29_2_690x424.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/6/f/16f1f241f7aa1a16f5418616c9220371b68ab80a.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/6/f/16f1f241f7aa1a16f5418616c9220371b68ab80a_2_426x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/3/e/43ea6560982b1bf70f2c9fc3aa330e8237a0cc0f.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/3/e/43ea6560982b1bf70f2c9fc3aa330e8237a0cc0f_2_690x398.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/c/6/5c6c999e7258a8e276e835073b73d0a026ac38db.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/c/6/5c6c999e7258a8e276e835073b73d0a026ac38db_2_690x428.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/2/0/520d5f08669cc602e39b21c1e3adf2b184eb757a.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/2/0/520d5f08669cc602e39b21c1e3adf2b184eb757a_2_690x396.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/a/9/0a9a065595f2e056eba1dba8edcec0a65f588815.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/a/9/0a9a065595f2e056eba1dba8edcec0a65f588815_2_690x398.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/0/0/e0026bd9943b555aaecd68800afba65ce5874c52.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/0/0/e0026bd9943b555aaecd68800afba65ce5874c52_2_690x401.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/a/8/1a820f2e0f01b98bc1b512b9af0c4a31144c3971.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/a/8/1a820f2e0f01b98bc1b512b9af0c4a31144c3971_2_426x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/7/6/87642f1cb4c15f3681bc61407934298828f8bf4e.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/7/6/87642f1cb4c15f3681bc61407934298828f8bf4e_2_690x392.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/3/5/f358cb4e1f066141a10ab617bfb079e99086dc82.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/3/5/f358cb4e1f066141a10ab617bfb079e99086dc82_2_481x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/5/b/f5b122ea57487c17ba44d7fd8365599a5272c747.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/5/b/f5b122ea57487c17ba44d7fd8365599a5272c747_2_436x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/3/f/d3f7d053c7253c060d00f8b1c0c634e3940bd7a8.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/3/f/d3f7d053c7253c060d00f8b1c0c634e3940bd7a8_2_690x395.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/f/b/3fb0f40011f214a5f2a1e0618bba761806456f7f.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/f/b/3fb0f40011f214a5f2a1e0618bba761806456f7f_2_690x389.jpeg"
+    ],
+    "videos": [],
+    "experienceLinks": []
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617092",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "报修没有入口、工单没有记录，派给谁、修没修都不知道；课表软件还夹广告",
+  "extraction": {
+    "problem": {
+      "confidence": "strong",
+      "evidence": "报修没有入口，工单没有记录，派给谁了不知道，修没修也不知道",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:28.729Z"
+    },
+    "audience": {
+      "confidence": "strong",
+      "evidence": "高校学生、维修人员、学校管理员、超级管理员四类角色",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:28.729Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "学生上报（分类/位置/描述/现场照片）→ 按分类自动派单",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:28.729Z"
+    },
+    "technology": {
+      "confidence": "strong",
+      "evidence": "Spring Boot 3.2 + JDK 21 + MyBatis-Plus + MySQL 8",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:28.729Z"
+    }
+  },
+  "audience": "高校学生、维修人员、学校管理员、超级管理员四类角色",
+  "interaction": "学生上报隐患→按分类自动派单→维修人员接单→记录进度→上传完工照片→学生端时间轴回溯",
+  "technology": "Spring Boot 3.2 + JDK 21 + MyBatis-Plus + MySQL 8，Vue 3 + Vite 5 + Element Plus，接入 DeepSeek API"
+}

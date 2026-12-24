@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "topicId": 616917,
+  "sourceUrl": "https://forum.trae.cn/t/topic/616917",
+  "sourceUpdatedAt": "2026-12-23T12:26:49.840Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "7069eeb924f2d06afb0ddd98e4ce6cdf19650632099faea6cbb697e06dc2da51",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "kirito1",
+  "mediaStatus": {
+    "images": 59,
+    "videos": 3,
+    "experienceLinks": 1,
+    "sourceLinks": 63
+  },
+  "content": {
+    "text": "1. 个人介绍 大家好，我是来自桂林电子科技大学的一名学生，平常喜欢自己折腾一些小东西。这个项目是我独立完成，从选开发板、写固件、搭网页，到量尺寸、打外壳，都是一点点试出来的。期间也让我从一个只会敲代码的软件选手逐渐体验到了独立开发一整个项目的乐趣。也希望通过 trae 此次大赛来学习到更多的知识，结交广大可爱的网友 ~ 最近有个朋友闲聊的时候和我抱怨，她经常出去旅游，有时候想住便宜点的酒店和民宿，但总怕被偷拍，又不知道网上那些探测小工具到底靠不靠谱。她说完我自己也愣了一下——我出差、旅游住进一个新的房间时，其实也有同样的念头，只是男生不太会讲出口。 我开始研究网上售卖的那些工具，发现其实便宜的很鸡肋，贵的又感觉没必要，于是我想，能不能通过自己来做一个既便宜又好用还能自己结合线索给你分析结果的小工具出来呢？ 后来，她成了我的第一个用户。如果我没有做这个作品，她今天大概就是再买一个「看起来能探测」的小工具，然后在第一次报警之后继续进行着繁琐的判断，犹豫这到底算不算数。 2. 产品简介 《口袋哨兵 PocketVigil》是一枚钥匙扣大小的 ESP32-C5 双频被动嗅探硬件 ＋ 一个免安装的浏览器工作台。它不发射任何攻击帧，只被动接收空中的 2.4G / 5G Wi-Fi 与 BLE 广播，把「这个房间有没有在拍我、有没有被塞定位器」变成一件可以自己核实、并且能留成证据的事。 微信图片_20261223102210_203_22 1920×1280 304 KB 微信图片_20261223102210_192_22 1920×2880 881 KB 微信图片_20261223102210_195_22 1920×2880 500 KB 微信图片_20261223102210_193_22 1920×1280 269 KB 微信图片_20261223102210_194_22 1920×1280 335 KB 微信图片_20261223102210_202_22 1920×1280 435 KB 微信图片_20261223102210_198_22 1920×1280 478 KB 微信图片_20261223102210_200_22 1920×1280 479 KB 微信图片_20261223102210_199_22 1920×2880 1 MB 微信图片_20261223102210_191_22 1920×2880 899 KB *图 1｜实拍图* 2.1 硬件与外壳 板子是 ESP32-C5-N8R8，原生 2.4G + 5G 双频 Wi-Fi 6 与 BLE 5.0。外壳用 Bambu Lab H2D 打的双色 PLA，主体 56.9 × 30.7 × 7.8 mm，不含挂环与浮雕——挂环留在下壳，正面保留原版散热槽与 RGB 灯孔。 这版外壳历经三版之后才达到想要的效果。第一版壳体按 59 mm 做，板子只有 54 mm，装进去一晃就在里面动；把底壳做薄，空壳扣上又有缝；侧面卡口太细，一掰就断。后来我把实测尺寸和试装照片放在一起，逐项改腔体公差、加粗散热筋与卡柱，正面做全包裹只留两个 Type-C 口，才做到合上无缝。 image 1580×1200 160 KB *图 2｜v13 外壳四视图* image 1344×756 109 KB *图 3｜整机拆解* 2.2 功能清单 感知 ：2.4G / 5G 双频 Wi-Fi 与 BLE 5.0 协议层被动解析；识别 单向满包上行（1454 B 整数倍） 、隐藏 SSID、免网直连针孔模块的默认 AP 命名规律；顶部常驻「实时捕获 · 疑似摄像头 · 离主防丢器」双轨状态，其中一轨为 0 也明确标注「监测中」。 定位 ：全向信号强弱同心环 + 距离换算。界面上给出的钟点方位（如「11 点钟 · 左前方」） 是按信号强弱粗算的参考值，不保证准确 ，我们不把它包装成到达角测向；真正可靠的做法是拿在手里原地转一圈， 用自己的身体当遮挡板 ，看哪一侧信号明显衰减。 验真 ： 拍手 12 秒 （锁死目标信道连续采 24 段上行波形，画面剧变迫使推流设备狂发满包）、 拔电 5 秒 （本房供电设备归零才算实锤）、 防丢器人包门外隔离 （包在身边 → 拎到门外骤降 → 拿回复现）。 补盲 ： 02 暗室舷窗 调用摄像头配合 2Hz 频闪观察猫眼反光，5× 镀膜显微对照镜区分针孔凸透镜的蓝紫同心虹膜与普通螺丝的白光，另配床铺 / 卫浴 / 插座三区共 9 项高频盲区打卡清单 。 答疑 ： 哨兵 AI 现场问答台 。 抓包与相关性统计 100% 交给确定性规则，AI 只负责解释指标、规划下一步 ，支持多轮自由追问；全局不输出「绝对安全」的保证。 上报 ：浏览器本地抹掉邻网 SSID 与 MAC 尾缀，一键导出脱敏存证长图 PNG 与 JSON 备份，并按场景（防丢器 / 待核实孔位 / 断电实锤）匹配规范的 110 报警说明模板 。 留存 ：每会话自动留档，默认折叠不占版面；蓝色长尾夹机密卷宗 零预置假案例 ，支持连续夹入多台目标、手写备注、盖章归档。 脱机灯语 ：不接电脑时插上充电宝或手机 Type-C 就能独立巡检——绿呼吸＝无线静默，琥珀慢闪＝可疑信号，红快闪＝高疑告警，青快呼吸＝正在执行拍手验真窗口，红变频急闪＝锁定单目标后越近闪越快（见图 5）。 隐私 ：默认 USB WebSerial 本地直连， 数据不出本机 ；界面内置「录屏打码」，自动隐去邻居 Wi-Fi 名与 MAC 尾缀。 使用路径 打开工作台（零预填待机）→ 接入硬件或载入演练样本 → 01 页看待查目标 → 点「拍手 12 秒验真」并真的拍两下手 → 存疑就做「拔电 5 秒测试」→ 无线没异常切 02 暗室舷窗做光学补盲 → 03 页脱敏导出存证图，卷宗盖章归档。 image 1920×1080 325 KB *图 4｜软硬一体四阶闭环：硬件边缘 → 隐私桥接 → 物理验真 → AI 与卷宗* image 1920×1080 374 KB *图 5｜三条解析轨（2.4G/5G、BLE 信标、光学补盲）＋ 五种灯色对应的现场状态* 2.3 浏览器界面 从一条信号到一份记录 接入硬件或载入样本 → 排除自己的设备 → 按目标复查 → 检查无线盲区 → 保存脱敏记录 01 声波巡检｜先把自己的设备排除掉 打开网页时，捕获数为零。接入硬件后，顶部会分别显示疑似摄像头和离主防丢器。先用四类筛选缩小范围，选中自己的手机、耳机，点击“设为我的”，再选中剩下的目标。移动接收器时，可以对照强弱环和估算距离，看信号在哪里变强。 选中不同的目标，右边的“验真台”也会跟着变。 疑似无线摄像头 。点“拍手 12 秒验真”，在可疑位置前做两次明显的拍手动作。24 根柱子各代表半秒，方便对照动作前后的上行流量。再用“拔电 5 秒测试”观察自己有权断电的可移动设备，看看目标是否随之消失。动作与流量同步只能提供复查线索，单凭一次变化还不能认定是摄像头。不要拆墙插。 陌生防丢器 。让接收器留在原地，把包从身边移到门外，再拿回来。工作台会对比三段信号和伴随时间。如果读数反复跟着包变化，就优先检查包里的夹层和随身物品。 我把 AI 放在了哪一步 采集数据、统计波峰、对比信号变化，这些都有明确的规则。轮到人决定下一步怎么做时，我才把当前目标的读数交给 哨兵 AI 现场问答台 。 比如，我把包移到门外，信号弱了，拿回来又恢复了。这时候还差一步，包里可能就放着我自己的蓝牙耳机。我可以接着问怎么排除它，按建议把耳机留下，单独移动背包，再比较两轮结果。这样，前一次观察就能变成下一次测试的起点。 image 1712×1473 312 KB 图 6｜首屏零预填待机态：没连硬件之前，一个数字都不显示 image 1489×1405 265 KB 图 7｜双轨状态胶囊、全向信号环与距离换算、拍手 12 秒点阵 02 暗室舷窗｜把无线巡检看不到的地方补上 有些镜头只往存储卡里写，也有设备走网线或蜂窝网络。即使无线列表很安静，我也会打开这一页，调用摄像头，配合 2 Hz 频闪寻找可疑反光。 下方的 5 倍反光对照镜 把镜头和螺丝的反光示例放在一起，方便比对。查过一个位置就在清单里勾掉一项，床铺、卫浴、插座三区共 9 项，离开房间前还能查看遗漏。 image 1742×1124 229 KB 图 8｜左侧 5× 镀膜显微对照与频闪取景舱，右侧九处盲区打卡 03 现场档案夹｜把看到的现象和做过的动作记在一起 同一次排查可以把多个目标夹进一份卷宗，逐条写下位置、时间和复查结果，翻页核对后盖章归档。最近扫描记录默认折叠，需要回看时再展开。 导出时可以选择适合展示的 PNG 长图 或便于备份的 JSON 文件 。页面会对无关邻网名称和设备地址尾段做脱敏，也提供报警说明模板，帮助整理现场情况。 image 1616×1235 297 KB 图 9｜本地脱敏存证机、四步处置档案、110 报警模板与 AI 现场陈述 04 连接与设置｜在电脑和手机之间切换 在桌边调试，我用 USB 直连浏览器。出门时，可以先给硬件配置手机热点，再用充电宝供电，通过 MQTT 同步到手机页面。白名单和默认开启的录屏打码也集中在这里。无线同步会经过消息服务，需要本地直连时可以选 USB。 不方便一直看手机时，透过外壳的小圆孔也能看见板载 RGB 灯。琥珀色慢闪提示有值得复查的信号，青色快呼吸表示正在采集拍手测试数据。 image 1920×1330 303 KB 图 10｜连接设置、热点配置、设备白名单 3. 体验地址 在线工作台 ： https://37r2orbp9e8fifffxlx.traesite.cn 已通过 TRAE 一键部署，公开可访问。推荐桌面端 Chrome / Edge。 需要说明两点： 为避免前端暴露 API Key，公网静态版把 AI 问答降级为本地规则兜底 （能正常对话、不会空屏，但多轮流式效果不如本地）；真机相关的 WebSerial 直连、热点配网与完整实时帧，需要连接硬件或看演示视频。 评委 30 秒无硬件体验路径 打开页面，默认是干净待机态 → 点首屏「载入演练样本（免硬件）」，看完点顶部「× 退出样本」可随时清空归零； 点顶部「全流程演示 · 6步」，自动导览六个核心场景； 切到「03 现场档案夹」，点「将当前锁定目标夹入卷宗」，再点「盖章封存本页」——红章落下、翻页、合拢。 4. 演示视频 《口袋哨兵 PocketVigil》功能演示与真机实测 · 4 分 22 秒 [真机实测· 约 2分钟] [巡检时对应的手机端 · 约 20 秒] 两段分别取自现场拍摄和手机录屏。 5. TRAE 实践过程 从外壳公差、固件抓包，到前端四页工作台和演示材料 。 整个项目主要在一个 TRAE 会话里连续完成, 下面按这个会话中的四个关键节点拆开讲，每个节点都配了对应截图；因为是一路迭代下来的，节点之间会有交错，不是四个互不相干的任务。 阶段零：先把硬件跑稳 最早期那轮对话不是做界面，而是让板子能上网、能抓帧。ESP32-C5 同时引入双频 Wi-Fi 6 栈和新版蓝牙库后，固件体积飙到 1,515,927 B， 直接撑爆默认 4MB 分区（编译报 115%） ；切好分区刷入后原生 USB 口毫无输出，抓出来的蓝牙 MAC 地址还全部首尾倒置。靠着核对分区表与底层头文件，切到 8MB + Huge APP 把体积占比压回 47%，打开 USB CDC On Boot 打通串口，再在固件里把底层小端地址手动反转为标准大端。 阶段一：密集环境下的 625 次丢槽 真机第一次在宿舍上电，列表刷出大量只闪一次的鬼影 MAC，中文热点名全是问号， dropped_slots 高达 625，把 5G 设备全挤没了；旁边一台普通华为设备还被一直误判成高危防丢器。把原始串口日志丢进 TRAE 逐帧比对，定位到根因： 混杂回调没拦截底层 CRC 损坏帧 。随后在入口过滤坏帧与组播伪源地址、放行合法 UTF-8 字节、把设备表拆成 32 槽 2.4G + 32 槽 5G 独立分区平衡上报、对普通厂商广播降权。重刷后丢槽直接归零。 image 1770×776 22.2 KB 图 11｜接收回调里先判帧状态，再入表 阶段二：四页工作台与真机 / 沙盒分家 前端最难的不是页面，而是状态。早期切换数据源时没等串口读循环释放锁就关口， 二次重连必报「端口被占用」 ；演练模式的残留波形和示例图片还会串进真机模式。后来补齐流读取器取消与 finally 锁释放、引入数据源切换代数保护，并把首屏重构成零预填待机态，才彻底把两条线分开。 image 1770×632 24.1 KB 图 12｜切入样本模式前先断开真机连接 阶段三：AI 助手劝我「插 USB 看天气」 刚给问答台接模型时，把「待机未连硬件时提示插 USB」和「用 1. 2. 3. 列步骤」写在了同一段提示词里。结果随手输入「今天天气怎么样」，它一本正经地回答： 「天气信息无法提供，请连接 USB 硬件获取。1. 检查 USB 连接……」 随后把本地与云端接口同步拆成「环境诊断」与「多轮自由问答」两套独立提示词，并在问答模式里注入四页操作指南与话题分流规则。现在闲聊能正常回应，新手问「刚开始应该怎么看」能教三步上手。 image 1770×824 29.1 KB 图 13｜两套提示词各走各的上下文 附开发关键步骤截图 image 1351×1138 121 KB image 1465×1123 102 KB image 1310×1963 400 KB image 1264×2201 358 KB image 1369×2076 336 KB 图 14｜开发截图 1.614007229138916:5dccdd6b98a74547901a7f0068c4044a_6b1a9134afe2bbe6f06ed133.6b1e63a230d2edea86a72d65.6b1e63a230d2edea86a72d64:TRAE CN.3.4.42.no_sid.no_ppe.T(2026/12/13 17:21:38) 2.614007229138916:ccdae90c770a4f4eb675e769232c4414_6b1a9134afe2bbe6f06ed133.6b1e66ad30d2edea86a72d6b.6b1e66ad30d2edea86a72d6a:TRAE CN.3.4.42.no_sid.no_ppe.T(2026/12/13 17:34:37) 3.614007229138916:f2fe98b06f2d424eaa2f83e3e9b2e97e_6b1a9134afe2bbe6f06ed133.6b1e674230d2edea86a72d74.6b1e674230d2edea86a72d73:TRAE CN.3.4.42.no_sid.no_ppe.T(2026/12/13 17:37:06) 4.614007229138916:80e17764304f41c5ade9ddfc10f7a536_6b1a9134afe2bbe6f06ed133.6b1e6d7b30d2edea86a72eb4.6b1e6d7b30d2edea86a72eb3:TRAE CN.3.4.42.no_sid.no_ppe.T(2026/12/13 18:03:39) 5.614007229138916:67401f017e08460cadf3a088abbaf7e7_6b1a9134afe2bbe6f06ed133.6b1e6f4030d2edea86a72ef9.6b1e6f4030d2edea86a72ef8:TRAE CN.3.4.42.no_sid.no_ppe.T(2026/12/13 18:11:12) 6.614007229138916:5c6506d8248f465f84276c466a1ba02c_6b1a9134afe2bbe6f06ed133.6b28db006c958a8b21ea17a2.6b28db006c958a8b21ea17a1:TRAE CN.3.4.42.no_sid.no_ppe.T(2026/12/21 15:53:36) 另一个不算 bug 的坑 无线链路上的「连不上」很多时候不是代码问题，而是网络策略。手机用 4G 连境外 MQTT 节点时， TLS 握手经常超过 3.5 秒 ，最初被误判成失败并直接锁死，用户只能退回连接页重来。后来改成 9 秒超时 + 最多 3 次自动重试 + 横幅实时显示「正在重试（第 2/3 次）」，并删掉了一个实测不通的备用节点。 不把「网络慢」当成「连接失败」报给用户，这也算一种产品责任。 一点体会 AI 编程工具最迷人的地方不是替你省掉验证，而是让你有底气 一个人同时跨过机械公差、嵌入式底层驱动和前端交互三道门槛 ——前提是你得自己拿游标卡尺量一遍、真把开发板插上电脑抓一次包，再把真实的报错和日志拍在它面前。 附 A / 稳定性与对照测试（ESP32-C5-N8R8 · 固件 v5.3） 以下数据均在装入 3D 打印外壳的真实硬件上采集，周边无关热点名称与完整 MAC 已脱敏： 连续长跑 ：高密度无线环境约 5 分钟，抓 2,827 个 Wi-Fi 帧 （2.4G 1,862 / 5G 965）与 24,573+ 个 BLE 广播 ， dropped_slots = 0 ，硬件层另拦截坏帧 7,241；最低剩余堆 92,420 B，稳态波动仅 12 B。原生实抓 5GHz 36/44/149/153/157 信道与中文 SSID。 真实摄像模块 12 秒激励 ：12 秒累计上行 57,257 B （单桶峰值 14,540 B），上行突发严格呈 1454 B 满包整数倍； 未按节拍拍手时相关度 r = 0.15 。 装壳对照 ：装壳前后双频 RSSI 差异 CH153 +0.14 dB、CH36 +1.20 dB，PLA 外壳无显著屏蔽衰减。 走廊无线实测 ：捕获 24 台设备（2.4G 8 / 5G 9 / BLE 7），检出 2 台离主 Find My 信标；17 台 Wi-Fi 上行均为 0。 附 B / 和市售方案的位置关系 image 1800×675 49.6 KB 附 C / 边界说明 无线静默不代表绝对安全 ：纯插卡本地录像的镜头不发射任何信号，射频原理上无法检出，必须配合光学排查，因此全局不设「安全 / SAFE」徽标。 不覆盖蜂窝直连与纯音频设备 ：走 4G/5G 流量卡上传的设备不经过局域网帧，无镜头的纯录音器也不产生猫眼反光。 不宣称精确方位角 ：单板天线没有到达角能力，界面上的钟点方位是强弱粗算的参考值、距离为估算；判断具体位置请用「原地转一圈看衰减」的遮挡法自行验证。 物理核验红线 ：断电验真仅限拔可移动插头、拔取电卡或关闭可见开关， 严禁自行拆卸 220V 墙面插座面板或徒手抠挖可疑镜头 。 v2 规划 ：暂未集成霍尔磁传感器（贴近检测强磁 GPS 定位器）与机身实体红光补盲灯珠。 附 D / 版本迭代 Web v5.6（2026-12-23） ：MQTT 握手超时 3.5s → 9s 并支持 3 次自动重试、移除实测不通的备用节点、横幅实时显示重试次数；新增「重新连接」按钮。 Web v5.5 & 野外 MQTT 样本（2026-12-22） ：公网静态工作台上线；完成走廊 MQTT 移动巡检（24 台设备 + 有线监控阴性对照）；新增三态胶囊、折叠扫描记录与卷宗多目标连续夹入。 Web v5.4 & 双提示词（2026-12-21） ：零预填待机态与「载入 / 退出样本」对称交互；多轮自由追问；录屏邻网打码。 Firmware v5.3 & Web v5.3（2026-12-20） ：修复 NimBLE 小端 MAC 反转；拆 32+32 槽分区并过滤 CRC 坏帧，丢槽 625 → 0；把假罗盘改为全向强弱环 ＋ 参考方位（界面标注为估算值）；完成 34 dB 拉距实测。 PRIVACY NEEDS PROOF. 安全感不该建立在「关灯瞎照一圈没看见红点」的侥幸上，也不该建立在玄学芯片海报的恐吓上。希望这枚装在 3D 打印小壳子里的 ESP32-C5，能让每一个独自住进陌生房间、背起书包出发的人， 多一份踏实、克制、有据可查的底气 。",
+    "excerpt": "1. 个人介绍 大家好，我是来自桂林电子科技大学的一名学生，平常喜欢自己折腾一些小东西。这个项目是我独立完成，从选开发板、写固件、搭网页，到量尺寸、打外壳，都是一点点试出来的。期间也让我从一个只会敲代码的软件选手逐渐体验到了独立开发一整个项目的乐趣。也希望通过 trae 此次大赛来学习到更多的知识，结交广大可爱的网友 ~ 最近有个朋友闲聊的时候和我抱怨，她经常出去旅游，有时候想住便宜点的酒店和民宿，但总怕被偷拍，又不知道网上那些探测小工具到底靠不靠谱。她说完我自己也愣了一下——我出差、旅游住进一个新的房间时，其实也有同样的念头，只是男生不太会讲出口。 我开始研究网上售卖的那些工具，发现其实便宜的很鸡肋，贵的又感觉没必要，于是我想，…",
+    "title": "【AI 硬件赛道】口袋哨兵 PocketVigil：让每一次独自住宿与出行，都有据可查！",
+    "postUrl": "https://forum.trae.cn/t/topic/616917"
+  },
+  "media": {
+    "images": [
+      "https://forum.trae.cn/images/emoji/twitter/wink.png?v=15",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/c/8/8c83b932a6211d64f23ed674f013c9b61391545b.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/c/8/8c83b932a6211d64f23ed674f013c9b61391545b_2_690x460.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/0/0/90030cb4afda54ff8d4bc5c7fb8998f331c7a92a.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/0/0/90030cb4afda54ff8d4bc5c7fb8998f331c7a92a_2_333x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/1/5/515ebc49ffdd408ab4a78b56455fbe80b72f2bb0.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/1/5/515ebc49ffdd408ab4a78b56455fbe80b72f2bb0_2_333x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/d/a/8da4bb8db475eeaa6ea6863d4bac149f3b14a700.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/d/a/8da4bb8db475eeaa6ea6863d4bac149f3b14a700_2_690x460.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/1/8/8185ad988be5f020acb257a71370869f08b4ac8a.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/1/8/8185ad988be5f020acb257a71370869f08b4ac8a_2_690x460.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/a/5/7a55fe059bb60507d794a8e190e0f40ad782558b.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/a/5/7a55fe059bb60507d794a8e190e0f40ad782558b_2_690x460.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/1/6/91646d48aad4b344857a3c6bea32d5b4031a9881.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/1/6/91646d48aad4b344857a3c6bea32d5b4031a9881_2_690x460.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/6/6/966170581c583f788bf02b619bfff28caa3b2295.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/6/6/966170581c583f788bf02b619bfff28caa3b2295_2_690x460.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/e/a/2eabefa63c102590850e9bc90cf1231118845220.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/e/a/2eabefa63c102590850e9bc90cf1231118845220_2_333x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/b/7/bb7c455ec874c034d0ca4613a2dbe34e5eca6075.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/b/7/bb7c455ec874c034d0ca4613a2dbe34e5eca6075_2_333x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/a/3/da334d3c6ea821c6a26bf046dfea5b51f32a82e7.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/d/a/3/da334d3c6ea821c6a26bf046dfea5b51f32a82e7_2_658x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/f/a/5fabfe7e3ae8935bb78d2c6ad0917ad1a7b7b915.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/f/a/5fabfe7e3ae8935bb78d2c6ad0917ad1a7b7b915_2_689x388.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/9/e/c9e58703f7018467a6a8c953b575f66679356f20.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/9/e/c9e58703f7018467a6a8c953b575f66679356f20_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/f/e/2feed2828152fd182ec120f8693b55ad55f5cc9d.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/f/e/2feed2828152fd182ec120f8693b55ad55f5cc9d_2_690x388.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/d/a/adaef316613f602608c989f4447bd2771734f3f9.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/d/a/adaef316613f602608c989f4447bd2771734f3f9_2_581x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/e/9/3e9277f0288bffd30b7d9ac53b8769a1fc5c3935.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/e/9/3e9277f0288bffd30b7d9ac53b8769a1fc5c3935_2_529x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/a/b/5/ab5b72283e0483f24825e9bf254b83565e4a14e9.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/a/b/5/ab5b72283e0483f24825e9bf254b83565e4a14e9_2_690x445.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/e/4/fe44ae3112a12fa76d4ae435400276113c5a9c98.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/e/4/fe44ae3112a12fa76d4ae435400276113c5a9c98_2_654x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/6/f/06f9ddd823cc579b48fde3e79c465d0c767ec66f.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/6/f/06f9ddd823cc579b48fde3e79c465d0c767ec66f_2_690x477.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/b/c/5bc21f4252d1cb6b4ae4780678ac0903cfc9ed7a.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/1/e/c1ec5a0e2d111038aca98fde1669ac3710eee839.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/d/0/a/d0a490ec4f57f6e4455e6dc997e010394ec98005.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/1/0/b1070530b0aad73c346313fe6cc19861508ae0b5.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/1/0/b1070530b0aad73c346313fe6cc19861508ae0b5_2_690x302.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/4/9/b495bd7a8e6659518cd35420e933e72fde3f6497.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/2/b/e2bc118131f541062a1254a13911b214a1bebce1.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/2/b/e2bc118131f541062a1254a13911b214a1bebce1_2_690x321.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/1/f/e1fac987ba7728a9a369d0d149186034a9c5b9a6.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/1/f/e1fac987ba7728a9a369d0d149186034a9c5b9a6_2_593x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/8/2/2/8224ff7f3affb70d76ab5bc568b8d337b227efe1.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/8/2/2/8224ff7f3affb70d76ab5bc568b8d337b227efe1_2_652x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/e/7/5e79d7c8c10f6654c93d3a5535641af55754f0c4.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/e/7/5e79d7c8c10f6654c93d3a5535641af55754f0c4_2_333x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/5/8/75817d8230dac6db4010328ca4e815c2c23539a9.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/5/8/75817d8230dac6db4010328ca4e815c2c23539a9_2_287x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/4/9/54974b5f5c1d083617ed765889ddfb51d3313878.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/4/9/54974b5f5c1d083617ed765889ddfb51d3313878_2_329x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/c/f/1cf97d514c0a9bfd883e45aa1874db41028b689a.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/c/f/1cf97d514c0a9bfd883e45aa1874db41028b689a_2_690x258.png"
+    ],
+    "videos": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/f/5/bf5a8514d95db13a875df2c25fb2783de3c479d8.mp4",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/6/6/466ffa6ebb9e70bb619763c7faaf83202c5b4e6c.mp4",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/7/4/b742acc77eefa1ca968a3c3e25f37715fd20843b.mp4"
+    ],
+    "experienceLinks": [
+      "https://37r2orbp9e8fifffxlx.traesite.cn"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/616917",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "独自旅游住宿便宜酒店民宿时怕被偷拍，网上探测小工具是否靠谱无从判断",
+  "extraction": {
+    "problem": {
+      "confidence": "strong",
+      "evidence": "她经常出去旅游，有时候想住便宜点的酒店和民宿，但总怕被偷拍，又不知道网上那些探测小工具到底靠不靠谱",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:55.910Z"
+    },
+    "audience": {
+      "confidence": "strong",
+      "evidence": "每一个独自住进陌生房间、背起书包出发的人",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:55.910Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "打开工作台（零预填待机）→ 接入硬件或载入演练样本 → 01 页看待查目标 → 点「拍手 12 秒验真」并真的拍两下手",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:55.910Z"
+    },
+    "technology": {
+      "confidence": "strong",
+      "evidence": "一枚钥匙扣大小的 ESP32-C5 双频被动嗅探硬件 ＋ 一个免安装的浏览器工作台",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:55.910Z"
+    }
+  },
+  "audience": "独自住进陌生房间、背起书包出行的人",
+  "interaction": "打开工作台→接入硬件或载入演练样本→看待查目标→拍手/拔电验真→光学补盲→脱敏导出存证归档",
+  "technology": "ESP32-C5 双频被动嗅探硬件，免安装浏览器工作台；USB WebSerial 本地直连，TRAE 一键部署"
+}

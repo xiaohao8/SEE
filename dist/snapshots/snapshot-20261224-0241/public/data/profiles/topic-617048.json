@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617048,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617048",
+  "sourceUpdatedAt": "2026-12-23T11:14:36.187Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "59d236aa9e34f9a71b204fe2b5ece708f91e3d5eda4441cebf37e9f55223e428",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u1755247928939392",
+  "mediaStatus": {
+    "images": 26,
+    "videos": 0,
+    "experienceLinks": 0,
+    "sourceLinks": 26
+  },
+  "content": {
+    "text": "1. 个人介绍 学校 + 专业 ：【辽宁冶金职业技术学院 · 信息工程系 / 大数据技术 · 大2】 zone_page2_full 1599×3770 355 KB zone_page1_full 1599×6764 861 KB zone_list 1599×1668 247 KB zone_fixed_top 1622×831 115 KB zone_fixed_bottom 1622×831 144 KB review_console 1599×902 89.8 KB nav_dropdown_chinese 1622×831 56.6 KB login_page_pink 1599×1067 94 KB login_page_new 1599×1067 92.1 KB login_page_final 1622×831 86.4 KB homepage_full 1599×2534 169 KB home_full 1599×2534 172 KB animal_detail 1599×1358 104 KB 基础信息 ：我是【祝金玉】，【我是一个想把课程所学的技术变成现实的专科生\"】。编程年限约【2】年，用 TRAE 做完整项目【2】个月。标签：全栈实践者 / 喜欢把痛点做成能用的小系统。 开放补充 第一次意识到\"这事得有人管\" ：去年冬天在校门外看到一只后腿受伤的猫，围了七八个人，有人拍照、有人发朋友圈，但没人知道该联系谁、送去哪。两天后再经过，猫已经不在了。那一刻我意识到，缺的不是爱心，是 一个能承接\"发现—救助—安置—领养\"的通道 。后来发现身边做救助的同学全靠微信群转发、私聊问\"有没有人要\"，领养人资质凭感觉，后续没有任何记录。 第一个用户 ：我自己和同班同学【杨静炜】。/ 他现在用【微信群 + 朋友圈转发 + 私聊】凑合，领养靠熟人介绍，动物健康和疫苗情况全靠对方口头保证。 没有这个作品，TA 今天会怎么办 ：继续在群里刷屏等运气，一只动物从被发现到有人接手常常要一周以上，中间没有任何人跟进进度。 一个数字 / 一句原话 ：“以前转发一只猫要等一周，现在平台上当天就有志愿者接单。” / 开发【5】小时，改了【3】版，现在【10】个人在用。 2. 产品简介 是什么 ：一套面向全社会的 流浪动物救助公益 Web 系统 （SSM + JSP，浏览器直接访问，PC / 手机自适应），把\"报备—救助—安置—领养—捐赠\"做成一条可追踪、可溯源的公益闭环。平台纯公益，无交易、无付费、无广告。 面向谁 爱心市民：街头发现流浪/受伤动物时一键报备，随时查进度 入驻志愿者：按地区接单、更新救助进度、参与领养初审 救助站管理员：录入待领养动物、复审领养资格、签收捐赠物资 平台管理员：志愿者审核、终审、风控与数据总览 功能清单 模块 核心能力 救助报备 多图上传、动物类型/状态、地区+详细地点、紧急标记、匿名报备 → 自动生成工单号 RCyyyyMMdd0001 工单追踪 待接单→已接单→救助中→已救助→送医中→已安置→已归档/失败，每步进度公开可查，手机号脱敏 领养公示 按猫/狗/其他、性别、绝育、关键词筛选；详情含救助履历、健康标签、性格与领养要求 三级审核 志愿者初审 → 救助站复审 → 平台终审 → 预约家访 → 领养成功；驳回必填原因，状态全程可查 物资募集 站点发布需求（急需程度/缺口/进度），捐赠人线下送达后线上登记，站点签收，全部公开公示 志愿者工作台 报名入驻、本地区待接工单、接单/拒绝、进度更新 个人中心 我的报备、我的领养、我的捐赠、我的收藏、消息通知 后台管理 账号与志愿者审核、内容下架、数据总览 用户路径 发现流浪动物 → 提交报备（得工单号）→ 志愿者接单并公开更新进度 → 送医/安置 → 站点录入待领养档案 → 用户提交实名领养申请 → 三级审核 + 家访 → 领养成功公示 → 物资募集与捐赠签收全程公示 配图建议 ：用 docs/demo/ 里已有的截图 —— 领养专区、动物详情、三级审核工作台、登录页。 3. 体验地址（三选一，建议方案 B） 这个作品是 Java Web 服务（Tomcat + MySQL） ，不是纯静态页面，所以： 方案 A：一键部署 —— 需要能跑 Java 容器的托管环境；插件市场的一键部署偏静态前端，直接部署 JSP 会失败，不建议硬套。 方案 B（推荐）：做一份单文件 HTML 交互原型 —— 我把现有 5 个核心页面（首页 / 报备 / 领养专区 / 申请与审核 / 物资公示）转成一个无需安装、双击即开的 HTML，保留现有珊瑚粉视觉风格与操作流程，上传社区即可体验。 方案 C：已有服务器 —— 打包 war 丢到公网 Tomcat 9 + 云数据库，把 http://域名/adopt 作为体验地址。 告诉我要不要做方案 B，我直接产出这个 HTML 文件。 4. 演示视频脚本（约 4 分钟，按现有页面录制） 时间 内容 0:00–0:25 首页：公益定位、数据公示、四大入口 0:25–1:10 报备：上传现场照片、选状态、填地点 → 得到工单号 → 未登录状态下公开查进度 1:10–1:50 志愿者 user01 登录 → 工作台接单 → 更新\"已救助→送医中\"，公众页实时可见 1:50–2:40 领养专区筛选 → 动物详情（健康标签、救助履历）→ 提交实名领养申请 2:40–3:40 三级审核：志愿者初审 → 站点复审 → 管理员终审 → 预约家访 → 领养成功公示 3:40–4:20 物资：需求榜 → 捐赠登记（实物照片）→ 站点签收 → 公示记录 4:20–4:40 后台：账号/志愿者审核、数据总览 5. TRAE 实践过程 开发关键步骤截图（≥3 张） ：除了上面的成品截图，再补 2–3 张\"过程类\"截图 —— 需求拆解对话、报错修复前后、模块联调成功。可以直接从你本地 TRAE 对话记录里截。 Session ID（≥3 个） ：在 TRAE 里双击对应任务对话复制。建议挑这三段：① 需求文档细化与建表 ② 救助工单 + 领养三级审核开发 ③ 乱码/图片修复。我这边拿不到你客户端的 Session ID，需要你复制。 踩坑与解决（可直接写进正文） Mapper 通配扫描在本机失效 ，所有新 DAO 报找不到 → 改为在 mybatis-config.xml 里逐个显式登记 Mapper，问题消失。 页面中文乱码 ：局部导航栏变成 å®... ，列表内容却正常 → 定位到被静态包含的 header.jsp 没声明编码，补 pageEncoding 并在 web.xml 加全局 jsp-config ，清编译缓存重启。 图片全部 404 ：旧页面用 /images/xxx 绝对路径，应用部署在 /adopt 下必然失效 → 统一加 contextPath ；同时因为浏览器缓存旧 CSS 导致图片被原图裁切成\"模糊一片\"，用版本号 style.css?v=xxx 解决。 接口 500 报参数名解析失败 ：编译时缺 -g ，Spring 读不到 @RequestParam 名字 → 编译参数补 -g 。 一动物多条在审申请 ：用 UPDATE animal SET status=2 WHERE id=? AND status=1 的原子占用 + 唯一性校验，把并发抢单堵在数据库层。 心得（一句） ：TRAE 最大的价值不是\"帮你写代码\"，而是把\"想清楚流程\"和\"落成可跑的系统\"之间的时间压缩到可以一个人完成 —— 但规则（状态机、权限、唯一约束）必须自己想明白，否则 AI 会写出能跑却守不住公益底线的逻辑。",
+    "excerpt": "1. 个人介绍 学校 + 专业 ：【辽宁冶金职业技术学院 · 信息工程系 / 大数据技术 · 大2】 zone_page2_full 1599×3770 355 KB zone_page1_full 1599×6764 861 KB zone_list 1599×1668 247 KB zone_fixed_top 1622×831 115 KB zone_fixed_bottom 1622×831 144 KB review_console 1599×902 89.8 KB nav_dropdown_chinese 1622×831 56.6 KB login_page_pink 1599×1067 94 KB login_pa…",
+    "title": "流浪动物救助公益平台",
+    "postUrl": "https://forum.trae.cn/t/topic/617048"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/0/c/70c3ca87393aa5309526fb52334db2ed0e247936.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/0/c/70c3ca87393aa5309526fb52334db2ed0e247936_2_212x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/f/3/ff31d6fc808ca415888880a015d45144e8c7a626.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/f/3/ff31d6fc808ca415888880a015d45144e8c7a626_2_118x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/4/8/2487e3e833a2f63d54abee83e7ecad99df87df5c.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/4/8/2487e3e833a2f63d54abee83e7ecad99df87df5c_2_479x500.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/9/e/19e13cdb9f60b569f1bb928469f55eb7c3a0dc0c.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/9/e/19e13cdb9f60b569f1bb928469f55eb7c3a0dc0c_2_690x353.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/a/9/ba992af57104ea1bcf94956c6e13d10c9f6f4239.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/a/9/ba992af57104ea1bcf94956c6e13d10c9f6f4239_2_690x353.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/b/2/7b2c82127065e3f913e38d045c2abd43e74fe422.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/b/2/7b2c82127065e3f913e38d045c2abd43e74fe422_2_690x389.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/7/8/f784db10362ab905e0478ab055ad8f7823e3f1af.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/7/8/f784db10362ab905e0478ab055ad8f7823e3f1af_2_690x353.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/a/2/ca2fb44f15e77bf21e7954f9a7d867c09782df15.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/a/2/ca2fb44f15e77bf21e7954f9a7d867c09782df15_2_690x460.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/4/d/2/4d269bfc463699593a6aabd5367afd6c302e85a6.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/4/d/2/4d269bfc463699593a6aabd5367afd6c302e85a6_2_690x460.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/8/c/58cd171c5611d4c7e4083dcb55687ae347981e38.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/8/c/58cd171c5611d4c7e4083dcb55687ae347981e38_2_690x353.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/7/e/e7e9fc16e5301361e8ed651b82e63841011db515.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/7/e/e7e9fc16e5301361e8ed651b82e63841011db515_2_315x499.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/0/e/90ef7a695627b161482dc71a45c08809b2bb6d75.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/0/e/90ef7a695627b161482dc71a45c08809b2bb6d75_2_315x499.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/7/3/9/739f3091423e63e1b270d4c8d637f093f4723e2f.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/7/3/9/739f3091423e63e1b270d4c8d637f093f4723e2f_2_588x500.jpeg"
+    ],
+    "videos": [],
+    "experienceLinks": []
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617048",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "救助靠微信群转发、私聊承接，领养人资质凭感觉，后续没有任何记录",
+  "extraction": {
+    "problem": {
+      "confidence": "strong",
+      "evidence": "领养人资质凭感觉，后续没有任何记录",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.850Z"
+    },
+    "audience": {
+      "confidence": "strong",
+      "evidence": "爱心市民：街头发现流浪/受伤动物时一键报备，随时查进度",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.850Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "发现流浪动物 → 提交报备（得工单号）→ 志愿者接单并公开更新进度",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.850Z"
+    },
+    "technology": {
+      "confidence": "strong",
+      "evidence": "SSM + JSP，浏览器直接访问",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:30.850Z"
+    }
+  },
+  "audience": "爱心市民、入驻志愿者、救助站管理员、平台管理员",
+  "interaction": "发现流浪动物后提交报备得到工单号，志愿者接单并公开更新进度，送医安置后走三级审核与领养公示",
+  "technology": "SSM + JSP 的 Java Web 服务，Tomcat + MySQL，浏览器直接访问，PC/手机自适应"
+}

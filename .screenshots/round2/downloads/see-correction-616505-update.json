@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "kind": "see-correction-request",
+  "requestId": "9d869634-dc66-4c2f-8c17-f10480b5a36b",
+  "createdAt": "2026-12-23T16:12:09.851Z",
+  "topicId": 616505,
+  "requestType": "update",
+  "claim": "E2E 验证：请更新公开摘要。",
+  "evidenceUrl": null,
+  "requesterNote": null,
+  "snapshotGeneratedAt": "2026-12-23T14:46:43.262Z",
+  "currentStation": {
+    "title": "社会公益|安家 · 基于AIGC与Three.js及3D建模的居家适老化设计改造工具",
+    "sourceUrl": "https://forum.trae.cn/t/topic/616505"
+  },
+  "submission": {
+    "state": "not-submitted",
+    "contactConfigured": false
+  },
+  "disclaimer": "此文件仅在本机生成，不会自动发送或建立处理记录；仅填写你同意放入此 JSON 的公开信息。"
+}

@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T15:16:19.215Z",
+  "snapshotGeneratedAt": "2026-12-23T14:46:43.262Z",
+  "stationCount": 59,
+  "relationCount": 147,
+  "relationOrigin": "copied-public/data/relations.json",
+  "sourceFiles": [
+    {
+      "path": "public/app.js",
+      "status": "copied",
+      "includedAs": "public/app.js",
+      "sha256": "4f0be3d8854e8d4602130ed9378f8ed83399dccafd72c305fc346e74d9cfca3e",
+      "sizeBytes": 42802
+    },
+    {
+      "path": "public/data/corrections.json",
+      "status": "copied",
+      "includedAs": "public/data/corrections.json",
+      "sha256": "54899559862c30e95136c7d2c6914ca77dd8ad244d294f835951963ddf4f375f",
+      "sizeBytes": 786
+    },
+    {
+      "path": "public/data/diff-inline.js",
+      "status": "copied",
+      "includedAs": "public/data/diff-inline.js",
+      "sha256": "b88c36bc93c0090060e71c22cbdcbb8e6f636b06dcb42242732565bf0845fe52",
+      "sizeBytes": 441974
+    },
+    {
+      "path": "public/data/diff.json",
+      "status": "copied",
+      "includedAs": "public/data/diff.json",
+      "sha256": "2814838272d8109ca5bd6c9b3175af861824e9f8e7490d0ddd23d92f10e26681",
+      "sizeBytes": 441948
+    },
+    {
+      "path": "public/data/patrol-history.json",
+      "status": "copied",
+      "includedAs": "public/data/patrol-history.json",
+      "sha256": "2d04e6bc4bb242ac39f7957329a0b7342dd3291d6a91b2473a5e7061430aa28a",
+      "sizeBytes": 34369
+    },
+    {
+      "path": "public/data/preview.json",
+      "status": "copied",
+      "includedAs": "public/data/preview.json",
+      "sha256": "3b1beadd6b207ba4473aebbaaa0ff9c5978023873c8e2579608731f72cba18f3",
+      "sizeBytes": 220
+    },
+    {
+      "path": "public/data/profiles/topic-616505.json",
+      "status": "copied",
+      "includedAs": "public/data/profiles/topic-616505.json",
+      "sha256": "41565c573af9d4b6f66d0e3129a8a4206d21c9c5fdbc1134a8f113febffd8129",
+      "sizeBytes": 15672
+    },
+    {
+      "path": "public/data/profiles/topic-617037.json",
+      "status": "copied",
+      "includedAs": "public/data/profiles/topic-617037.json",
+      "sha256": "e6077b518b5307b3cf0ce4e7583882f6e5d804edc53890617570164b001faa3e",
+      "sizeBytes": 12781
+    },
+    {
+      "path": "public/data/profiles/topic-617039.json",
+      "status": "copied",
+      "includedAs": "public/data/profiles/topic-617039.json",
+      "sha256": "871ed84625c55c8c56630f6ba12185bb9c1fc439501c393df86ca3731dcb60fb",
+      "sizeBytes": 18400
+    },
+    {
+      "path": "public/data/profiles/topic-617040.json",
+      "status": "copied",
+      "includedAs": "public/data/profiles/topic-617040.json",
+      "sha256": "0abd96c0ad6c91b875d706e5a117b4981414c6fa52e290dadcb59eb219983239",
+      "sizeBytes": 4592
+    },
+    {
+      "path": "public/data/profiles/topic-617044.json",
+      "status": "copied",
+      "includedAs": "public/data/profiles/topic-617044.json",
+      "sha256": "9c20ce7be4ce6a084ba85d162b390c920c1b0392c1d3ed31b2cb798248ae05c1",
+      "sizeBytes": 11033
+    },
+    {
+      "path": "public/data/profiles/topic-617045.json",
+      "status": "copied",
+      "includedAs": "public/data/profiles/topic-617045.json",
+      "sha256": "f58a30e02fb7bdec44bc8d6fb63a990cb51906087236100d973487ac1ba48ce6",
+      "sizeBytes": 5393
+    },
+    {
+      "path": "public/data/profiles/topic-617046.json",
+      "status": "copied",
+      "includedAs": "public/data/profiles/topic-617046.json",
+      "sha256": "bb8c4b74cd190b9fea4b748946f671070b000c927bc45a77ba11b53f17b0ad3c",
+      "sizeBytes": 11556
+    },
+    {
+      "path": "public/data/profiles/topic-617056.json",
+      "status": "copied",
+      "includedAs": "public/data/profiles/topic-617056.json",
+      "sha256": "766edbd9856153a4e31a5462cb032291a0713f81bf6c2b9e20f6f12347e0596e",
+      "sizeBytes": 3084
+    },
+    {
+      "path": "public/data/profiles/topic-617102.json",
+      "status": "copied",
+      "includedAs": "public/data/profiles/topic-617102.json",
+      "sha256": "a8cf812168d3ffb6c3bb17b1524c7866699d77ce9ca203ea22b4d5d2eb7e4659",
+      "sizeBytes": 10189
+    },
+    {
+      "path": "public/data/profiles/topic-617107.json",
+      "status": "copied",
+      "includedAs": "public/data/profiles/topic-617107.json",
+      "sha256": "8550f57bb0b891c183c16e113587f5947e0b3ab17aa3896beb22e50c3f966397",
+      "sizeBytes": 7356
+    },
+    {
+      "path": "public/data/relations.json",
+      "status": "copied",
+      "includedAs": "public/data/relations.json",
+      "sha256": "a4eb7a577fabb67a41df9ae116126973ac7dfcbf4e87c5d34b49b0805a73633c",
+      "sizeBytes": 496247
+    },
+    {
+      "path": "public/data/stations-bootstrap.js",
+      "status": "copied",
+      "includedAs": "public/data/stations-bootstrap.js",
+      "sha256": "c15736f7570e8a2cf7d530805ef89c677af02d80e444d3a08026a6acfd0f59f4",
+      "sizeBytes": 99675
+    },
+    {
+      "path": "public/data/stations-inline.js",
+      "status": "copied",
+      "includedAs": "public/data/stations-inline.js",
+      "sha256": "0e6287fc40c4c7948209588432d76a4e4406111a1ffd317897789485c70f57f1",
+      "sizeBytes": 99679
+    },
+    {
+      "path": "public/data/stations.json",
+      "status": "copied",
+      "includedAs": "public/data/stations.json",
+      "sha256": "9f29dc0e8d1c94eb5979a80b25ff0cac14f18f20ba0b9b9a7b36e3b3221d6a5e",
+      "sizeBytes": 99649
+    },
+    {
+      "path": "public/index.html",
+      "status": "copied",
+      "includedAs": "public/index.html",
+      "sha256": "0da6098b473ca2b0e2bc195062442325dce5c25aec61c062e66abe07916d3199",
+      "sizeBytes": 13128
+    },
+    {
+      "path": "public/lib/gate.js",
+      "status": "copied",
+      "includedAs": "public/lib/gate.js",
+      "sha256": "13937fca4f1d73328aedf5056ec0a9bf6b8ef181cf3870ed4c0c7b9d46f810b0",
+      "sizeBytes": 1926
+    },
+    {
+      "path": "public/lib/map-layout.js",
+      "status": "copied",
+      "includedAs": "public/lib/map-layout.js",
+      "sha256": "7d388d60b67ddb6fd0cc96de347737892c0283db78783a01c98176fc6ce2882f",
+      "sizeBytes": 5263
+    },
+    {
+      "path": "public/lib/route.js",
+      "status": "copied",
+      "includedAs": "public/lib/route.js",
+      "sha256": "3c40b488eb9cfe46c6849fbe7c878b4b81cb46221fb732a5e2793f0aa7839a7c",
+      "sizeBytes": 2651
+    },
+    {
+      "path": "public/styles.css",
+      "status": "copied",
+      "includedAs": "public/styles.css",
+      "sha256": "dd89ccb16faa2e427385ccd94b539ab5cfe4e72689406fdb09d64cc08cef97d0",
+      "sizeBytes": 38312
+    },
+    {
+      "path": "config/site.json",
+      "status": "copied",
+      "includedAs": "config/site.json",
+      "sha256": "783a20236b1282adff91a9d15ee0f9dc2910331fcd658537c5fe3f8222bf1c08",
+      "sizeBytes": 334
+    },
+    {
+      "path": "data/connected.json",
+      "status": "copied",
+      "includedAs": "data/connected.json",
+      "sha256": "7060c267c912e3156b87c646e3bc970eac1ac8bdd964cf0a794b83e6f1250614",
+      "sizeBytes": 42
+    },
+    {
+      "path": "data/seed-stations.json",
+      "status": "copied",
+      "includedAs": "data/seed-stations.json",
+      "sha256": "12a53728858e6553f445540dd5a41a1b1e4c72bcb011d532722cf657e92576d8",
+      "sizeBytes": 292
+    }
+  ],
+  "generatedFiles": []
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "kind": "see-correction-request",
+  "requestId": "3bccc6fc-232e-4f7d-af9a-1f64835eee0d",
+  "createdAt": "2026-12-23T17:20:25.034Z",
+  "topicId": 617103,
+  "requestType": "update",
+  "claim": "UI 验收：请更新公开信息。",
+  "evidenceUrl": null,
+  "requesterNote": null,
+  "snapshotGeneratedAt": "2026-12-23T14:46:43.262Z",
+  "currentStation": {
+    "title": "【学习科研】Tongzhuo · Vesper（同桌 · 阿念）v1.4.0 更新：同桌联通上线，拼桌大厅 + 契约卡 + 双人共演 + 想法拆解导图",
+    "sourceUrl": "https://forum.trae.cn/t/topic/617103"
+  },
+  "submission": {
+    "state": "not-submitted",
+    "contactConfigured": false
+  },
+  "disclaimer": "此文件仅在本机生成，不会自动发送或建立处理记录；仅填写你同意放入此 JSON 的公开信息。"
+}

@@ -1,0 +1,36 @@
+name: ci
+
+# 每次推送到 main / 提 PR 都跑：数据契约 + 档案体检 + 回归测试。
+# 不联网、不采集，任何人在本地 `npm test` 得到的结果应与这里一致。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 数据契约校验
+        run: npm run validate
+
+      - name: 档案体检（占位词 / 引文是否逐字命中原文）
+        run: npm run profiles:audit
+
+      - name: 回归测试
+        run: npm test

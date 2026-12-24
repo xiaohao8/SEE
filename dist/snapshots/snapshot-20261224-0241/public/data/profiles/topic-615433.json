@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "topicId": 615433,
+  "sourceUrl": "https://forum.trae.cn/t/topic/615433",
+  "sourceUpdatedAt": "2026-12-23T13:27:51.485Z",
+  "collectedAt": "2026-12-24T01:54:20.239Z",
+  "contentHash": "40d510b9044f6f5fc5bd2327139e80ad4f4c0a024606afc0ad886914a07ceac6",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": "u2095002374127027",
+  "mediaStatus": {
+    "images": 10,
+    "videos": 1,
+    "experienceLinks": 0,
+    "sourceLinks": 11
+  },
+  "content": {
+    "text": "1.个人介绍 学校+专业：杭州电子科技大学 人工智能 基础信息：一个苦苦的大学生，你擅长什么：画画和研究一些奇奇怪怪的东西；你的年龄：20；性格、特点标签：制作了一些地理小游戏和生物信息研究的大二学生； 开放补充： 你第一次意识到「这事得有人管 / 这个痛点要有人解决」，是什么时候：做科研的时候，机器学习的模型选择，各有特长，不知道选择哪个更好。打数模的时候也有相似问题 如果没有你这个作品，TA今天会怎么办？也许是主观判断 2. 产品简介 是什么 ：同尺是一个多模型评估与选型工作台。它以一份独立评估清单为基准，先审查多条候选路线能否在同一口径下公平比较，再统一复算指标、比较精度与耗时、给出下一步实验建议。它解决的是写报告、做选型之前容易忽略的问题：几张预测表看起来都对齐，却可能一起漏掉同一个应评样本，或者存在真值冲突、分区和口径不一致。同尺把这些证据条件先列清楚，再讨论哪个候选更好。 面向谁 ：手上已有两条以上模型路线或预处理路线，正在写科研报告、数学建模论文或项目答辩的学生和研究人员。 功能 ：1.导入与识别：同时导入独立清单、多条候选预测和配套文档，自动识别清单与候选的角色、字段映射和文档类型，聚合日志只登记为文档，不参与排名。2.证据核验：检查缺失、重复、真值冲突和分区问题，明确给出可比 、不可比、证据不足。3.统一比较：按同一口径复算 RMSE、MAE、R² 等指标，展示覆盖、分组表现、精度×同条件耗时和证据明细，帮助判断哪条路线真正值得选。4.分析与复验：内置 skills 和自动分析报告给出指标建议、误差定位与下一步实验；冻结口径后导入新版本，在留出集复验，并导出能追溯到原始行的证据卡。5.质检二分类与可选 AI：支持阈值扫描、漏检约束和复核预算，AI 默认关闭，只做可选说明，不参与指标计算、候选状态或排序。 使用路径：打开页面 → 定义独立清单 → 导入候选与文档 → 核验可比性 → 比较指标与耗时 → 查看自动分析和下一步 → 冻结口径、留出复验 → 导出证据卡 3. 体验地址： 附件交互式 HTML 文件： 同尺-demo6.0-体验版.html (185.9 KB) 4. 演示视频 BILIBILI：BV1gxU5zaEMw， https://www.bilibili.com/video/BV1gxU5zaEMw?vd_source=db57cb84f212b137474558cd7e433dd5 5. TRAE 实践过程 00 1650×1072 136 KB 02 1936×1276 187 KB image 1846×1116 326 KB ec4b619d0ba6677442b56f1338ed8f80 2124×1592 436 KB 3835f6384a06cc465e1baf9209e35b7c 2310×1640 286 KB 开发流程：我先把我遇到的问题同TRAE讨论，在 TRAE 中把问题确定为先核验证据，再比较模型。随后在同一核心会话中迭代 Demo 0.1–4.2，完成导入、核验、比较和证据导出，加入拖拽导入、可选 AI、界面重构与指标推荐；同时通过 TRAE 推进UI界面产出 8 个界面稿和 9 类异常状态，并配置 Ponytail 技能工具。后续继续补齐文档自动识别、内置 skills、自动分析报告、可视化与二分类冻结复验，形成 Demo 6.0。每个版本均通过测试并封包留存。 Session ID ：6b1168898e7cec1d17804d38、6b1184038e7cec1d17804fc2、6b14191edb4b52b37dde53a5",
+    "excerpt": "1.个人介绍 学校+专业：杭州电子科技大学 人工智能 基础信息：一个苦苦的大学生，你擅长什么：画画和研究一些奇奇怪怪的东西；你的年龄：20；性格、特点标签：制作了一些地理小游戏和生物信息研究的大二学生； 开放补充： 你第一次意识到「这事得有人管 / 这个痛点要有人解决」，是什么时候：做科研的时候，机器学习的模型选择，各有特长，不知道选择哪个更好。打数模的时候也有相似问题 如果没有你这个作品，TA今天会怎么办？也许是主观判断 2. 产品简介 是什么 ：同尺是一个多模型评估与选型工作台。它以一份独立评估清单为基准，先审查多条候选路线能否在同一口径下公平比较，再统一复算指标、比较精度与耗时、给出下一步实验建议。它解决的是写报告、做选型之…",
+    "title": "学习科研｜同尺：先看证据，再选模型",
+    "postUrl": "https://forum.trae.cn/t/topic/615433"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/8/2/28245c50a264a204072eec435592508d06d160e1.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/8/2/28245c50a264a204072eec435592508d06d160e1_2_690x448.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/b/6/0b65b3f1a3a0a2cb6714e193a4150f2235eae774.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/b/6/0b65b3f1a3a0a2cb6714e193a4150f2235eae774_2_690x454.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/d/7/5d70b5e68c8a0c9c384c97e8d39d9232d6091d22.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/d/7/5d70b5e68c8a0c9c384c97e8d39d9232d6091d22_2_690x417.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/6/7/c/67c9a4e709a74d25a629261b3171a25dbcf8ad5a.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/6/7/c/67c9a4e709a74d25a629261b3171a25dbcf8ad5a_2_667x500.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/5/8/7/58772848de87fb0b0ffa52d79966cf81c8c919e1.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/5/8/7/58772848de87fb0b0ffa52d79966cf81c8c919e1_2_690x489.png"
+    ],
+    "videos": [
+      "https://www.bilibili.com/video/BV1gxU5zaEMw?vd_source=db57cb84f212b137474558cd7e433dd5"
+    ],
+    "experienceLinks": []
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/615433",
+    "collectedAt": "2026-12-24T01:54:20.239Z",
+    "method": "public-json-first-post"
+  },
+  "problem": "多条模型路线各有特长，选型缺统一口径；预测表表面对齐却可能漏样本、真值冲突、口径不一致",
+  "extraction": {
+    "problem": {
+      "confidence": "strong",
+      "evidence": "机器学习的模型选择，各有特长，不知道选择哪个更好",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:55.910Z"
+    },
+    "audience": {
+      "confidence": "strong",
+      "evidence": "手上已有两条以上模型路线或预处理路线，正在写科研报告、数学建模论文或项目答辩的学生和研究人员",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:55.910Z"
+    },
+    "interaction": {
+      "confidence": "strong",
+      "evidence": "打开页面 → 定义独立清单 → 导入候选与文档 → 核验可比性 → 比较指标与耗时",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:55.910Z"
+    },
+    "technology": {
+      "confidence": "medium",
+      "evidence": "附件交互式 HTML 文件",
+      "source": "public-json-first-post",
+      "appliedAt": "2026-12-24T01:58:55.910Z"
+    }
+  },
+  "audience": "已有两条以上模型路线或预处理路线，正在写科研报告、数学建模论文或项目答辩的学生和研究人员",
+  "interaction": "打开页面→定义独立清单→导入候选与文档→核验可比性→比较指标与耗时→查看分析→冻结口径复验→导出证据卡",
+  "technology": "交互式 HTML 文件；AI 默认关闭，只做可选说明"
+}

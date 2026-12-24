@@ -1,0 +1,59 @@
+name: 提交作品
+description: 提交一个希望进入 SEE 公开作品索引的作品
+title: "[作品] "
+labels:
+  - work-submission
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢提交作品。提交后由维护者审核，公开展示前会进入作品索引。
+        请只填写适合公开展示的信息，不要提交密码、Token 或其他敏感信息。
+  - type: input
+    id: work-title
+    attributes:
+      label: 作品标题
+      description: 公开展示时使用的作品名称
+      placeholder: 例如：一个帮助整理灵感的小工具
+    validations:
+      required: true
+  - type: textarea
+    id: work-summary
+    attributes:
+      label: 一句话简介
+      description: 用一句话说明作品做什么
+      placeholder: 例如：把零散想法整理成可继续编辑的卡片。
+    validations:
+      required: true
+  - type: input
+    id: work-source
+    attributes:
+      label: 原帖或体验入口
+      description: 作品原帖或可以直接体验的公开链接
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: work-author
+    attributes:
+      label: 作者
+      description: 作者昵称或团队名称
+      placeholder: 你的昵称或队名
+    validations:
+      required: true
+  - type: input
+    id: work-tags
+    attributes:
+      label: 标签
+      description: 用逗号或顿号分隔，最多 8 个
+      placeholder: 工具, 设计, AI
+    validations:
+      required: false
+  - type: input
+    id: work-demo
+    attributes:
+      label: 体验入口
+      description: 如果上面的链接是原帖，请在这里补充独立体验入口
+      placeholder: https://...
+    validations:
+      required: false

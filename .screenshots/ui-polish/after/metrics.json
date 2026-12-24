@@ -1,0 +1,28 @@
+{
+  "home": {
+    "status": "59 站公开快照 · connected 0（尚未核验）",
+    "heroTitle": "SEE 是一座诚实的公开作品群岛。每一个作品，都值得被看见。",
+    "heroTitleSize": "56px",
+    "heroTitleWeight": "650",
+    "panelRadius": "28px",
+    "panelBg": "radial-gradient(70% 90% at 88% 18%, rgba(232, 192, 122, 0.09), rgba(0, 0, 0, 0) 62%), radi",
+    "mapNodes": 59,
+    "mapHeight": 618,
+    "discoveryCards": 8,
+    "diffChips": [
+      "1新增",
+      "0字段变化",
+      "1移除",
+      "0状态变化",
+      "关系新增 10 · 变化 25 · 移除 11"
+    ],
+    "healthCards": 5,
+    "filterSelects": 4,
+    "sortSelect": true,
+    "correctionOptions": 59,
+    "toast": "",
+    "toastShown": false
+  },
+  "exceptions": [],
+  "consoleErrors": []
+}

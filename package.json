@@ -1,0 +1,24 @@
+{
+  "name": "see-relay-stations",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "collect": "node scripts/collect.mjs",
+    "collect:profiles": "node scripts/collect-profiles.mjs",
+    "profiles:audit": "node scripts/apply-profile-fields.mjs --audit",
+    "coverage": "node scripts/coverage-report.mjs",
+    "gaps": "node scripts/profile-gaps.mjs",
+    "site:url": "node scripts/set-site-url.mjs",
+    "patrol": "node scripts/patrol.mjs",
+    "refresh": "node scripts/refresh.mjs",
+    "archive": "node scripts/archive.mjs",
+    "standalone": "node scripts/build-standalone.mjs",
+    "validate": "node scripts/validate.mjs",
+    "snapshot": "node scripts/collect.mjs && node scripts/collect-profiles.mjs && node scripts/apply-profile-fields.mjs --audit && node scripts/profile-gaps.mjs && node scripts/coverage-report.mjs && node scripts/validate.mjs",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\""
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "topicId": 617037,
+  "sourceUrl": "https://forum.trae.cn/t/topic/617037",
+  "sourceUpdatedAt": "2026-12-23T11:14:21.300Z",
+  "collectedAt": "2026-12-23T14:46:43.262Z",
+  "contentHash": "3742dc2ca3063df9a7b0a96629c7e8c62085b44a3f40c194abc629ecdd389c71",
+  "previousVersion": null,
+  "collectionStatus": "ok",
+  "author": null,
+  "mediaStatus": {
+    "images": 26,
+    "videos": 1,
+    "experienceLinks": 3,
+    "sourceLinks": 37
+  },
+  "content": {
+    "text": "TRAE 官方中文社区 校园生活 |《晒晒冻冻》：一个让开心被看见、让烦心事先冻一会儿的小地方 TRAE 大学生创造力大赛专区 校园生活 u4346786857095424 2026 年12 月 23 日 11:14 1 1.个人介绍 我是来自河北东方学院，物联网工程专业的大三学生 第一次意识到“这事得有人管”的具体场景 ： 有一阵自己状态不太好时，发现身边其实没有一个地方能刚好接住那种情绪：发朋友圈怕熟人追问“怎么了”，发完又删；打开一些情绪记录工具，一进去就要打分、连续打卡、看趋势，甚至暗示你“状态不健康”。 但当下真正需要的只是： 开心的小事可以晒出来被看见，但不用被评论比较；烦心事先存起来冻几天，等冷静后再自己决定还要不要提、要不要丢、要不要吹吹风。 第一个用户是谁，TA 现在怎么凑合解决 ： 首先是我自己和室友、同学。以前要么记在手机备忘录里，过两天不敢翻；要么发给朋友怕打扰；要么发社交平台又怕冷场。只能靠“备忘录 + 发完就删 + 自己憋着”凑合。 如果没有这个作品，TA 今天会怎么办 ： 烦心事大概率继续压着，或者在最冲动的时候发出去又后悔；开心的小事也不敢发，怕显得矫情或没人回应。 《晒晒冻冻》把这件事拆成很轻的动作： 晒一下、冻一下 ，公开不公开、什么时候公开，都由用户自己点按钮决定。 2. 产品简介 是什么 ：《晒晒冻冻》是一个适配电脑和手机的纯前端单页 Web 手账小应用，用来给日常心情一个低压力出口：开心的小事可以晒到“小太阳巷”；烦心事先放进“情绪小冰箱”冷冻 7 天，到期后由自己决定还冰着、化开了、不想冻了，或者拿去“吹吹风角”透口气；日记、慢递信和所有记录统一收在“小抽屉”。 设计底线： 不诊断、不评分、不连续打卡、不自动公开、不写建议。 面向谁 ：大学生、刚工作的年轻人、喜欢轻记录/手账但不想被社交压力绑架的人。 功能 ： 晒晒冻冻是一个只存在你设备里的小手账地方。 开心的小事，点「晒一下」，可以晒到小太阳巷，也可以先留给自己；烦心的事，点「冻一下」，放进情绪小冰箱冻 7 天，等冷静后再决定还冰着、化开了，还是拿去吹吹风。 这里不催打卡、不打分、不写建议，什么时候公开、要不要收起，都由你决定。所有记录、手账日记和慢递信，都收在小抽屉里。 image 2523×1400 401 KB 小太阳巷 只展示公开的晒过记录；无评论、无点赞排序，只有「我也晒到了 · X」，点一次 +1，再点撤回。支持标题、正文、天气、标签、多图/视频；卡片缩略图展示第一张，多图右下角显示 1/N ；点击可放大横滑查看。 image 2534×1403 459 KB 情绪小冰箱 乐高海底玻璃舱主题；卡片含日期、标签、标题、正文和 7 个冰块倒计时。冷却中只显示“还剩 X 天 · 让它自己化开吧”；到期后出现决策：「还冰着」「化开了」「拿去吹吹风」「不想冻了」；只有主动点“拿去吹吹风”才会公开。 image 2503×1398 434 KB 吹吹风角 海边沙滩/帆船场景；展示主动放出来的风；别人只能留一句回声（如“过几天就好啦”“我也经历过”），气泡用海岸色轮换，不做建议、不排序；点开详情可看全部回声并留言。 image 2538×1398 284 KB 小抽屉 晒过的 ：筛选「全部 / 正晒着 / 仅自己」；仅自己可“晒到小太阳巷”“修改”；正晒着可“设为仅自己”“修改”，不产生重复记录。 image 1920×1064 182 KB 冻过的 ：筛选「全部 / 正冻着 / 已化开·已吹风」；支持到期决策。 image 1256×814 81 KB 手账日记 ：日期、可选标题、天气/小气候、标签、正文；可展开详情、删除。 image 1192×802 65.4 KB 慢递小冰盒 ：写给未来的自己，未到期保持模糊锁住；到期点「今天解封」会弹确认框，点「取消」保持封存，点「确认拆开」才显示全文和图片。 image 1213×961 104 KB 本周小脚印 ：最近 7 天 7 个实色小方块，只客观统计“晒了 X 天 · 冻了 Y 次 · 写了 Z 篇”，不做评分或“最好的一天”。 image 1238×552 45.7 KB 本地隐私与示例 纯前端本地模式，数据默认只存在当前设备；首次打开带完整示例，可一键清空示例开始使用。多设备匿名公池作为后续迭代方向。 3. 体验地址： 在线体验： https://37qfgrn0vjx5068fq6b.traesite.cn/ 公开访问，桌面端体验更好，手机端采用比较简洁的显示方式，都是同一个链接 4. 演示视频 哔哩哔哩 校园生活 |《晒晒冻冻》：一个让开心被看见、让烦心事先冻一会儿的小地方_哔哩哔哩_bilibili 校园生活 |《晒晒冻冻》：一个让开心被看见、让烦心事先冻一会儿的小地方, 视频播放量 1、弹幕量 0、点赞数 0、投硬币枚数 0、收藏人数 0、转发人数 1, 视频作者 bili_45954417562, 作者简介 ，相关视频：宅女生活日志~，自测勿点，《学校里的趣事（?）》，托卡米加都有板子 别拉踩可以不？，太热了啊，又熬走了一批，小豆：好消息作业写完了，坏消息........，【小雪_qqq】我的最新作品，快来一睹为快！，天冷了我就这样宅，视频已打包，欢迎围观！ 5. TRAE 实践过程 最初想法实现： image 2485×1502 299 KB 新增功能： image 2397×1406 295 KB 修复无法添加新纪录： image 2520×1471 269 KB Session ID ： 3648621941886169:857e9eb5271d42c8928a344b3f88085c_6b24df1959e65f249c4da165.6b24df1959e65f249c4da167.6b24df1959e65f249c4da166:TRAE CN.3.4.42.no_sid.no_ppe.T(2026/12/18 15:22:01)–核心功能开发 3648621941886169:ce024bad4c0945e9828b5e03ef655dc3_6b24df1959e65f249c4da165.6b277fb3e4bca98912b3d4d0.6b277fb3e4bca98912b3d4cf:TRAE CN.3.4.42.no_sid.no_ppe.T(2026/12/20 15:11:47)–单条记录点击反馈修复 3648621941886169:83ccc2ae0e2b42d7a936064cbf322c5f_6b24df1959e65f249c4da165.6b287e41ec0bb59a2bc6d8a2.6b287e41ec0bb59a2bc6d8a1:TRAE CN.3.4.42.no_sid.no_ppe.T(2026/12/21 09:17:53)–修复手机端功能无法点击问题 做《晒晒冻冻》到最后，我一直在守一条很细的线： 不把任何情绪写成“问题”，也不把用户当成需要被诊断、被纠正的人。 这里没有连续打卡，没有情绪评分，没有“你要积极一点”；也没有热门排行和评论区说教。开心的小事可以只晒在太阳底下，不想被评价就只留给自己；烦心的事可以先冻七天，到期再决定还冰不冰着、要不要化开、要不要拿去吹吹风。 它不问你为什么难过，只问你： 那件事现在还冰着吗？ 目前网页已经做好电脑和手机适配，首次打开带了一点示例，可以直接点着走完“晒一下—冻一下—化开—吹吹风—写日记—慢递解封”的完整路径；想开始写自己的，可以去“小抽屉”点「清空示例」。所有内容默认只存在当前设备里，不联网、不上传。 后续我会继续补跨设备的匿名公池、回声同步和更稳的本地备份，但无论怎么迭代，都会保留现在这条底线： 公开与否由你决定，什么时候说也由你决定。 如果你也有一件不知道发哪儿、又不舍得删的小事，欢迎点进去放一会儿。 1 个赞 首页 类别 准则 由 Discourse 提供技术支持，启用 JavaScript 以获得最佳体验",
+    "excerpt": "TRAE 官方中文社区 校园生活 |《晒晒冻冻》：一个让开心被看见、让烦心事先冻一会儿的小地方 TRAE 大学生创造力大赛专区 校园生活 u4346786857095424 2026 年12 月 23 日 11:14 1 1.个人介绍 我是来自河北东方学院，物联网工程专业的大三学生 第一次意识到“这事得有人管”的具体场景 ： 有一阵自己状态不太好时，发现身边其实没有一个地方能刚好接住那种情绪：发朋友圈怕熟人追问“怎么了”，发完又删；打开一些情绪记录工具，一进去就要打分、连续打卡、看趋势，甚至暗示你“状态不健康”。 但当下真正需要的只是： 开心的小事可以晒出来被看见，但不用被评论比较；烦心事先存起来冻几天，等冷静后再自己决定还要不要…",
+    "title": "校园生活 |《晒晒冻冻》：一个让开心被看见、让烦心事先冻一会儿的小地方"
+  },
+  "media": {
+    "images": [
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/1X/d9765b8b97a534fd27692b53d6a606609b015051_2_32x32.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/1X/d9765b8b97a534fd27692b53d6a606609b015051_2_180x180.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/c/2/9/c29ac3a711527330e52fa1f637278a4843dcf3c4.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/b/7/5/b757a4e60d44528c067acfd89ba3c4ee97a53225.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/e/f/3/ef33d8e4655d68a9236b7ca9a58a779e15cac879.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/f/5/1/f51d94ac37a8ef1e8b35734570965689e9d0cdcd.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/5/a/25abb629f1f30c22832328a5696f00e812823cbc.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/7/0/0708dc9ead15b213b9ef64a094e64c2af32748ed.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/3/5/8/3581931e19599be8d583d78c948d54afe7d329f1.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/9/8/6/9866aafae5ebc60bb464ddc6137c03b1ca76a9f7.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/c/c/2cc20e4f368349735f6ada9d6d8e7c885ff5bd30.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/0/7/2/072033330a21fab7980b2997f6b290d0ee6d9c8e.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/1/c/9/1c92865e2c1a64906b2c41b3e71383ea7d48a291.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/original/4X/2/8/1/281cb6c15d67fe52c42ff826a888effae6d1b6a6.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/c/2/9/c29ac3a711527330e52fa1f637278a4843dcf3c4_2_690x382.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/b/7/5/b757a4e60d44528c067acfd89ba3c4ee97a53225_2_690x382.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/e/f/3/ef33d8e4655d68a9236b7ca9a58a779e15cac879_2_690x385.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/f/5/1/f51d94ac37a8ef1e8b35734570965689e9d0cdcd_2_690x380.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/5/a/25abb629f1f30c22832328a5696f00e812823cbc_2_690x382.jpeg",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/7/0/0708dc9ead15b213b9ef64a094e64c2af32748ed_2_690x447.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/3/5/8/3581931e19599be8d583d78c948d54afe7d329f1_2_690x464.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/9/8/6/9866aafae5ebc60bb464ddc6137c03b1ca76a9f7_2_631x499.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/c/c/2cc20e4f368349735f6ada9d6d8e7c885ff5bd30_2_690x307.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/0/7/2/072033330a21fab7980b2997f6b290d0ee6d9c8e_2_690x417.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/1/c/9/1c92865e2c1a64906b2c41b3e71383ea7d48a291_2_690x404.png",
+      "https://trae-forum-cdn.trae.com.cn/prod/optimized/4X/2/8/1/281cb6c15d67fe52c42ff826a888effae6d1b6a6_2_690x402.png"
+    ],
+    "videos": [
+      "https://www.bilibili.com/video/BV1u8UUzoEj3/?vd_source=fef1079cac8a6a878232413ba65d8843"
+    ],
+    "experienceLinks": [
+      "https://37qfgrn0vjx5068fq6b.traesite.cn/",
+      "https://i0.hdslb.com/bfs/static/jinkela/long/images/favicon.ico",
+      "https://i1.hdslb.com/bfs/archive/b2dd0f286ddd5b26ab8ab90e4870112f65ba258d.jpg@1200w_630h"
+    ]
+  },
+  "source": {
+    "url": "https://forum.trae.cn/t/topic/617037",
+    "collectedAt": "2026-12-23T14:46:43.262Z",
+    "method": "public-html"
+  }
+}

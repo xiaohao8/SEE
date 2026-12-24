@@ -1,0 +1,1 @@
+下一轮：按DEPLOY_FINAL执行部署前最后核查，生成可一键部署包清单，只写 docs/DEPLOY_READY.md，立刻落地。不要正式提交。

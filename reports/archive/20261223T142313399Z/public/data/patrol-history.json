@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T14:18:54.116Z",
+  "entries": [
+    {
+      "generatedAt": "2026-12-23T13:45:56.712Z",
+      "snapshotGeneratedAt": "2026-12-23T13:45:56.712Z",
+      "total": 59,
+      "indexed": 59,
+      "connected": 0,
+      "linkOk": 59,
+      "linkBad": 0,
+      "stations": [
+        {
+          "topicId": 616505,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617107,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617103,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617102,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617095,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617093,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617092,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617088,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617082,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617081,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617078,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617077,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617069,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617065,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617064,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617061,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617056,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617054,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617052,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617050,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617048,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617046,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617045,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617044,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617043,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617042,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617041,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617040,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617039,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617038,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617037,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617025,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617024,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617022,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617021,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617017,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617015,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617010,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617009,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617008,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617006,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617005,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617002,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617001,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617000,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616998,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616997,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616996,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616984,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616983,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616982,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616980,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616978,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616917,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616447,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 615547,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 615433,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 613929,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 604812,
+          "check": "ok",
+          "connection": "unverified"
+        }
+      ]
+    },
+    {
+      "generatedAt": "2026-12-23T14:18:54.116Z",
+      "snapshotGeneratedAt": "2026-12-23T14:18:54.116Z",
+      "total": 59,
+      "indexed": 59,
+      "connected": 0,
+      "linkOk": 59,
+      "linkBad": 0,
+      "stations": [
+        {
+          "topicId": 616505,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617107,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617103,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617102,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617095,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617093,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617092,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617088,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617082,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617081,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617078,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617077,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617069,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617065,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617064,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617061,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617056,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617054,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617052,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617050,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617048,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617046,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617045,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617044,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617043,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617042,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617041,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617040,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617039,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617038,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617037,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617025,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617024,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617022,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617021,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617017,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617015,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617010,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617009,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617008,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617006,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617005,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617002,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617001,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 617000,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616998,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616997,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616996,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616984,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616983,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616982,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616917,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616655,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 616447,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 615547,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 615433,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 614667,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 613929,
+          "check": "ok",
+          "connection": "unverified"
+        },
+        {
+          "topicId": 604812,
+          "check": "ok",
+          "connection": "unverified"
+        }
+      ]
+    }
+  ]
+}
